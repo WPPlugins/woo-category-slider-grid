@@ -78,9 +78,15 @@ This plugin is actively being developed & improved. We’re far from done and ar
 
 == Screenshots ==
 
+1. General Settings
+2. Slider-Settings
+3. Stylization
 
 
 == Changelog ==
+
+= 1.0.1 - Jul 25, 2018 =
+* Fix: Background color option.
 
 = 1.0 - Jul 18, 2018 =
 * First Release.

@@ -177,8 +177,8 @@ div.wpl-wcs-slider-config.slick-initialized {
 .wpl-wcs-slider-section.wpl-wcs-theme_two .wpl-wcs-cat-info{
     background: #eeeeee;
 }
-.wpl-wcs-slider-section.wpl-wcs-theme_four .wpl-wcs-cat-info,
-.wpl-wcs-slider-section.wpl-wcs-theme_one .wpl-wcs-cat-info{
+.wpl-wcs-theme_four .wpl-wcs-cat-info,
+.wpl-wcs-theme_one .wpl-wcs-cat-info{
     background: rgba(17, 17, 17, 0.5);
 }
 

@@ -343,7 +343,7 @@ $options[] = array(
 					'title'      => __( 'Category Info Background', 'woo-category-slider' ),
 					'desc'       => __( 'Set category info background color.', 'woo-category-slider' ),
 					'default'    => '#eeeeee',
-					'dependency' => array( 'theme', 'any', 'theme_three' ),
+					'dependency' => array( 'theme', 'any', 'theme_three,theme_two' ),
 				),
 				array(
 					'id'         => 'category_info_overlay',
@@ -351,7 +351,7 @@ $options[] = array(
 					'title'      => __( 'Category Info Overlay', 'woo-category-slider' ),
 					'desc'       => __( 'Set category info overlay color.', 'woo-category-slider' ),
 					'default'    => 'rgba(17, 17, 17, 0.5)',
-					'dependency' => array( 'theme', 'any', 'theme_four' ),
+					'dependency' => array( 'theme', 'any', 'theme_four,theme_one' ),
 				),
 				array(
 					'id'      => 'cat_name',
