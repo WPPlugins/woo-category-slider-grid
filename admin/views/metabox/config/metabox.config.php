@@ -366,7 +366,7 @@ $options[] = array(
 					'title'      => __( 'Category Name Color', 'woo-category-slider' ),
 					'desc'       => __( 'Set category name color.', 'woo-category-slider' ),
 					'default'    => '#444444',
-					'dependency' => array( 'cat_name|theme', '==|any', 'true|theme_three' ),
+					'dependency' => array( 'cat_name|theme', '==|any', 'true|theme_three,theme_two' ),
 				),
 				array(
 					'id'         => 'cat_name_color2',

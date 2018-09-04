@@ -173,8 +173,8 @@ div.wpl-wcs-slider-config.slick-initialized {
 .wpl-wcs-slider-section.wpl-wcs-theme_two .wpl-wcs-cat-info{
     text-align: center;
 }
-.wpl-wcs-slider-section.wpl-wcs-theme_three .wpl-wcs-cat-info,
-.wpl-wcs-slider-section.wpl-wcs-theme_two .wpl-wcs-cat-info{
+.wpl-wcs-theme_three .wpl-wcs-cat-info,
+.wpl-wcs-theme_two .wpl-wcs-cat-info{
     background: #eeeeee;
 }
 .wpl-wcs-theme_four .wpl-wcs-cat-info,

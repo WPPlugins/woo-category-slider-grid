@@ -1,4 +1,4 @@
-=== WooCommerce Category Slider ===
+=== WooCommerce Category Slider - Best WooCommerce Category Showcase Plugin for WordPress ===
 Contributors: wplimb
 Donate link: https://wplimb.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
@@ -78,15 +78,16 @@ This plugin is actively being developed & improved. We’re far from done and ar
 
 == Screenshots ==
 
-1. General Settings
-2. Slider-Settings
-3. Stylization
 
 
 == Changelog ==
 
+= 1.0.2 - Jul 26, 2018 =
+* Fix: Theme Two background color issue.
+* Fix: Theme Two category name color issue.
+
 = 1.0.1 - Jul 25, 2018 =
-* Fix: Background color option.
+* Fix: Background color option issue.
 
 = 1.0 - Jul 18, 2018 =
 * First Release.

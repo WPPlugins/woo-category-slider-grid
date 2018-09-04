@@ -151,7 +151,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 					padding-top: 45px;
 				}';
 			}
-			if ( 'theme_three' == $theme ) {
+			if ( 'theme_three' == $theme || 'theme_two' == $theme ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info{
 					background: ' . $category_info_bg . ';
 				}';
@@ -161,7 +161,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 					background: ' . $category_info_overlay . ';
 				}';
 			}
-			if ( 'theme_three' == $theme && 'true' == $cat_name ) {
+			if ( 'theme_three' == $theme && 'true' == $cat_name || 'theme_two' == $theme && 'true' == $cat_name ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info .wpl-wcs-cat-name{
 					color: ' . $cat_name_color . ';
 				}';
