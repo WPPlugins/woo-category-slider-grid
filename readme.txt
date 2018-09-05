@@ -3,7 +3,7 @@ Contributors: wplimb
 Donate link: https://wplimb.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 4.8
-Tested up to: 4.9.7
+Tested up to: 4.9.8
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -77,10 +77,19 @@ This plugin is actively being developed & improved. We’re far from done and ar
 
 
 == Screenshots ==
+1. General Settings.
+2. Slider Settings.
+3. Stylization.
 
 
 
 == Changelog ==
+
+= 1.1 - Sep 04, 2018 =
+* New: Include Child Categories Option.
+* New: Hide Empty Categories Option.
+* New: Category Image On/Off Option.
+* New: Specific Category Select Option.
 
 = 1.0.2 - Jul 26, 2018 =
 * Fix: Theme Two background color issue.

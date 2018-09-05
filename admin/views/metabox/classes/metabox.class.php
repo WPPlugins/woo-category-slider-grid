@@ -90,14 +90,8 @@ class WPL_WCS_Framework_Metabox extends WPL_WCS_Framework_Abstract {
 		$the_current_post_type = $current_screen->post_type;
 		if ( 'wpl_wcslider' == $the_current_post_type ) {
 			?>
-			<div class="sp-wcs-banner">
-				<div class="sp-wcs-logo"><img src="<?php echo WPL_WCS_URL . 'admin/assets/images/wcs-logo.png' ?>" alt="Advanced Portfolio"></div>
-				<div class="sp-wcs-short-links">
-					<a href="https://wordpress.org/support/plugin/woo-category-slider-grid" target="_blank"><i class="fa fa-life-ring"></i>Help</a>
-				</div>
-			</div>
 			<div class="wcs_shortcode text-center">
-				<div class="wcs-col-lg-3">
+				<div class="wcs-col-lg-6">
 					<div class="wcs_shortcode_content">
 						<div class="wpl_wcs_shortcode_box">
 							<span class="wcs-shortcode-title"><?php esc_html_e( 'Shortcode: ', 'woo-category-slider' ); ?> </span>
@@ -106,22 +100,13 @@ class WPL_WCS_Framework_Metabox extends WPL_WCS_Framework_Abstract {
 						</div>
 					</div>
 				</div>
-				<div class="wcs-col-lg-3">
+				<div class="wcs-col-lg-6">
 					<div class="wcs_shortcode_content">
 						<div class="wpl_wcs_shortcode_box">
-							<span class="wcs-shortcode-title"><?php esc_html_e( 'PHP Function:', 'woo-category-slider' ); ?> </span>
+							<span class="wcs-shortcode-title"><?php esc_html_e( 'PHP Code:', 'woo-category-slider' ); ?> </span>
 							<div class="wcs-sc-code selectable">
 								&lt;?php  echo do_shortcode( '[woo_cat_slider id="<?php echo $post->ID  ; ?>"]' );
 								?&gt;</div>
-						</div>
-					</div>
-				</div>
-				<div class="wcs-col-lg-3">
-					<div class="wcs_shortcode_content">
-						<div class="wpl_wcs_shortcode_box">
-							<span class="wcs-shortcode-title"><?php esc_html_e( 'Post or Page editor: ', 'woo-category-slider' ); ?> </span>
-						<img class="back-image tmce-btn-image" src="<?php echo WPL_WCS_URL . 'admin/views/metabox/assets/images/wcs-tiny-mce.png' ?>"
-							 alt="">
 						</div>
 					</div>
 				</div>
@@ -143,7 +128,7 @@ class WPL_WCS_Framework_Metabox extends WPL_WCS_Framework_Abstract {
 
 				if (isset($value['fields'])) {
 					$active_section = ( $section_id == $value['name'] ) ? ' class="sp-section-active"' : '';
-					echo '<li><a href="#" ' . $active_section . ' data-section="' . $value['name'] . '">' . $tab_icon . $value['title'] . '</a></li>';
+					echo '<li><a href="#" ' . $active_section . ' data-section="' . $value['name'] . '">' . $value['title'] . $tab_icon . '</a></li>';
 				} else {
 					echo '<li><div class="sp-separator">' . $tab_icon . $value['title'] . '</div></li>';
 				}

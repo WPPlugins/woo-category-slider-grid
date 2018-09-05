@@ -3,7 +3,7 @@
  * Plugin Name:     WooCommerce Category Slider
  * Plugin URI:      https://wplimb.com/plugins/woocommerce-category-slider
  * Description:     WooCommerce Category Slider.
- * Version:         1.0.2
+ * Version:         1.1
  * Author:          WPLimb
  * Author URI:      https://wplimb.com/
  * License:         GPLv3
@@ -11,7 +11,7 @@
  * Text Domain:     woo-category-slider
  * Domain Path:     /languages
  * WC requires at least: 2.6.0
- * WC tested up to: 3.4.3
+ * WC tested up to: 3.4.5
  */
 
 

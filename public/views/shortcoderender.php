@@ -62,11 +62,13 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 			$post_id = $attributes['id'];
 
 			$shortcode_data         = get_post_meta( $post_id, 'wpl_wcs_shortcode_options', true );
-			$layout    = ( isset( $shortcode_data['layout'] ) ? $shortcode_data['layout'] : '' );
-			$theme    = ( isset( $shortcode_data['theme'] ) ? $shortcode_data['theme'] : '' );
+			$layout                 = ( isset( $shortcode_data['layout'] ) ? $shortcode_data['layout'] : '' );
+			$theme                  = ( isset( $shortcode_data['theme'] ) ? $shortcode_data['theme'] : '' );
+			$display_categories     = ( isset( $shortcode_data['display_categories'] ) ? $shortcode_data['display_categories'] : '' );
+			$cat_list               = ( isset( $shortcode_data['cat_list'] ) ? $shortcode_data['cat_list'] : '' );
 			$number_of_total_cat    = ( isset( $shortcode_data['number_of_total_cat'] ) ? $shortcode_data['number_of_total_cat'] : '' );
-			$number_of_cat    = ( isset( $shortcode_data['number_of_cat'] ) ? $shortcode_data['number_of_cat'] : '' );
-			$number_of_cat_desktop    = ( isset( $shortcode_data['number_of_cat_desktop'] ) ? $shortcode_data['number_of_cat_desktop'] : '' );
+			$number_of_cat          = ( isset( $shortcode_data['number_of_cat'] ) ? $shortcode_data['number_of_cat'] : '' );
+			$number_of_cat_desktop  = ( isset( $shortcode_data['number_of_cat_desktop'] ) ? $shortcode_data['number_of_cat_desktop'] : '' );
 			$number_of_cat_small_desktop    = ( isset( $shortcode_data['number_of_cat_small_desktop'] ) ? $shortcode_data['number_of_cat_small_desktop'] : '' );
 			$number_of_cat_tablet    = ( isset( $shortcode_data['number_of_cat_tablet'] ) ? $shortcode_data['number_of_cat_tablet'] : '' );
 			$number_of_cat_mobile    = ( isset( $shortcode_data['number_of_cat_mobile'] ) ? $shortcode_data['number_of_cat_mobile'] : '' );
@@ -105,15 +107,52 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 			$cat_name    = ( isset( $shortcode_data['cat_name'] ) && true == $shortcode_data['cat_name'] ? 'true' : 'false' );
 			$product_count    = ( isset( $shortcode_data['product_count'] ) && true == $shortcode_data['product_count'] ? 'true' : 'false' );
 			$shop_now    = ( isset( $shortcode_data['shop_now'] ) && true == $shortcode_data['shop_now'] ? 'true' : 'false' );
+			$hide_empty_cat    = ( isset( $shortcode_data['hide_empty_cat'] ) && true == $shortcode_data['hide_empty_cat'] ? '1' : '0' );
+			$include_child_cat    = ( isset( $shortcode_data['include_child_cat'] ) && true == $shortcode_data['include_child_cat'] ? 'true' : 'false' );
+			$cat_image    = ( isset( $shortcode_data['cat_image'] ) && true == $shortcode_data['cat_image'] ? 'true' : 'false' );
 
-			$cat_args = array(
-				'taxonomy'   => 'product_cat',
-				'hide_empty' => 0,
-				'parent'     => 0,
-				'orderby'    => $cat_order_by,
-				'order'      => $cat_order,
-				'number'     => $number_of_total_cat,
-			);
+			if ( 'specific_cat' == $display_categories ) {
+				if ( 'false' == $include_child_cat && '' !== $cat_list ) {
+					$cat_args = array(
+						'taxonomy'   => 'product_cat',
+						'term_taxonomy_id' => $cat_list,
+						'hide_empty' => $hide_empty_cat,
+						'parent'     => 0,
+						'orderby'    => $cat_order_by,
+						'order'      => $cat_order,
+						'number'     => $number_of_total_cat,
+					);
+				} else {
+					$cat_args = array(
+						'taxonomy'   => 'product_cat',
+						'term_taxonomy_id' => $cat_list,
+						'hide_empty' => $hide_empty_cat,
+						'orderby'    => $cat_order_by,
+						'order'      => $cat_order,
+						'number'     => $number_of_total_cat,
+					);
+				}
+			} else {
+				if ( 'false' == $include_child_cat ) {
+					$cat_args = array(
+						'taxonomy'   => 'product_cat',
+						'hide_empty' => $hide_empty_cat,
+						'parent'     => 0,
+						'orderby'    => $cat_order_by,
+						'order'      => $cat_order,
+						'number'     => $number_of_total_cat,
+					);
+				} else {
+					$cat_args = array(
+						'taxonomy'   => 'product_cat',
+						'hide_empty' => $hide_empty_cat,
+						'orderby'    => $cat_order_by,
+						'order'      => $cat_order,
+						'number'     => $number_of_total_cat,
+					);
+				}
+			}
+
 
 			$terms   = get_terms( $cat_args );
 
@@ -230,10 +269,16 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 
 					$outline .= '<div class="wpl-wcs-cat-item-content">';
 
-					if ( $thumbnail_img ) {
-						$outline .= '<a href="' . esc_url( get_term_link( $term->term_id ) ) . '">';
-						$outline .= '<img src="' . $thumbnail_img . '" alt="' . esc_html( $term->name ) . '" class="wpl-wcs-cat-image" />';
-						$outline .= '</a>';
+					if ( 'theme_two' !== $theme ) {
+						if ( 'true' !== $cat_image ) {
+							//empty text.
+						} else {
+							if ( $thumbnail_img ) {
+								$outline .= '<a href="' . esc_url( get_term_link( $term->term_id ) ) . '">';
+								$outline .= '<img src="' . $thumbnail_img . '" alt="' . esc_html( $term->name ) . '" class="wpl-wcs-cat-image" />';
+								$outline .= '</a>';
+							}
+						}
 					}
 
 					$outline .= '<div class="wpl-wcs-cat-info">';

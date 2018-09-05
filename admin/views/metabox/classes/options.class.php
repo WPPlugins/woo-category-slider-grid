@@ -276,6 +276,25 @@ abstract class WPL_WCS_Framework_Options extends WPL_WCS_Framework_Abstract {
 
 			break;
 
+			case 'wpl_wcs_categories':
+			case 'wpl_wcs_category':
+
+			$taxonomies = ( isset( $query_args['taxonomies'] ) ) ? $query_args['taxonomies'] : 'product_cat';
+			$cat_args = array(
+					'taxonomy'   => 'product_cat',
+					'hide_empty' => 0,
+					//'parent'     => 0,
+				);
+				$tags = get_terms( $taxonomies, $cat_args );
+
+				if ( ! is_wp_error( $tags ) && ! empty( $tags ) ) {
+					foreach ( $tags as $tag ) {
+						$options[$tag->term_id] = $tag->name;
+					}
+				}
+
+			break;
+
 			case 'categories':
 			case 'category':
 

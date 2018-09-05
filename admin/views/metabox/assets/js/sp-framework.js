@@ -174,9 +174,10 @@
   // ------------------------------------------------------
   $.fn.SPFRAMEWORK_CHOSEN = function() {
     return this.each(function() {
-      $(this).chosen({allow_single_deselect: true, disable_search_threshold: 15, width: 150 + 25 +'px'});
+      $(this).chosen({allow_single_deselect: true, disable_search_threshold: 15, width: 200 + 25 +'px'});
     });
   };
+  
   // ======================================================
 
 
