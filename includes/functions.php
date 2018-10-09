@@ -20,6 +20,7 @@ class WPL_WCS_Functions {
 		add_image_size( 'wpl-wcs-cat-img-two', 300, 170, true );
 		add_action( 'in_admin_header', array( $this, 'wpl_wcs_admin_banner' ) );
 		add_filter( 'screen_options_show_screen', array( $this, 'wpl_wcs_remove_screen_options' ), 10, 2 );
+		add_action( 'admin_notices', array( $this, 'pro_admin_notice' ) );
 	}
 
 	/**
@@ -36,6 +37,19 @@ class WPL_WCS_Functions {
 		}
 
 		return $message;
+	}
+
+	/**
+	 * Show admin notice if pro version is active
+	 */
+	function pro_admin_notice() {
+		if ( class_exists( 'WPL_Woo_Category_Slider_PRO' ) ) {
+			?>
+			<div class="notice notice-error is-dismissible">
+				<p><b>WooCommerce Category Slider</b> free version is active. Please, deactivate the free version to get better performance of the pro version.</p>
+			</div>
+			<?php
+		}
 	}
 
 	/**

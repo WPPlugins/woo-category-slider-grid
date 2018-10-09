@@ -45,7 +45,7 @@ $options[] = array(
 				array(
 					'id'      => 'theme',
 					'type'    => 'select',
-					'title'   => __( 'Theme', 'woo-category-slider' ),
+					'title'   => __( 'Choose a Theme', 'woo-category-slider' ),
 					'desc'    => __( 'Select which theme you want to display.', 'woo-category-slider' ),
 					'options' => array(
 						'theme_one'       => __( 'Theme One', 'woo-category-slider' ),
@@ -98,7 +98,7 @@ $options[] = array(
 					'id'      => 'number_of_total_cat',
 					'type'    => 'number',
 					'title'   => __( 'Total Categories', 'woo-category-slider' ),
-					'desc'    => __( 'Number of total categories to display.', 'woo-category-slider' ),
+					'desc'    => __( 'Limit the number of total categories to display.', 'woo-category-slider' ),
 					'default' => '50',
 				),
 				array(
@@ -359,15 +359,15 @@ $options[] = array(
 				array(
 					'id'      => 'slider_title',
 					'type'    => 'switcher',
-					'title'   => __( 'Slider Title', 'woo-category-slider' ),
-					'desc'    => __( 'Show/Hide slider title.', 'woo-category-slider' ),
+					'title'   => __( 'Slider Section Title', 'woo-category-slider' ),
+					'desc'    => __( 'Show/Hide slider section title.', 'woo-category-slider' ),
 					'default' => true,
 				),
 				array(
 					'id'         => 'slider_title_color',
 					'type'       => 'color_picker',
-					'title'      => __( 'Slider Title Color', 'woo-category-slider' ),
-					'desc'       => __( 'Set slider title color.', 'woo-category-slider' ),
+					'title'      => __( 'Slider Section Title Color', 'woo-category-slider' ),
+					'desc'       => __( 'Set slider section title color.', 'woo-category-slider' ),
 					'default'    => '#444444',
 					'dependency' => array( 'slider_title', '==', 'true' ),
 				),
@@ -441,7 +441,7 @@ $options[] = array(
 				array(
 					'id'      => 'shop_now',
 					'type'    => 'switcher',
-					'title'   => __( 'Shop Now', 'woo-category-slider' ),
+					'title'   => __( 'Shop Now Button', 'woo-category-slider' ),
 					'desc'    => __( 'Show/Hide shop now button.', 'woo-category-slider' ),
 					'default' => true,
 					'dependency' => array( 'theme', 'any', 'theme_three,theme_four' ),
@@ -449,7 +449,7 @@ $options[] = array(
 				array(
 					'id'         => 'shop_now_bg',
 					'type'       => 'color_picker',
-					'title'      => __( 'Shop Now Background', 'woo-category-slider' ),
+					'title'      => __( 'Shop Now Button Background', 'woo-category-slider' ),
 					'desc'       => __( 'Set shop now button background color.', 'woo-category-slider' ),
 					'default'    => '#cc2b5e',
 					'dependency' => array( 'shop_now|theme', '==|any', 'true|theme_three,theme_four' ),
@@ -457,7 +457,7 @@ $options[] = array(
 				array(
 					'id'         => 'shop_now_color',
 					'type'       => 'color_picker',
-					'title'      => __( 'Shop Now Color', 'woo-category-slider' ),
+					'title'      => __( 'Shop Now Button Color', 'woo-category-slider' ),
 					'desc'       => __( 'Set shop now button text color.', 'woo-category-slider' ),
 					'default'    => '#ffffff',
 					'dependency' => array( 'shop_now|theme', '==|any', 'true|theme_three,theme_four' ),
@@ -465,7 +465,7 @@ $options[] = array(
 				array(
 					'id'         => 'shop_now_hover_bg',
 					'type'       => 'color_picker',
-					'title'      => __( 'Shop Now Hover Background', 'woo-category-slider' ),
+					'title'      => __( 'Shop Now Button Hover Background', 'woo-category-slider' ),
 					'desc'       => __( 'Set shop now button hover background color.', 'woo-category-slider' ),
 					'default'    => '#b92554',
 					'dependency' => array( 'shop_now|theme', '==|any', 'true|theme_three,theme_four' ),
@@ -473,7 +473,7 @@ $options[] = array(
 				array(
 					'id'         => 'shop_now_hover_color',
 					'type'       => 'color_picker',
-					'title'      => __( 'Shop Now Hover Color', 'woo-category-slider' ),
+					'title'      => __( 'Shop Now Button Hover Color', 'woo-category-slider' ),
 					'desc'       => __( 'Set shop now button hover text color.', 'woo-category-slider' ),
 					'default'    => '#ffffff',
 					'dependency' => array( 'shop_now|theme', '==|any', 'true|theme_three,theme_four' ),
