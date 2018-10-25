@@ -2,10 +2,10 @@
  *
  * -----------------------------------------------------------
  *
- * WPLimb Framework
+ * ShapedPlugin Framework
  * A Lightweight and easy-to-use WordPress Options Framework
  *
- * Copyright 2018 www.wplimb.com
+ * Copyright 2018 www.shapedplugin.com
  *
  * -----------------------------------------------------------
  *

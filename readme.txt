@@ -11,7 +11,7 @@ Showcase your WooCommerce Products Categories in a Slider or Grid layout aesthet
 
 == Description ==
 
-[__Live Demo__](https://wplimb.com/demo/woocommerce-category-slider/)
+[__Live Demo__](https://shapedplugin.com/demo/woocommerce-category-slider/)
 
 [youtube https://www.youtube.com/watch?v=yHV9QZANMYI]
 
@@ -83,7 +83,7 @@ If you find any issue or need help, please ask us. We are active in WordPress.or
 
 = WOOCOMMERCE CATEGORY SLIDER PRO =
 
-[__WooCommerce Category Slider Pro__](https://wplimb.com/plugins/woocommerce-category-slider-pro/) vastly improves your styling experience and lets you showcase WooCommerce Categories aesthetically and fast how you want without code. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
+[__WooCommerce Category Slider Pro__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/) vastly improves your styling experience and lets you showcase WooCommerce Categories aesthetically and fast how you want without code. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
 
 
 = PRO VERSION FEATURES =
@@ -149,6 +149,9 @@ Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
 
 
 == Changelog ==
+
+= 1.1.2 - Oct 09, 2018 =
+* New: Widget option.
 
 = 1.1.1 - Sep 05, 2018 =
 * Edit: Back-end text modified.

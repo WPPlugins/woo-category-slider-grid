@@ -10,6 +10,7 @@ class WPL_WCS_Free_Loader {
 
 	function __construct() {
 		require_once( WPL_WCS_PATH . 'admin/views/scripts.php' );
+		require_once( WPL_WCS_PATH . 'admin/views/widget.php' );
 		require_once( WPL_WCS_PATH . 'public/views/shortcoderender.php' );
 		require_once( WPL_WCS_PATH . 'public/views/scripts.php' );
 		require_once( WPL_WCS_PATH . 'admin/views/mce-button.php' );

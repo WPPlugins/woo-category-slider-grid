@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:     WooCommerce Category Slider
- * Plugin URI:      https://wplimb.com/plugins/woocommerce-category-slider
+ * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:     WooCommerce Category Slider offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive Shortcode Generator.
- * Version:         1.1.1
+ * Version:         1.1.2
  * Author:          ShapedPlugin
  * Author URI:      https://shapedplugin.com/
  * License:         GPLv3
@@ -33,7 +33,7 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '1.1.1';
+		public $version = '1.1.2';
 
 		/**
 		 * @var WPL_WCS_Shortcode $shortcode
