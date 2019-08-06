@@ -1,13 +1,13 @@
-=== WooCommerce Category Slider - Best WooCommerce Category Showcase Plugin for WordPress ===
+=== Category Slider for WooCommerce ===
 Contributors: shapedplugin, rubel_miah
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 4.8
-Tested up to: 4.9.8
+Tested up to: 5.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Showcase your WooCommerce Products Categories in a Slider or Grid layout aesthetically in the strategic position to your shop and increase sales!
+Display WooCommerce Categories aesthetically in a slider to your store and increase conversion rate! Highly customizable. No coding required!
 
 == Description ==
 
@@ -17,15 +17,15 @@ Showcase your WooCommerce Products Categories in a Slider or Grid layout aesthet
 
 **#1 WooCommerce Category Showcase Plugin in the World!**
 
-WooCommerce Category Slider offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive shortcode generator. A WooCommerce Product Categories Slider or Grid showcase is one of the best ways to highlight your specific product categories and, if put in the strategic position, it will certainly allow you to increase the conversion rate in your shop.
+Category Slider for WooCommerce offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive shortcode generator. A WooCommerce Product Categories Slider or Grid showcase is one of the best ways to highlight your specific product categories and, if put in the strategic position, it will certainly allow you to increase the conversion rate in your shop.
 
-= WHY WOOCOMMERCE CATEGORY SLIDER? =
+= WHY Category Slider for WooCommerce? =
 When you show your product categories in a tidy and professional way to your potential customers using an eye-catching category slider or grid layout, it attracts them the most. This means you are effectively showcasing your product categories and your users can understand what you are offering at a glance. Thus, it makes your WooCommerce store popular and you can increase your sales more quickly.
 
 = HOW INCREASE CONVERSION RATE? =
 In a WooCommerce store or shop, there are many products and their categories. Generally, the products categories are not highlighted well in the store. That’s why your potential users can’t understand what categories of products are being sold.
 
-WooCommerce Category Slider helps your visitors to find the category they are looking for without struggling and looking all over the WooCommerce store. You can show more product categories at the same time and let them scroll automatically or show in grid view so that your users can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
+Category Slider for WooCommerce helps your visitors to find the category they are looking for without struggling and looking all over the WooCommerce store. You can show more product categories at the same time and let them scroll automatically or show in grid view so that your users can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
 
 If you are able to showcase your product categories in the strategic spots of your WooCommerce store, it definitely will increase the conversion rate and achieve the goal.
 
@@ -78,12 +78,12 @@ You can manage your WooCommerce product categories how you want to show. It has 
 
 = SUPPORT =
 
-If you find any issue or need help, please ask us. We are active in WordPress.org [support forum](https://wordpress.org/support/plugin/woo-category-slider-grid). 
+If you find any issue or need help, please ask us. We are active in [support forum](https://shapedplugin.com/support-forum/). 
 
 
-= WOOCOMMERCE CATEGORY SLIDER PRO =
+= Category Slider Pro for WooCommerce =
 
-[__WooCommerce Category Slider Pro__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/) vastly improves your styling experience and lets you showcase WooCommerce Categories aesthetically and fast how you want without code. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
+[__Category Slider Pro for WooCommerce__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/) vastly improves your styling experience and lets you showcase WooCommerce Categories aesthetically and fast how you want without code. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
 
 
 = PRO VERSION FEATURES =
@@ -149,6 +149,9 @@ Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
 
 
 == Changelog ==
+
+= 1.1.3 - Oct 25, 2018 =
+* Fix: WooCommerce 3.5.0 support.
 
 = 1.1.2 - Oct 09, 2018 =
 * New: Widget option.

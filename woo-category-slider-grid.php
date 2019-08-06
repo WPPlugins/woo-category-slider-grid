@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:     WooCommerce Category Slider
+ * Plugin Name:     Category Slider for WooCommerce
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
- * Description:     WooCommerce Category Slider offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive Shortcode Generator.
- * Version:         1.1.2
+ * Description:     Category Slider for WooCommerce offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive Shortcode Generator.
+ * Version:         1.1.3
  * Author:          ShapedPlugin
  * Author URI:      https://shapedplugin.com/
  * License:         GPLv3
@@ -11,7 +11,7 @@
  * Text Domain:     woo-category-slider
  * Domain Path:     /languages
  * WC requires at least: 2.6.0
- * WC tested up to: 3.4.5
+ * WC tested up to: 3.6.4
  */
 
 
@@ -33,7 +33,7 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '1.1.2';
+		public $version = '1.1.3';
 
 		/**
 		 * @var WPL_WCS_Shortcode $shortcode
@@ -150,12 +150,12 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		 */
 		public function add_plugin_action_links( $links, $file ) {
 
-			if ( $file == WPL_WCS_BASENAME ) {
-				$new_links = array(
-					sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=wpl_wcslider' ), __( 'Add Slider', 'woo-category-slider' ) ),
-				);
+			if ( WPL_WCS_BASENAME == $file ) {
+				$new_links = sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=wpl_wcslider' ), __( 'Add Slider', 'woo-category-slider' ) );
 
-				return array_merge( $new_links, $links );
+				array_unshift( $links, $new_links );
+
+				$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-category-slider-pro/' );
 			}
 
 			return $links;
