@@ -3,134 +3,105 @@ Contributors: shapedplugin, rubel_miah
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 4.8
-Tested up to: 5.0
+Tested up to: 5.2.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Display WooCommerce Categories aesthetically in a slider to your store and increase conversion rate! Highly customizable. No coding required!
+Display WooCommerce Categories aesthetically in a slider to your store and boost conversion rate! Highly customizable. No coding required! 
 
 == Description ==
 
-[__Live Demo__](https://shapedplugin.com/demo/woocommerce-category-slider/)
+[__Live Demo__](https://shapedplugin.com/demo/woocommerce-category-slider/) | [__Documentaion__](https://shapedplugin.com/docs/docs/woocommerce-category-slider/) | [__Upgrade to Pro!__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/)
 
-[youtube https://www.youtube.com/watch?v=yHV9QZANMYI]
+[youtube https://www.youtube.com/watch?v=U0IrQbAADm8]
 
-**#1 WooCommerce Category Showcase Plugin in the World!**
+= Overview =
 
-Category Slider for WooCommerce offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive shortcode generator. A WooCommerce Product Categories Slider or Grid showcase is one of the best ways to highlight your specific product categories and, if put in the strategic position, it will certainly allow you to increase the conversion rate in your shop.
+[__WooCommerce Category Slider__](https://shapedplugin.com/demo/woocommerce-category-slider/) helps you display by filtering specific WooCommerce Categories aesthetically in a sliding manner. You can show your product categories with thumbnail, child category, description, shop now button. The plugin has simple and easy to use shortcode generator interface with many handy options which will help you to customize and manage WooCommerce Categories and its content easily without coding.
 
-= WHY Category Slider for WooCommerce? =
-When you show your product categories in a tidy and professional way to your potential customers using an eye-catching category slider or grid layout, it attracts them the most. This means you are effectively showcasing your product categories and your users can understand what you are offering at a glance. Thus, it makes your WooCommerce store popular and you can increase your sales more quickly.
-
-= HOW INCREASE CONVERSION RATE? =
-In a WooCommerce store or shop, there are many products and their categories. Generally, the products categories are not highlighted well in the store. That’s why your potential users can’t understand what categories of products are being sold.
-
-Category Slider for WooCommerce helps your visitors to find the category they are looking for without struggling and looking all over the WooCommerce store. You can show more product categories at the same time and let them scroll automatically or show in grid view so that your users can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
-
-If you are able to showcase your product categories in the strategic spots of your WooCommerce store, it definitely will increase the conversion rate and achieve the goal.
-
-= HOW MANAGE YOUR PRODUCT CATEGORIES? =
-You can manage your WooCommerce product categories how you want to show. It has options to show all product categories. You can showcase all the product categories. You can manage everything in the slider and grid layout with the easiest shortcode generator. It will save your time & money and will bring a fruitful result to your shop.
+A WooCommerce Category Slider is one of the best ways to highlight your specific product categories and, if put in the strategic or right position, it will certainly allow you to increase the conversion rate in your shop or site. WooCommerce Category Slider is free, rapidly growing and comes with great support.
 
 
-= FEATURES OF THIS PLUGIN =
+= Why WooCommerce Category Slider is important? =
 
-* Fully Responsive and Mobile friendly.
-* Simple and Powerful.
-* **Easy Shortcode Generator.**
-* Category Carousel Slider and Grid layout.
-* WooCommerce Category Showcase with the following information:
-**-Category Name**
-**-Category Image and Flat Color Background**
-**-Child Categories**(Can be included in the parent category)
-**-Category Counter**
-**-Shop Now button etc.**
-* Highly customizable almost everything.
-* **Display Specific Category or all Categories.**
-* **Hide Empty Categories** (Hide automatically category which has no products).
-* Show/hide Category Name.
-* Show/hide Category Image.
-* Show/hide Category Counter.
-* Show/hide Shop Now button.
-* **4 Pre-designed Ready Themes.**
-* Unlimited Color and Styling Options.
-* Unlimited Category Showcases (Slider or Grid).
-* Unique settings for each category showcase.
-* Show/hide category showcase section title and color customization.
-* AutoPlay on/off.
-* Control autoplay speed.
-* Stop on hover slider.
-* Infinite loop for the category slider.
-* Set a limit on the number of categories to show.
-* Show/hide navigation arrows & pagination dots.
-* Control slider pagination speed.
-* Custom category columns on different devices.
-* Category order & order by.
-* Touch and swipe option.
-* Mouse draggable on/off.
-* Insert the generated shortcode with TinyMCE button.
-* Extremely easy and intuitive admin UI to stylize in your own way.
-* Multilingual & RTL ready.
-* Compatible with any theme and WooCommerce plugins.
-* All Modern Browsers Supported.
-* And much more options.
+In a WooCommerce store or shop, there are many products and their categories. Generally, the product categories are not highlighted well in the store. That’s why your potential customers can’t understand what categories of products are being offered or sold in your shop.
 
+WooCommerce Category Slider lets your visitors find the category they are looking for without struggling and looking all over the WooCommerce store or site. You can show more product categories at the same time and let them scroll automatically in a slider or show in grid or block view so that your prospective customers can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
 
-= SUPPORT =
+If you can showcase your product categories in the strategic spots of your store or site, it will effectively increase the conversion rate and achieve the goal!
 
-If you find any issue or need help, please ask us. We are active in [support forum](https://shapedplugin.com/support-forum/). 
+= Exciting Features List =
 
-
-= Category Slider Pro for WooCommerce =
-
-[__Category Slider Pro for WooCommerce__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/) vastly improves your styling experience and lets you showcase WooCommerce Categories aesthetically and fast how you want without code. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
-
-
-= PRO VERSION FEATURES =
-
-* **Advanced Shortcode Generator.**
-* **6+ Professionally Pre-designed Themes.**
-* Highly customizable almost everything.
-* **840+ Google Fonts** (Fonts family, size, weight, color, alignment etc.)
-* Enable/Disable Google fonts loading.
-* Showcase WooCommerce Category with:
- **-Category Name**
- **-Category Image and Flat Color Background**
- **-Icons**
- **-Child Categories**
- **-Category Counter**
- **-Custom Text**
- **-Description**
- **-Shop Now button etc.**
-* Display Category Types: 
- **-Specific Categories**
- **-Exclude Categories**
-* **Hide Category without Image.**
-* **845 Category icons from different icon packs.**
-* Show/hide category slider section title with top and bottom margin.
-* Category Information Background, Inner Padding, and Alignment options.
-* Essential options for Category Border.
-* Set a margin between categories.
-* **GreyScale and Zoom effect for Category Image.**
-* **Set category image dimension (width & height) and hard crop on the fly.**
-* Separate navigation & pagination hiding option for mobile.
-* Widget Supported.
-* Compatible with any theme and WooCommerce plugins.
-* No-coding required.
+* Responsive and mobile-ready.
+* Slick, powerful, and fast loading.
+* Create unlimited category sliders.
+* Shortcode Generator.
+* Filter the list of categories you want to show.
+* Display specific categories in the slider.
+* Display child categories (hide or beside parent).
+* Hide empty categories.
+* A total number of categories to display.
+* Device-wise specific responsive control.
+* Display category content:
+**-Category name**
+**-Category thumbnail and flat color background**
+**-Child categories**
+**-Category counter**
+**-Description**
+**-Shop now button etc.**
+* Highly customizable.
+* Unlimited color and styling.    
+* 12+ Slider controls: 
+**-AutoPlay**
+**-AutoPlay speed**
+**-Slide scroll speed**
+**-slide to scroll**
+**-Slide to scroll in different devices**
+**-Pause on hover**
+**-Infinite loop slider**
+**-Show/hide navigation**
+**-Navigation color**
+**-Show/hide pagination dots**
+**-Pagination color and active color**
+**-Touch swipe**
+**-Auto height etc.**
+* RTL supported.
+* Multisite supported.
+* Display your categories in sidebar or widget.
+* Space between categories.
+* Ability to design material or flat style.
+* Category name show/hide and margin.
+* Show/hide product count and position.
+* Show/hide description content and control margin.
+* Show/hide shop now button, change the label, color, margin, link target, etc.
+* Show/hide category thumbnail.
+* Set thumbnail size.
+* Add custom thumbnail.
+* Thumbnail border, box-shadow, inner padding, margin, etc.
+* Classic & gradient color and background.
+* Category order and order by.
+* Preloader enable/disable.
+* Advanced enqueue or dequeue to avoid conflicts.
+* Section title and its margin.
+* Custom CSS option to override styles.
+* Option to remove data when the plugin deleted.
+* Page builders compatible.
+* Multilingual ready.
+* Compatible with popular WooCommerce themes and plugins.
+* Frequently updated and secured codebase.
+* Fast forum support.
+* All modern browsers Supported.
 * SEO friendly and fully optimized.
-* All Features of Free Version.
-* And much more options.
+* And many more options.
 
-= PREMIUM SUPPORT AND DOCUMENTATION =
 
-The premium version of the plugin entitles you to quick support with replies posted within 24 hours (without holidays). Please submit a support ticket here. This will create a [__support ticket__](https://shapedplugin.com/support/) in our support portal.
+= For Fast Support, Feature Request, and Bug Reporting = 
+>Ask us at either via our [__Support Forum__](https://shapedplugin.com/support-forum/) or [__WordPress.org__](https://wordpress.org/support/plugin/woo-category-slider-grid/)
 
-For documentation and tutorials go to our documentation.
+We're really proud to serve and enhance [__WooCommerce__](https://wordpress.org/plugins/woocommerce/).
 
-= AUTHOR =
-
+= Author =
 Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
-
 
 
 == Installation ==
@@ -140,15 +111,24 @@ Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
 
 
 == Screenshots ==
-1. Live Demo.
-2. General Settings.
-3. Slider Settings.
-4. Stylization.
-5. Add Category.
+1. General Settings.
 
 
 
 == Changelog ==
+
+= 1.2.0 - Aug 06, 2019 =
+* New: Plugin dashboard UX huge improvement.
+* New: Display child category beside parent.
+* New: Preloader.
+* New: Card style (for material design).
+* New: Shop now button margin.
+* New: Shop now button link target.
+* New: Thumbnail border option.
+* New: Thumbnail margin option.
+* New: All style and script enqueue/dequeue option.
+* New: Plugin data remove when the plugin is deleted.
+* Improved: Style and script enqueue system issue.
 
 = 1.1.3 - Oct 25, 2018 =
 * Fix: WooCommerce 3.5.0 support.

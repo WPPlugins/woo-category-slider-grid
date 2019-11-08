@@ -1,267 +1,342 @@
 <?php
 /**
- * Plugin Name:     Category Slider for WooCommerce
- * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
- * Description:     Category Slider for WooCommerce offers you to showcase your WooCommerce products categories aesthetically in a Slider or Grid layout through an intuitive Shortcode Generator.
- * Version:         1.1.3
- * Author:          ShapedPlugin
- * Author URI:      https://shapedplugin.com/
- * License:         GPLv3
- * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:     woo-category-slider
- * Domain Path:     /languages
- * WC requires at least: 2.6.0
- * WC tested up to: 3.6.4
+ * @link              https://shapedplugin.com/
+ * @since             1.0.0
+ * @package           Woo_Category_Slider
+ *
+ * Plugin Name:       Category Slider for WooCommerce
+ * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
+ * Description:       WooCommerce Category Slider helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
+ * Version:           1.2.0
+ * Author:            ShapedPlugin
+ * Author URI:        https://shapedplugin.com/
+ * License:           GPL-2.0+
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * Text Domain:       woo-category-slider
+ * Domain Path:       /languages
+ * WC requires at least: 3.0.0
+ * WC tested up to: 3.6.5
  */
 
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+// If this file is called directly, abort.
+if ( ! defined( 'WPINC' ) ) {
+	die;
 }
 
-/**
- * Handles core plugin hooks and action setup.
- *
- * @package woo-category-slider
- *
- * @since 1.0
- */
-if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
-	class WPL_Woo_Category_Slider {
+if ( ! class_exists( 'Woo_Category_Slider_Pro' ) ) {
+	/**
+	 * The code that runs during plugin activation.
+	 * This action is documented in includes/class-woo-category-slider-activator.php
+	 */
+	function activate_woo_category_slider() {
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-category-slider-activator.php';
+		Woo_Category_Slider_Activator::activate();
+	}
+
+	/**
+	 * The code that runs during plugin deactivation.
+	 * This action is documented in includes/class-woo-category-slider-deactivator.php
+	 */
+	function deactivate_woo_category_slider() {
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-category-slider-deactivator.php';
+		Woo_Category_Slider_Deactivator::deactivate();
+	}
+
+	register_activation_hook( __FILE__, 'activate_woo_category_slider' );
+	register_deactivation_hook( __FILE__, 'deactivate_woo_category_slider' );
+
+	/**
+	 * The core plugin class.
+	 *
+	 * This is used to define internationalization, admin-specific hooks, and
+	 * public-facing site hooks.
+	 *
+	 * Also maintains the unique identifier of this plugin as well as the current
+	 * version of the plugin.
+	 *
+	 * @since      1.0.0
+	 * @package    Woo_Category_Slider
+	 * @subpackage Woo_Category_Slider/includes
+	 * @author     ShapedPlugin <support@shapedplugin.com>
+	 */
+	class Woo_Category_Slider {
+
 		/**
-		 * Plugin version
+		 * The loader that's responsible for maintaining and registering all hooks that power
+		 * the plugin.
 		 *
-		 * @var string
+		 * @since    1.0.0
+		 * @access   protected
+		 * @var      Woo_Category_Slider_Loader    $loader    Maintains and registers all hooks for the plugin.
 		 */
-		public $version = '1.1.3';
+		protected $loader;
 
 		/**
-		 * @var WPL_WCS_Shortcode $shortcode
+		 * The unique identifier of this plugin.
+		 *
+		 * @since    1.0.0
+		 * @access   protected
+		 * @var      string    $plugin_name    The string used to uniquely identify this plugin.
 		 */
-		public $shortcode;
+		protected $plugin_name = 'woo-category-slider-grid';
 
 		/**
-		 * @var WPL_WCS_Router $router
+		 * The current version of the plugin.
+		 *
+		 * @since    1.0.0
+		 * @access   protected
+		 * @var      string    $version    The current version of the plugin.
 		 */
-		public $router;
+		protected $version = '1.1.0';
 
 		/**
-		 * @var null
-		 * @since 1.0
+		 * Holds class object
+		 *
+		 * @var object
+		 *
+		 * @since 1.0.0
 		 */
-		protected static $_instance = null;
+		private static $instance;
 
 		/**
-		 * @return WPL_Woo_Category_Slider
-		 * @since 1.0
+		 * Initialize the Woo_Category_Slider() class
+		 *
+		 * @since 1.0.0
+		 * @return object
 		 */
-		public static function instance() {
-			if ( is_null( self::$_instance ) ) {
-				self::$_instance = new self();
+		public static function init() {
+			if ( ! isset( self::$instance ) && ! ( self::$instance instanceof Woo_Category_Slider ) ) {
+				self::$instance = new Woo_Category_Slider();
+				self::$instance->setup();
 			}
-
-			return self::$_instance;
+			return self::$instance;
 		}
 
 		/**
-		 * Constructor.
+		 * Define the core functionality of the plugin.
+		 *
+		 * Set the plugin name and the plugin version that can be used throughout the plugin.
+		 * Load the dependencies, define the locale, and set the hooks for the admin area and
+		 * the public-facing side of the site.
+		 *
+		 * @since    1.0.0
 		 */
-		function __construct() {
-			// Define constants.
+		public function setup() {
+
 			$this->define_constants();
-
-			// Initialize the action hooks.
-			$this->init_actions();
-
-			// Initialize the filter hooks.
-			$this->init_filters();
-
-			// Required class file include.
-			spl_autoload_register( array( $this, 'autoload' ) );
-
-			// Include required files.
-			$this->includes();
-
-			// instantiate classes.
-			$this->instantiate();
+			$this->load_dependencies();
+			$this->set_locale();
+			$this->define_admin_hooks();
+			$this->define_public_hooks();
 
 		}
 
 		/**
-		 * Define constants
+		 * Define plugin constants.
 		 *
 		 * @since 1.0
 		 */
 		public function define_constants() {
-			$this->define( 'WPL_WCS_VERSION', $this->version );
-			$this->define( 'WPL_WCS_PATH', plugin_dir_path( __FILE__ ) );
-			$this->define( 'WPL_WCS_URL', plugin_dir_url( __FILE__ ) );
-			$this->define( 'WPL_WCS_BASENAME', plugin_basename( __FILE__ ) );
+			$this->define( 'SP_WCS_VERSION', $this->version );
+			$this->define( 'SP_WCS_PLUGIN_NAME', $this->plugin_name );
+			$this->define( 'SP_WCS_PATH', plugin_dir_path( __FILE__ ) );
+			$this->define( 'SP_WCS_URL', plugin_dir_url( __FILE__ ) );
+			$this->define( 'SP_WCS_BASENAME', plugin_basename( __FILE__ ) );
+			$this->define( 'SP_WCS_INCLUDES', SP_WCS_PATH . '/includes' );
 		}
 
 		/**
-		 * Define constant if not already set
+		 * Define constant if not already set.
 		 *
-		 * @param string $name
-		 * @param string|bool $value
+		 * @param  string      $name Constant name.
+		 * @param  string|bool $value Constant Value.
 		 */
-		public function define( $name, $value ) {
+		private function define( $name, $value ) {
 			if ( ! defined( $name ) ) {
 				define( $name, $value );
 			}
 		}
 
+
 		/**
-		 * Initialize WordPress action hooks
+		 * Load the required dependencies for this plugin.
 		 *
-		 * @return void
+		 * Include the following files that make up the plugin:
+		 *
+		 * - Woo_Category_Slider_Loader. Orchestrates the hooks of the plugin.
+		 * - Woo_Category_Slider_i18n. Defines internationalization functionality.
+		 * - Woo_Category_Slider_Admin. Defines all hooks for the admin area.
+		 * - Woo_Category_Slider_Public. Defines all hooks for the public side of the site.
+		 *
+		 * Create an instance of the loader which will be used to register the hooks
+		 * with WordPress.
+		 *
+		 * @since    1.0.0
+		 * @access   private
 		 */
-		public function init_actions() {
-			add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
-			add_action( 'manage_wpl_wcslider_posts_custom_column', array( $this, 'add_shortcode_form' ), 10, 2 );
+		private function load_dependencies() {
+
+			/**
+			 * The class responsible for orchestrating the actions and filters of the
+			 * core plugin.
+			 */
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-loader.php';
+
+			/**
+			 * The class responsible for defining internationalization functionality
+			 * of the plugin.
+			 */
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-i18n.php';
+
+			/**
+			 * The class responsible for defining all actions that occur in the admin area.
+			 */
+			require_once SP_WCS_PATH . 'admin/class-woo-category-slider-admin.php';
+
+			/**
+			 * The class responsible for defining all actions that occur in the public-facing
+			 * side of the site.
+			 */
+			require_once SP_WCS_PATH . 'public/class-woo-category-slider-public.php';
+
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-post-types.php';
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-shortcode.php';
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-premium.php';
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-help.php';
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-widget.php';
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-mcebutton.php';
+			require_once SP_WCS_PATH . 'admin/partials/wcsp-framework/classes/setup.class.php';
+
+			$this->loader = new Woo_Category_Slider_Loader();
+
 		}
 
 		/**
-		 * Initialize WordPress filter hooks
+		 * Define the locale for this plugin for internationalization.
 		 *
-		 * @return void
+		 * Uses the Woo_Category_Slider_i18n class in order to set the domain and to register the hook
+		 * with WordPress.
+		 *
+		 * @since    1.0.0
+		 * @access   private
 		 */
-		function init_filters() {
-			add_filter( 'plugin_action_links', array( $this, 'add_plugin_action_links' ), 10, 2 );
-			add_filter( 'manage_wpl_wcslider_posts_columns', array( $this, 'add_shortcode_column' ) );
+		private function set_locale() {
+
+			$plugin_i18n = new Woo_Category_Slider_i18n();
+
+			$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+
 		}
 
 		/**
-		 * Load TextDomain for plugin.
+		 * Register all of the hooks related to the admin area functionality
+		 * of the plugin.
 		 *
+		 * @since    1.0.0
+		 * @access   private
 		 */
-		public function load_text_domain() {
-			load_textdomain( 'woo-category-slider', WP_LANG_DIR . '/woo-category-slider-grid/languages/woo-category-slider-' . apply_filters( 'plugin_locale', get_locale(), 'woo-category-slider' ) . '.mo' );
-			load_plugin_textdomain( 'woo-category-slider', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-		}
+		private function define_admin_hooks() {
 
-		/**
-		 * Add plugin action menu
-		 *
-		 * @param array $links
-		 * @param string $file
-		 *
-		 * @return array
-		 */
-		public function add_plugin_action_links( $links, $file ) {
+			$plugin_admin    = new Woo_Category_Slider_Admin( $this->get_plugin_name(), $this->get_version() );
+			$plugin_cpt      = new Woo_Category_Slider_Post_Type( $this->get_plugin_name(), $this->get_version() );
+			$plugin_premium  = new Woo_Category_Slider_Premium( $this->get_plugin_name(), $this->get_version() );
+			$plugin_help     = new Woo_Category_Slider_Help( $this->get_plugin_name(), $this->get_version() );
 
-			if ( WPL_WCS_BASENAME == $file ) {
-				$new_links = sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=wpl_wcslider' ), __( 'Add Slider', 'woo-category-slider' ) );
-
-				array_unshift( $links, $new_links );
-
-				$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-category-slider-pro/' );
+			$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
+			$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
+			$this->loader->add_action( 'init', $plugin_cpt, 'register_post_type' );
+			$this->loader->add_action( 'admin_menu', $plugin_premium, 'premium_page', 100 );
+			$this->loader->add_action( 'admin_menu', $plugin_help, 'help_page', 100 );
+			$this->loader->add_action( 'manage_sp_wcslider_posts_custom_column', $plugin_admin, 'add_shortcode_form', 10, 2 );
+			$this->loader->add_filter( 'manage_sp_wcslider_posts_columns', $plugin_admin, 'add_shortcode_column' );
+			$this->loader->add_filter( 'plugin_action_links', $plugin_admin, 'add_plugin_action_links', 10, 2 );
+			$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'plugin_row_meta', 10, 2 );
+			$this->loader->add_filter( 'post_updated_messages', $plugin_admin, 'post_update_message' );
+			$this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'admin_footer', 1, 2 );
+			$this->loader->add_filter( 'screen_options_show_screen', $plugin_admin, 'sp_wcsp_remove_screen_options', 10, 2 );
+			// WooCommerce plugin is not installed notice.
+			if ( empty( get_option( 'sp-wcsp-woo-notice-dismissed' ) ) ) {
+				$this->loader->add_action( 'admin_notices', $plugin_admin, 'admin_notice' );
 			}
+			$this->loader->add_action( 'wp_ajax_dismiss_woo_notice', $plugin_admin, 'dismiss_woo_notice' );
 
-			return $links;
 		}
 
 		/**
-		 * Autoload class files on demand
+		 * Register all of the hooks related to the public-facing functionality
+		 * of the plugin.
 		 *
-		 * @param string $class requested class name
+		 * @since    1.0.0
+		 * @access   private
 		 */
-		public function autoload( $class ) {
-			$name = explode( '_', $class );
-			if ( isset( $name[2] ) ) {
-				$class_name = strtolower( $name[2] );
-				$filename   = WPL_WCS_PATH . '/class/' . $class_name . '.php';
+		private function define_public_hooks() {
 
-				if ( file_exists( $filename ) ) {
-					require_once $filename;
-				}
-			}
+			$plugin_public    = new Woo_Category_Slider_Public( $this->get_plugin_name(), $this->get_version() );
+			$plugin_shortcode = new Woo_Category_Slider_Shortcode( $this->get_plugin_name(), $this->get_version() );
+
+			$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
+			$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
+
 		}
 
 		/**
-		 * Instantiate all the required classes
+		 * Run the loader to execute all of the hooks with WordPress.
 		 *
-		 * @since 1.0
+		 * @since    1.0.0
 		 */
-		public function instantiate() {
-			$this->shortcode = WPL_WCS_Shortcode::getInstance();
-
-			do_action( 'wpl_wcs_instantiate', $this );
+		public function run() {
+			$this->loader->run();
 		}
 
 		/**
-		 * Page router instantiate
+		 * The name of the plugin used to uniquely identify it within the context of
+		 * WordPress and to define internationalization functionality.
 		 *
-		 * @since 1.0
+		 * @since     1.0.0
+		 * @return    string    The name of the plugin.
 		 */
-		public function page() {
-			$this->router = WPL_WCS_Router::instance();
-
-			return $this->router;
+		public function get_plugin_name() {
+			return $this->plugin_name;
 		}
 
 		/**
-		 * Include the required files
+		 * The reference to the class that orchestrates the hooks with the plugin.
 		 *
-		 * @return void
+		 * @since     1.0.0
+		 * @return    Woo_Category_Slider_Loader    Orchestrates the hooks of the plugin.
 		 */
-		public function includes() {
-			$this->page()->wpl_wcs_function();
-			$this->page()->wpl_wcs_metabox();
-			$this->router->includes();
+		public function get_loader() {
+			return $this->loader;
 		}
 
 		/**
-		 * ShortCode Column
+		 * Retrieve the version number of the plugin.
 		 *
-		 * @param $columns
-		 *
-		 * @return array
+		 * @since     1.0.0
+		 * @return    string    The version number of the plugin.
 		 */
-		public function add_shortcode_column() {
-			$new_columns['cb']        = '<input type="checkbox" />';
-			$new_columns['title']     = __( 'Title', 'woo-category-slider' );
-			$new_columns['shortcode'] = __( 'Shortcode', 'woo-category-slider' );
-			$new_columns['']          = '';
-			$new_columns['date']      = __( 'Date', 'woo-category-slider' );
-
-			return $new_columns;
-		}
-
-		/**
-		 * ShortCode Column Form
-		 *
-		 * @param $column
-		 * @param $post_id
-		 */
-		public function add_shortcode_form( $column, $post_id ) {
-			switch ( $column ) {
-				case 'shortcode':
-					$column_field = '<input style="width: 230px;padding: 6px;" type="text" onClick="this.select();" readonly="readonly" value="[woo_cat_slider ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
-					echo $column_field;
-					break;
-				default:
-					break;
-
-			} // end switch
+		public function get_version() {
+			return $this->version;
 		}
 
 	}
+
+	/**
+	 * Begins execution of the plugin.
+	 *
+	 * Since everything within the plugin is registered via hooks,
+	 * then kicking off the plugin from this point in the file does
+	 * not affect the page life cycle.
+	 *
+	 * @since    1.0.0
+	 */
+	function run_woo_category_slider() {
+
+		$plugin = Woo_Category_Slider::init();
+		$plugin->run();
+
+	}
+	run_woo_category_slider();
+
+	require_once( plugin_dir_path( __FILE__ ) . 'deprecated/woo-category-slider.php' );
 }
-
-/**
- * Returns the main instance.
- *
- * @since 1.0
- *
- * @return WPL_Woo_Category_Slider
- */
-function wpl_woo_category_slider() {
-	return WPL_Woo_Category_Slider::instance();
-}
-
-
-/**
- * Wpl_woo_category_slider instance.
- */
-wpl_woo_category_slider();
