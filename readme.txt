@@ -3,7 +3,7 @@ Contributors: shapedplugin, rubel_miah
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 4.8
-Tested up to: 5.2.2
+Tested up to: 5.2.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -17,16 +17,16 @@ Display WooCommerce Categories aesthetically in a slider to your store and boost
 
 = Overview =
 
-[__WooCommerce Category Slider__](https://shapedplugin.com/demo/woocommerce-category-slider/) helps you display by filtering specific WooCommerce Categories aesthetically in a sliding manner. You can show your product categories with thumbnail, child category, description, shop now button. The plugin has simple and easy to use shortcode generator interface with many handy options which will help you to customize and manage WooCommerce Categories and its content easily without coding.
+[__Category Slider for WooCommerce__](https://shapedplugin.com/demo/woocommerce-category-slider/) helps you display by filtering specific WooCommerce Categories aesthetically in a sliding manner. You can show your product categories with thumbnail, child category, description, shop now button. The plugin has simple and easy to use shortcode generator interface with many handy options which will help you to customize and manage WooCommerce Categories and its content easily without coding.
 
-A WooCommerce Category Slider is one of the best ways to highlight your specific product categories and, if put in the strategic or right position, it will certainly allow you to increase the conversion rate in your shop or site. WooCommerce Category Slider is free, rapidly growing and comes with great support.
+A Category Slider for WooCommerce is one of the best ways to highlight your specific product categories and, if put in the strategic or right position, it will certainly allow you to increase the conversion rate in your shop or site. Category Slider for WooCommerce is free, rapidly growing and comes with great support.
 
 
-= Why WooCommerce Category Slider is important? =
+= Why Category Slider for WooCommerce is important? =
 
 In a WooCommerce store or shop, there are many products and their categories. Generally, the product categories are not highlighted well in the store. That’s why your potential customers can’t understand what categories of products are being offered or sold in your shop.
 
-WooCommerce Category Slider lets your visitors find the category they are looking for without struggling and looking all over the WooCommerce store or site. You can show more product categories at the same time and let them scroll automatically in a slider or show in grid or block view so that your prospective customers can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
+Category Slider for WooCommerce lets your visitors find the category they are looking for without struggling and looking all over the WooCommerce store or site. You can show more product categories at the same time and let them scroll automatically in a slider or show in grid or block view so that your prospective customers can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
 
 If you can showcase your product categories in the strategic spots of your store or site, it will effectively increase the conversion rate and achieve the goal!
 
@@ -111,14 +111,28 @@ Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
 
 
 == Screenshots ==
-1. General Settings.
+1. Live Demo.
+2. General Settings.
+3. Slider Controls.
+4. Display Options.
+5. Thumbnail Settings.
+6. Typography (PRO Option).
+7. Advanced Settings.
+8. Custom CSS.
 
 
 
 == Changelog ==
 
+= 1.2.1 - Nov 08, 2019 =
+* Improved: Update controlling improved.
+* Improved: Plugin menu text replaced ‘All Cat Slider’ with ‘Manage Sliders’.
+* Fix: Pro and Free version active/deactivate issue.
+* Fix: Google font console error fixed.
+* Remove: Removed deprecated files.
+
 = 1.2.0 - Aug 06, 2019 =
-* New: Plugin dashboard UX huge improvement.
+* Improved: Plugin dashboard UX huge improved.
 * New: Display child category beside parent.
 * New: Preloader.
 * New: Card style (for material design).

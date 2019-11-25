@@ -1,7 +1,7 @@
 /**
  *
  * ---------------------------------------------------------
- * CODESTAR FRAMEWORK CSS MAP
+ * ShapedPlugin CSS MAP
  * ---------------------------------------------------------
  *
  * 01. Base
@@ -162,18 +162,23 @@ div.sp-wcsp-options .spf-buttons .button.spf-reset-all {
 /**
  * Free Version
  */
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(2),
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(3),
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(4),
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(5),
 .wcsp_layout_presets.spf-field-image_select .spf--image:nth-child(2),
 .wcsp_layout_presets.spf-field-image_select .spf--image:nth-child(3) {
   pointer-events: none;
 }
+.wcsp_cat_content_position.spf-field-image_select .spf--image .wcs-pro-only,
 .wcsp_layout_presets.spf-field-image_select .spf--image .wcs-pro-only {
   position: absolute;
   top: 1px;
   right: 1px;
-  background: #e0e0e0;
+  background: #E0E0E0;
   padding: 0px 5px;
   font-size: 9px;
-  color: #a5a5a5;
+  color: #636363;
   font-weight: 400;
 }
 
@@ -428,7 +433,7 @@ div.sp-wcsp-options .spf-buttons .button.spf-reset-all {
 }
 
 /*
-WooCommerce Category Slider Custom CSS.
+Category Slider for WooCommerce Custom CSS.
 */
 
 .sp-wcsp-options .spf-nav {

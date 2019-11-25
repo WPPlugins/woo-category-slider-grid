@@ -121,7 +121,7 @@ class SP_WCS_Thumbnail {
 						'id'         => 'wcsp_cat_border_box_shadow',
 						'type'       => 'checkboxf',
 						'title'      => __( 'Border', 'woo-category-slider' ),
-						'subtitle'   => __( 'Set border.', 'woo-category-slider' ),
+						'subtitle'   => __( 'Border on/off.', 'woo-category-slider' ),
 						'options'    => array(
 							'border'     => array(
 								'text'     => __( 'Border', 'woo-category-slider' ),
@@ -151,8 +151,8 @@ class SP_WCS_Thumbnail {
 						),
 						'dependency' => array(
 							'wcsp_thumbnail|wcsp_cat_border_box_shadow',
-							'==|any',
-							'true|border',
+							'==|==',
+							'true|true',
 						),
 					),
 					array(

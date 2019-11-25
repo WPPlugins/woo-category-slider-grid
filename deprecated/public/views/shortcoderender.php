@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WooCommerce Category Slider - Shortcode Render class
+ * Category Slider for WooCommerce - Shortcode Render class
  *
  * @since 1.0
  */
@@ -29,7 +29,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 		 * WPL_WCS_Shortcode_Render Instance
 		 *
 		 * @since 1.0
-		 * 
+		 *
 		 * @static
 		 * @return self Main instance
 		 */
@@ -115,22 +115,22 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 			if ( 'specific_cat' == $display_categories ) {
 				if ( 'false' == $include_child_cat && '' !== $cat_list ) {
 					$cat_args = array(
-						'taxonomy'   => 'product_cat',
+						'taxonomy'         => 'product_cat',
 						'term_taxonomy_id' => $cat_list,
-						'hide_empty' => $hide_empty_cat,
-						'parent'     => 0,
-						'orderby'    => $cat_order_by,
-						'order'      => $cat_order,
-						'number'     => $number_of_total_cat,
+						'hide_empty'       => $hide_empty_cat,
+						'parent'           => 0,
+						'orderby'          => $cat_order_by,
+						'order'            => $cat_order,
+						'number'           => $number_of_total_cat,
 					);
 				} else {
 					$cat_args = array(
-						'taxonomy'   => 'product_cat',
+						'taxonomy'         => 'product_cat',
 						'term_taxonomy_id' => $cat_list,
-						'hide_empty' => $hide_empty_cat,
-						'orderby'    => $cat_order_by,
-						'order'      => $cat_order,
-						'number'     => $number_of_total_cat,
+						'hide_empty'       => $hide_empty_cat,
+						'orderby'          => $cat_order_by,
+						'order'            => $cat_order,
+						'number'           => $number_of_total_cat,
 					);
 				}
 			} else {
@@ -154,7 +154,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 				}
 			}
 
-			$terms   = get_terms( $cat_args );
+			$terms = get_terms( $cat_args );
 
 			$outline = '';
 
@@ -254,7 +254,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 			if ( $terms ) {
 				foreach ( $terms as $term ) {
 
-					$thumbnail_id  = get_term_meta( $term->term_id, 'thumbnail_id', true );
+					$thumbnail_id = get_term_meta( $term->term_id, 'thumbnail_id', true );
 					if ( 'theme_three' == $theme || 'theme_four' == $theme ) {
 						$thumbnail_img = wp_get_attachment_image_url( $thumbnail_id, 'wpl-wcs-cat-img' );
 					} elseif ( 'theme_one' == $theme ) {
@@ -271,7 +271,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 
 					if ( 'theme_two' !== $theme ) {
 						if ( 'true' !== $cat_image ) {
-							//empty text.
+							// empty text.
 						} else {
 							if ( $thumbnail_img ) {
 								$outline .= '<a href="' . esc_url( get_term_link( $term->term_id ) ) . '">';
@@ -306,7 +306,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 			$outline .= '</div>'; // wpl-wcs-section.
 			$outline .= '</div>'; // wpl-wcs-slider-section.
 
-			wp_reset_query();
+			wp_reset_postdata();
 
 			return $outline;
 

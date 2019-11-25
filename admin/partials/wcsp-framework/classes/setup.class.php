@@ -159,7 +159,7 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 				}
 			}
 
-			// create widgets
+			// create widgets.
 			if ( ! empty( self::$args['widgets'] ) && class_exists( 'WP_Widget_Factory' ) ) {
 
 				$wp_widget_factory = new WP_Widget_Factory();
@@ -349,7 +349,7 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		// Enqueue admin and fields styles and scripts.
 		public static function add_admin_enqueue_scripts() {
 			$current_screen        = get_current_screen();
-			$the_current_taxonomy = $current_screen->taxonomy;
+			$the_current_taxonomy  = $current_screen->taxonomy;
 			$the_current_post_type = $current_screen->post_type;
 			if ( 'sp_wcslider' === $the_current_post_type || 'product_cat' === $the_current_taxonomy ) {
 

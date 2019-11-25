@@ -1,16 +1,16 @@
-<?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+<?php if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
 /**
  *
  * Metabox Class
  *
  * @since 1.0.0
  * @version 1.0.0
- *
  */
-if( ! class_exists( 'SP_WCS_Metabox' ) ) {
-	class SP_WCS_Metabox extends SP_WCS_Abstract{
+if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
+	class SP_WCS_Metabox extends SP_WCS_Abstract {
 
-		// constans
+		// constans.
 		public $unique     = '';
 		public $abstract   = 'metabox';
 		public $pre_fields = array();
@@ -34,7 +34,7 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 			'defaults'           => array(),
 		);
 
-		// run metabox construct
+		// run metabox construct.
 		public function __construct( $key, $params = array() ) {
 
 			$this->unique         = $key;
@@ -48,29 +48,29 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 			add_action( 'add_meta_boxes', array( &$this, 'add_meta_box' ) );
 			add_action( 'save_post', array( &$this, 'save_meta_box' ), 10, 2 );
 
-			if( ! empty( $this->page_templates ) || ! empty( $this->post_formats ) ) {
-				foreach( $this->post_type as $post_type ) {
-					add_filter( 'postbox_classes_'. $post_type .'_'. $this->unique, array( &$this, 'add_metabox_classes' ) );
+			if ( ! empty( $this->page_templates ) || ! empty( $this->post_formats ) ) {
+				foreach ( $this->post_type as $post_type ) {
+					add_filter( 'postbox_classes_' . $post_type . '_' . $this->unique, array( &$this, 'add_metabox_classes' ) );
 				}
 			}
 
-			// wp enqeueu for typography and output css
+			// wp enqeueu for typography and output css.
 			parent::__construct();
 
 		}
 
-		// instance
+		// instance.
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}
 
 		public function pre_fields( $sections ) {
 
-			$result  = array();
+			$result = array();
 
-			foreach( $sections as $key => $section ) {
-				if( ! empty( $section['fields'] ) ) {
-					foreach( $section['fields'] as $field ) {
+			foreach ( $sections as $key => $section ) {
+				if ( ! empty( $section['fields'] ) ) {
+					foreach ( $section['fields'] as $field ) {
 						$result[] = $field;
 					}
 				}
@@ -83,86 +83,84 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 			global $post;
 
-			if( ! empty( $this->post_formats ) ) {
+			if ( ! empty( $this->post_formats ) ) {
 
 				$saved_post_format = ( is_object( $post ) ) ? get_post_format( $post ) : false;
 				$saved_post_format = ( ! empty( $saved_post_format ) ) ? $saved_post_format : 'default';
 
 				$classes[] = 'spf-post-formats';
 
-				// Sanitize post format for standard to default
-				if( ( $key = array_search( 'standard', $this->post_formats ) ) !== false ) {
-					$this->post_formats[$key] = 'default';
+				// Sanitize post format for standard to default.
+				if ( ( $key = array_search( 'standard', $this->post_formats ) ) !== false ) {
+					$this->post_formats[ $key ] = 'default';
 				}
 
-				foreach( $this->post_formats as $format ) {
-					$classes[] = 'spf-post-format-'. $format;
+				foreach ( $this->post_formats as $format ) {
+					$classes[] = 'spf-post-format-' . $format;
 				}
 
-				if( ! in_array( $saved_post_format, $this->post_formats ) ) {
+				if ( ! in_array( $saved_post_format, $this->post_formats ) ) {
 					$classes[] = 'spf-hide';
 				} else {
 					$classes[] = 'spf-show';
 				}
-
 			}
 
-			if( ! empty( $this->page_templates ) ) {
+			if ( ! empty( $this->page_templates ) ) {
 
 				$saved_template = ( is_object( $post ) && ! empty( $post->page_template ) ) ? $post->page_template : 'default';
 
 				$classes[] = 'spf-page-templates';
 
-				foreach( $this->page_templates as $template ) {
-					$classes[] = 'spf-page-'. preg_replace( '/[^a-zA-Z0-9]+/', '-', strtolower( $template ) );
+				foreach ( $this->page_templates as $template ) {
+					$classes[] = 'spf-page-' . preg_replace( '/[^a-zA-Z0-9]+/', '-', strtolower( $template ) );
 				}
 
-				if( ! in_array( $saved_template, $this->page_templates ) ) {
+				if ( ! in_array( $saved_template, $this->page_templates ) ) {
 					$classes[] = 'spf-hide';
 				} else {
 					$classes[] = 'spf-show';
 				}
-
 			}
 
 			return $classes;
 
 		}
 
-		// add metabox
+		// add metabox.
 		public function add_meta_box( $post_type ) {
 
-			if( ! in_array( $post_type, $this->args['exclude_post_types'] ) ) {
+			if ( ! in_array( $post_type, $this->args['exclude_post_types'] ) ) {
 				add_meta_box( $this->unique, $this->args['title'], array( &$this, 'add_meta_box_content' ), $this->post_type, $this->args['context'], $this->args['priority'], $this->args );
 			}
 
 		}
 
-		// get default value
+		// get default value.
 		public function get_default( $field ) {
 
-			$default = ( isset( $this->args['defaults'][$field['id']] ) ) ? $this->args['defaults'][$field['id']] : '';
+			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : '';
 			$default = ( isset( $field['default'] ) ) ? $field['default'] : $default;
 
 			return $default;
 
 		}
 
-		// get meta value
+		// get meta value.
 		public function get_meta_value( $field ) {
 
 			global $post;
 
 			$value = '';
 
-			if( is_object( $post ) && ! empty( $field['id'] ) ) {
+			if ( is_object( $post ) && ! empty( $field['id'] ) ) {
 
-				if( $this->args['data_type'] !== 'serialize' ) {
+				if ( $this->args['data_type'] !== 'serialize' ) {
 					$meta  = get_post_meta( $post->ID, $field['id'] );
 					$value = ( isset( $meta[0] ) ) ? $meta[0] : null;
 				} else {
 					$meta  = get_post_meta( $post->ID, $this->unique, true );
-					$value = ( isset( $meta[$field['id']] ) ) ? $meta[$field['id']] : null;
+					$value = ( isset( $meta[ $field['id'] ] ) ) ? $meta[ $field['id'] ] : null;
 				}
 
 				$default = $this->get_default( $field );
@@ -174,46 +172,46 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 		}
 
-		// add metabox content
+		// add metabox content.
 		public function add_meta_box_content( $post, $callback ) {
 
 			global $post;
 
 			$has_nav  = ( count( $this->sections ) > 1 && $this->args['context'] !== 'side' ) ? true : false;
 			$show_all = ( ! $has_nav ) ? ' spf-show-all' : '';
-			$errors   = ( is_object ( $post ) ) ? get_post_meta( $post->ID, '_spf_errors', true ) : array();
+			$errors   = ( is_object( $post ) ) ? get_post_meta( $post->ID, '_spf_errors', true ) : array();
 			$errors   = ( ! empty( $errors ) ) ? $errors : array();
 
-			if ( is_object ( $post ) && ! empty( $errors ) ) {
+			if ( is_object( $post ) && ! empty( $errors ) ) {
 				delete_post_meta( $post->ID, '_spf_errors' );
 			}
 
 			wp_nonce_field( 'spf_metabox_nonce', 'spf_metabox_nonce' );
 
-			echo '<div class="spf spf-theme-'. $this->args['theme'] .' ' . $this->args['class'] . ' spf-metabox">';
+			echo '<div class="spf spf-theme-' . $this->args['theme'] . ' ' . $this->args['class'] . ' spf-metabox">';
 
-				echo '<div class="spf-wrapper'. $show_all .'">';
+				echo '<div class="spf-wrapper' . $show_all . '">';
 
-					if ( $has_nav ) {
+			if ( $has_nav ) {
 
-						echo '<div class="spf-nav spf-nav-metabox" data-unique="'. $this->unique .'">';
+				echo '<div class="spf-nav spf-nav-metabox" data-unique="' . $this->unique . '">';
 
-							echo '<ul>';
-							$tab_key = 1;
-							foreach( $this->sections as $section ) {
+					echo '<ul>';
+					$tab_key = 1;
+				foreach ( $this->sections as $section ) {
 
-								$tab_error = ( ! empty( $errors['sections'][$tab_key] ) ) ? '<i class="spf-label-error spf-error">!</i>' : '';
-								$tab_icon = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon '. $section['icon'] .'"></i>' : '';
+						$tab_error = ( ! empty( $errors['sections'][ $tab_key ] ) ) ? '<i class="spf-label-error spf-error">!</i>' : '';
+						$tab_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon ' . $section['icon'] . '"></i>' : '';
 
-								echo '<li class="'. $this->unique .'_'. $tab_key .'"><a href="#" data-section="'. $this->unique .'_'. $tab_key .'">'. $tab_icon . $section['title'] . $tab_error .'</a></li>';
+						echo '<li class="' . $this->unique . '_' . $tab_key . '"><a href="#" data-section="' . $this->unique . '_' . $tab_key . '">' . $tab_icon . $section['title'] . $tab_error . '</a></li>';
 
-								$tab_key++;
-							}
-							echo '</ul>';
+						$tab_key++;
+				}
+					echo '</ul>';
 
 						echo '</div>';
 
-					}
+			}
 
 					echo '<div class="spf-content">';
 
@@ -221,55 +219,54 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 						$section_key = 1;
 
-						foreach( $this->sections as $section ) {
+			foreach ( $this->sections as $section ) {
 
-							$onload = ( ! $has_nav ) ? ' spf-onload' : '';
+				$onload = ( ! $has_nav ) ? ' spf-onload' : '';
 
-							echo '<div id="spf-section-'. $this->unique .'_'. $section_key .'" class="spf-section'. $onload .'">';
+				echo '<div id="spf-section-' . $this->unique . '_' . $section_key . '" class="spf-section' . $onload . '">';
 
-							$section_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon '. $section['icon'] .'"></i>' : '';
-							$section_title = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
+				$section_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon ' . $section['icon'] . '"></i>' : '';
+				$section_title = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
 
-							echo ( $section_title || $section_icon ) ? '<div class="spf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '';
+				echo ( $section_title || $section_icon ) ? '<div class="spf-section-title"><h3>' . $section_icon . $section_title . '</h3></div>' : '';
 
-							if( ! empty( $section['fields'] ) ) {
+				if ( ! empty( $section['fields'] ) ) {
 
-								foreach ( $section['fields'] as $field ) {
+					foreach ( $section['fields'] as $field ) {
 
-									if( ! empty( $field['id'] ) && ! empty( $errors['fields'][$field['id']] ) ) {
-										$field['_error'] = $errors['fields'][$field['id']];
-									}
-
-									SP_WCS::field( $field, $this->get_meta_value( $field ), $this->unique, 'metabox' );
-
-								}
-
-							} else {
-
-								echo '<div class="spf-no-option spf-text-muted">'. esc_html__( 'No option provided by developer.', 'woo-category-slider' ) .'</div>';
-
-							}
-
-							echo '</div>';
-
-							$section_key++;
+						if ( ! empty( $field['id'] ) && ! empty( $errors['fields'][ $field['id'] ] ) ) {
+							$field['_error'] = $errors['fields'][ $field['id'] ];
 						}
+
+						SP_WCS::field( $field, $this->get_meta_value( $field ), $this->unique, 'metabox' );
+
+					}
+				} else {
+
+					echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider' ) . '</div>';
+
+				}
+
+				echo '</div>';
+
+				$section_key++;
+			}
 
 						echo '</div>';
 
 						echo '<div class="clear"></div>';
 
-						if( ! empty( $this->args['show_restore'] ) ) {
+			if ( ! empty( $this->args['show_restore'] ) ) {
 
-							echo '<div class=" spf-metabox-restore">';
-							echo '<label>';
-							echo '<input type="checkbox" name="'. $this->unique .'[_restore]" />';
-							echo '<span class="button spf-button-restore">'. esc_html__( 'Restore', 'woo-category-slider' ) .'</span>';
-							echo '<span class="button spf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore ', 'woo-category-slider' ), esc_html__( 'Cancel', 'woo-category-slider' ) ) .'</span>';
-							echo '</label>';
-							echo '</div>';
+				echo '<div class=" spf-metabox-restore">';
+				echo '<label>';
+				echo '<input type="checkbox" name="' . $this->unique . '[_restore]" />';
+				echo '<span class="button spf-button-restore">' . esc_html__( 'Restore', 'woo-category-slider' ) . '</span>';
+				echo '<span class="button spf-button-cancel">' . sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore ', 'woo-category-slider' ), esc_html__( 'Cancel', 'woo-category-slider' ) ) . '</span>';
+				echo '</label>';
+				echo '</div>';
 
-						}
+			}
 
 					echo '</div>';
 
@@ -283,7 +280,7 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 		}
 
-		// save metabox
+		// save metabox.
 		public function save_meta_box( $post_id, $post ) {
 
 			if ( wp_verify_nonce( spf_get_var( 'spf_metabox_nonce' ), 'spf_metabox_nonce' ) ) {
@@ -291,58 +288,54 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 				$errors  = array();
 				$request = spf_get_var( $this->unique );
 
-				if( ! empty( $request ) ) {
+				if ( ! empty( $request ) ) {
 
-					// ignore _nonce
-					if( isset( $request['_nonce'] ) ) {
+					// ignore _nonce.
+					if ( isset( $request['_nonce'] ) ) {
 						unset( $request['_nonce'] );
 					}
 
-					// sanitize and validate
+					// sanitize and validate.
 					$section_key = 1;
-					foreach( $this->sections as $section ) {
+					foreach ( $this->sections as $section ) {
 
-						if( ! empty( $section['fields'] ) ) {
+						if ( ! empty( $section['fields'] ) ) {
 
-							foreach( $section['fields'] as $field ) {
+							foreach ( $section['fields'] as $field ) {
 
-								if( ! empty( $field['id'] ) ) {
+								if ( ! empty( $field['id'] ) ) {
 
-									// sanitize
-									if( ! empty( $field['sanitize'] ) ) {
+									// sanitize.
+									if ( ! empty( $field['sanitize'] ) ) {
 
-										$sanitize              = $field['sanitize'];
-										$value_sanitize        = isset( $request[$field['id']] ) ? $request[$field['id']] : '';
-										$request[$field['id']] = call_user_func( $sanitize, $value_sanitize );
+										$sanitize                = $field['sanitize'];
+										$value_sanitize          = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
+										$request[ $field['id'] ] = call_user_func( $sanitize, $value_sanitize );
 
 									}
 
-									// validate
-									if( ! empty( $field['validate'] ) ) {
+									// validate.
+									if ( ! empty( $field['validate'] ) ) {
 
 										$validate       = $field['validate'];
-										$value_validate = isset( $request[$field['id']] ) ? $request[$field['id']] : '';
+										$value_validate = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
 										$has_validated  = call_user_func( $validate, $value_validate );
 
-										if( ! empty( $has_validated ) ) {
+										if ( ! empty( $has_validated ) ) {
 
-											$errors['sections'][$section_key] = true;
-											$errors['fields'][$field['id']] = $has_validated;
-											$request[$field['id']] = $this->get_meta_value( $field );
+											$errors['sections'][ $section_key ] = true;
+											$errors['fields'][ $field['id'] ]   = $has_validated;
+											$request[ $field['id'] ]            = $this->get_meta_value( $field );
 
 										}
-
 									}
 
-									// auto sanitize
-									if( ! isset( $request[$field['id']] ) || is_null( $request[$field['id']] ) ) {
-										$request[$field['id']] = '';
+									// auto sanitize.
+									if ( ! isset( $request[ $field['id'] ] ) || is_null( $request[ $field['id'] ] ) ) {
+										$request[ $field['id'] ] = '';
 									}
-
 								}
-
 							}
-
 						}
 
 						$section_key++;
@@ -352,19 +345,18 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 					do_action( "spf_{$this->unique}_save_before", $request, $post_id, $this );
 
-					if( empty( $request ) || ! empty( $request['_restore'] ) ) {
+					if ( empty( $request ) || ! empty( $request['_restore'] ) ) {
 
-						if( $this->args['data_type'] !== 'serialize' ) {
+						if ( $this->args['data_type'] !== 'serialize' ) {
 							foreach ( $request as $key => $value ) {
 								delete_post_meta( $post_id, $key );
 							}
 						} else {
 							delete_post_meta( $post_id, $this->unique );
 						}
-
 					} else {
 
-						if( $this->args['data_type'] !== 'serialize' ) {
+						if ( $this->args['data_type'] !== 'serialize' ) {
 							foreach ( $request as $key => $value ) {
 								update_post_meta( $post_id, $key, $value );
 							}
@@ -372,10 +364,9 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 							update_post_meta( $post_id, $this->unique, $request );
 						}
 
-						if( ! empty( $errors ) ) {
+						if ( ! empty( $errors ) ) {
 							update_post_meta( $post_id, '_spf_errors', $errors );
 						}
-
 					}
 
 					do_action( "spf_{$this->unique}_saved", $request, $post_id, $this );
@@ -383,7 +374,6 @@ if( ! class_exists( 'SP_WCS_Metabox' ) ) {
 					do_action( "spf_{$this->unique}_save_after", $request, $post_id, $this );
 
 				}
-
 			}
 		}
 	}

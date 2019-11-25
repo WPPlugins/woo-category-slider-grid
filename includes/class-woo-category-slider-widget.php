@@ -20,9 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Woo_Category_Slider_Widget extends WP_Widget {
 
 	function __construct() {
-		parent::__construct( 'Woo_Category_Slider_Widget', __( 'Woo Category Slider', 'woo-category-slider' ),
+		parent::__construct(
+			'Woo_Category_Slider_Widget', __( 'Woo Category Slider', 'woo-category-slider' ),
 			array(
-				'description' => __( 'Display WooCommerce Category Slider.', 'woo-category-slider' ),
+				'description' => __( 'Display Category Slider for WooCommerce.', 'woo-category-slider' ),
 			)
 		);
 	}
@@ -80,10 +81,11 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 					$selected
 				);
 			}
-			echo "</select></p>";
+			echo '</select></p>';
 
 		} else {
-			echo sprintf( '<p>%1$s <a href="' . admin_url( 'post-new.php?post_type=sp_wcslider' ) . '">%3$s</a> %2$s</p>',
+			echo sprintf(
+				'<p>%1$s <a href="' . admin_url( 'post-new.php?post_type=sp_wcslider' ) . '">%3$s</a> %2$s</p>',
 				__( 'You did not generate any slider yet.', 'woo-category-slider' ),
 				__( 'to generate a new slider now.', 'woo-category-slider' ),
 				__( 'click here', 'woo-category-slider' )
@@ -106,27 +108,31 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 	}
 
 	private function shortcodes_list() {
-		$shortcodes = get_posts( array(
-			'post_type'   => 'sp_wcslider',
-			'post_status' => 'publish',
-		) );
+		$shortcodes = get_posts(
+			array(
+				'post_type'   => 'sp_wcslider',
+				'post_status' => 'publish',
+			)
+		);
 
 		if ( count( $shortcodes ) < 1 ) {
 			return array();
 		}
 
-		return array_map( function ( $shortcode ) {
-			return (object) array(
-				'id'    => absint( $shortcode->ID ),
-				'title' => esc_html( $shortcode->post_title ),
-			);
-		}, $shortcodes );
+		return array_map(
+			function ( $shortcode ) {
+					return (object) array(
+						'id'    => absint( $shortcode->ID ),
+						'title' => esc_html( $shortcode->post_title ),
+					);
+			}, $shortcodes
+		);
 	}
 
 }
 
 /**
- *  WooCommerce Category Slider Widget
+ *  Category Slider for WooCommerce Widget
  */
 function sp_wcs_shortcode_widget() {
 	register_widget( 'Woo_Category_Slider_Widget' );

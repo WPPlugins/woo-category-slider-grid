@@ -46,11 +46,11 @@ class SP_WCS_Display {
 						'default'    => true,
 					),
 					array(
-						'id'          => 'wcsp_section_title_color',
-						'type'        => 'color',
-						'title'       => __( 'Section Title Color', 'woo-category-slider' ),
-						'subtitle'    => __( 'Set color for category showcase section title.', 'woo-category-slider' ),
-						'default'     => '#444444',
+						'id'         => 'wcsp_section_title_color',
+						'type'       => 'color',
+						'title'      => __( 'Section Title Color', 'woo-category-slider' ),
+						'subtitle'   => __( 'Set color for category showcase section title.', 'woo-category-slider' ),
+						'default'    => '#444444',
 						'dependency' => array(
 							'wcsp_section_title',
 							'==',
@@ -63,7 +63,7 @@ class SP_WCS_Display {
 						'title'       => __( 'Margin from Section Title', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set margin for category showcase section title.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
-						'units'           => array(
+						'units'       => array(
 							esc_html__( 'px', 'woo-category-slider' ),
 							esc_html__( 'em', 'woo-category-slider' ),
 						),
@@ -74,7 +74,7 @@ class SP_WCS_Display {
 							'left'   => '0',
 							'unit'   => 'px',
 						),
-						'dependency' => array(
+						'dependency'  => array(
 							'wcsp_section_title',
 							'==',
 							'true',
@@ -92,45 +92,52 @@ class SP_WCS_Display {
 							esc_html__( 'px', 'woo-category-slider' ),
 						),
 						'default'     => array(
-							'all'   => '20',
-							'unit'  => 'px',
+							'all'  => '20',
+							'unit' => 'px',
 						),
 					),
 					array(
 						'id'          => 'wcsp_cat_content_position',
-						'type'        => 'selectf',
+						'type'        => 'image_select',
 						'title'       => __( 'Category Content Position', 'woo-category-slider' ),
 						'subtitle'    => __( 'Select a position for the category content.', 'woo-category-slider' ),
+						'class'       => 'wcsp_cat_content_position',
+						'option_name' => true,
 						'options'     => array(
 							'thumb-above-cont-below' => array(
-								'text'     => __( 'Thumbnail Above - Content Below', 'woo-category-slider' ),
-								'pro_only' => false,
+								'image'       => SP_WCS_URL . 'admin/img/below-content.jpg',
+								'option_name' => __( 'Below Content', 'woo-category-slider' ),
 							),
 							'cont-above-thumb-below' => array(
-								'text'     => __( 'Content Above - Thumbnail Below (Pro)', 'woo-category-slider' ),
-								'pro_only' => true,
+								'image'       => SP_WCS_URL . 'admin/img/above-content.jpg',
+								'option_name' => __( 'Above Content', 'woo-category-slider' ),
+								'pro_only'    => true,
 							),
 							'left-thumb-right-cont'  => array(
-								'text'     => __( 'Left Thumbnail - Right Content (Pro)', 'woo-category-slider' ),
-								'pro_only' => true,
+								'image'       => SP_WCS_URL . 'admin/img/right-content.jpg',
+								'option_name' => __( 'Right Content', 'woo-category-slider' ),
+								'pro_only'    => true,
 							),
 							'left-cont-right-thumb'  => array(
-								'text'     => __( 'Left Content - Right Thumbnail (Pro)', 'woo-category-slider' ),
-								'pro_only' => true,
+								'image'       => SP_WCS_URL . 'admin/img/left-content.jpg',
+								'option_name' => __( 'Left Content', 'woo-category-slider' ),
+								'pro_only'    => true,
 							),
 							'cont-over-thumb'        => array(
-								'text'     => __( 'Content Over Thumbnail (Pro)', 'woo-category-slider' ),
-								'pro_only' => true,
+								'image'       => SP_WCS_URL . 'admin/img/overlay-content.jpg',
+								'option_name' => __( 'Overlay Content', 'woo-category-slider' ),
+								'pro_only'    => true,
 							),
+
 						),
 						'default'     => 'thumb-above-cont-below',
 					),
 					array(
-						'id'          => 'wcsp_make_it_card_style',
-						'type'        => 'checkbox',
-						'title'       => __( 'Make it Card Style', 'woo-category-slider' ),
-						'subtitle'    => __( 'By checking it, you can bring a material feel into your design through customization.', 'woo-category-slider' ),
-						'default'     => false,
+						'id'       => 'wcsp_make_it_card_style',
+						'type'     => 'checkbox',
+						'title'    => __( 'Make it Card Style', 'woo-category-slider' ),
+						'subtitle' => __( 'By checking it, you can bring a material feel into your design through customization.', 'woo-category-slider' ),
+						'default'  => false,
 					),
 					array(
 						'id'          => 'wcsp_cat_border',
@@ -146,7 +153,7 @@ class SP_WCS_Display {
 							'color'       => '#e2e2e2',
 							'hover_color' => '#e2e2e2',
 						),
-						'dependency' => array(
+						'dependency'  => array(
 							'wcsp_make_it_card_style',
 							'==',
 							'true',
@@ -188,25 +195,25 @@ class SP_WCS_Display {
 						),
 					),
 					array(
-						'type'       => 'subheading',
-						'content'    => __( 'Category Content', 'woo-category-slider' ),
+						'type'    => 'subheading',
+						'content' => __( 'Category Content', 'woo-category-slider' ),
 					),
 					array(
-						'id'       => 'wcsp_cat_name',
-						'type'     => 'switcher',
-						'title'    => __( 'Category Name', 'woo-category-slider' ),
-						'subtitle' => __( 'Show/Hide category name.', 'woo-category-slider' ),
+						'id'         => 'wcsp_cat_name',
+						'type'       => 'switcher',
+						'title'      => __( 'Category Name', 'woo-category-slider' ),
+						'subtitle'   => __( 'Show/Hide category name.', 'woo-category-slider' ),
 						'text_on'    => __( 'Show', 'woo-category-slider' ),
 						'text_off'   => __( 'Hide', 'woo-category-slider' ),
 						'text_width' => 80,
-						'default'  => true,
+						'default'    => true,
 					),
 					array(
-						'id'          => 'wcsp_cat_name_color',
-						'type'        => 'color',
-						'title'       => __( 'Category Name Color', 'woo-category-slider' ),
-						'subtitle'    => __( 'Set category name color.', 'woo-category-slider' ),
-						'default'     => '#444444',
+						'id'         => 'wcsp_cat_name_color',
+						'type'       => 'color',
+						'title'      => __( 'Category Name Color', 'woo-category-slider' ),
+						'subtitle'   => __( 'Set category name color.', 'woo-category-slider' ),
+						'default'    => '#444444',
 						'dependency' => array(
 							'wcsp_cat_name',
 							'==',
@@ -219,7 +226,7 @@ class SP_WCS_Display {
 						'title'       => __( 'Category Name Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set category name margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
-						'units'           => array(
+						'units'       => array(
 							esc_html__( 'px', 'woo-category-slider' ),
 							esc_html__( 'em', 'woo-category-slider' ),
 						),
@@ -230,21 +237,21 @@ class SP_WCS_Display {
 							'left'   => '0',
 							'unit'   => 'px',
 						),
-						'dependency' => array(
+						'dependency'  => array(
 							'wcsp_cat_name',
 							'==',
 							'true',
 						),
 					),
 					array(
-						'id'       => 'wcsp_cat_product_count',
-						'type'     => 'switcher',
-						'title'    => __( 'Product Count', 'woo-category-slider' ),
-						'subtitle' => __( 'Show/Hide product count.', 'woo-category-slider' ),
+						'id'         => 'wcsp_cat_product_count',
+						'type'       => 'switcher',
+						'title'      => __( 'Product Count', 'woo-category-slider' ),
+						'subtitle'   => __( 'Show/Hide product count.', 'woo-category-slider' ),
 						'text_on'    => __( 'Show', 'woo-category-slider' ),
 						'text_off'   => __( 'Hide', 'woo-category-slider' ),
 						'text_width' => 80,
-						'default'  => true,
+						'default'    => true,
 						'dependency' => array( 'wcsp_cat_name', '==', 'true' ),
 					),
 					array(
@@ -276,11 +283,11 @@ class SP_WCS_Display {
 						'dependency' => array( 'wcsp_cat_name|wcsp_cat_product_count', '==|==', 'true|true' ),
 					),
 					array(
-						'id'          => 'wcsp_product_count_color',
-						'type'        => 'color',
-						'title'       => __( 'Product Count Color', 'woo-category-slider' ),
-						'subtitle'    => __( 'Set product count color.', 'woo-category-slider' ),
-						'default'     => '#777777',
+						'id'         => 'wcsp_product_count_color',
+						'type'       => 'color',
+						'title'      => __( 'Product Count Color', 'woo-category-slider' ),
+						'subtitle'   => __( 'Set product count color.', 'woo-category-slider' ),
+						'default'    => '#777777',
 						'dependency' => array(
 							'wcsp_cat_product_count_position|wcsp_cat_product_count|wcsp_cat_name',
 							'==|==|==',
@@ -293,7 +300,7 @@ class SP_WCS_Display {
 						'title'       => __( 'Product Count Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set product count margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
-						'units'           => array(
+						'units'       => array(
 							esc_html__( 'px', 'woo-category-slider' ),
 							esc_html__( 'em', 'woo-category-slider' ),
 						),
@@ -304,28 +311,28 @@ class SP_WCS_Display {
 							'left'   => '0',
 							'unit'   => 'px',
 						),
-						'dependency' => array(
+						'dependency'  => array(
 							'wcsp_cat_product_count_position|wcsp_cat_product_count|wcsp_cat_name',
 							'==|==|==',
 							'under_cat|true|true',
 						),
 					),
 					array(
-						'id'       => 'wcsp_cat_description',
+						'id'         => 'wcsp_cat_description',
 						'type'       => 'switcher',
-						'title'    => __( 'Description', 'woo-category-slider' ),
-						'subtitle' => __( 'Show/Hide description.', 'woo-category-slider' ),
+						'title'      => __( 'Description', 'woo-category-slider' ),
+						'subtitle'   => __( 'Show/Hide description.', 'woo-category-slider' ),
 						'text_on'    => __( 'Show', 'woo-category-slider' ),
 						'text_off'   => __( 'Hide', 'woo-category-slider' ),
 						'text_width' => 80,
 						'default'    => true,
 					),
 					array(
-						'id'          => 'wcsp_description_color',
-						'type'        => 'color',
-						'title'       => __( 'Description Color', 'woo-category-slider' ),
-						'subtitle'    => __( 'Set description color.', 'woo-category-slider' ),
-						'default'     => '#444444',
+						'id'         => 'wcsp_description_color',
+						'type'       => 'color',
+						'title'      => __( 'Description Color', 'woo-category-slider' ),
+						'subtitle'   => __( 'Set description color.', 'woo-category-slider' ),
+						'default'    => '#444444',
 						'dependency' => array(
 							'wcsp_cat_description',
 							'==',
@@ -338,7 +345,7 @@ class SP_WCS_Display {
 						'title'       => __( 'Description Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set description margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
-						'units'           => array(
+						'units'       => array(
 							esc_html__( 'px', 'woo-category-slider' ),
 							esc_html__( 'em', 'woo-category-slider' ),
 						),
@@ -349,17 +356,17 @@ class SP_WCS_Display {
 							'left'   => '0',
 							'unit'   => 'px',
 						),
-						'dependency' => array(
+						'dependency'  => array(
 							'wcsp_cat_description',
 							'==',
 							'true',
 						),
 					),
 					array(
-						'id'       => 'wcsp_cat_shop_now_button',
+						'id'         => 'wcsp_cat_shop_now_button',
 						'type'       => 'switcher',
-						'title'    => __( 'Shop Now Button', 'woo-category-slider' ),
-						'subtitle' => __( 'Show/Hide shop now button.', 'woo-category-slider' ),
+						'title'      => __( 'Shop Now Button', 'woo-category-slider' ),
+						'subtitle'   => __( 'Show/Hide shop now button.', 'woo-category-slider' ),
 						'text_on'    => __( 'Show', 'woo-category-slider' ),
 						'text_off'   => __( 'Hide', 'woo-category-slider' ),
 						'text_width' => 80,
@@ -404,7 +411,7 @@ class SP_WCS_Display {
 							'color'       => '#cc2b5e',
 							'hover_color' => '#af2435',
 						),
-						'dependency' => array( 'wcsp_cat_shop_now_button', '==', 'true' ),
+						'dependency'  => array( 'wcsp_cat_shop_now_button', '==', 'true' ),
 					),
 					array(
 						'id'          => 'wcsp_cat_button_margin',
@@ -412,7 +419,7 @@ class SP_WCS_Display {
 						'title'       => __( 'Button Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set shop now button margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
-						'units'           => array(
+						'units'       => array(
 							esc_html__( 'px', 'woo-category-slider' ),
 							esc_html__( 'em', 'woo-category-slider' ),
 						),
@@ -423,7 +430,7 @@ class SP_WCS_Display {
 							'left'   => '0',
 							'unit'   => 'px',
 						),
-						'dependency' => array( 'wcsp_cat_shop_now_button', '==', 'true' ),
+						'dependency'  => array( 'wcsp_cat_shop_now_button', '==', 'true' ),
 					),
 					array(
 						'id'         => 'wcsp_cat_link_target',
@@ -431,11 +438,11 @@ class SP_WCS_Display {
 						'title'      => __( 'Link Target', 'woo-category-slider' ),
 						'subtitle'   => __( 'Set link target.', 'woo-category-slider' ),
 						'options'    => array(
-							'_self'      => __( '_self', 'woo-category-slider' ),
-							'_blank'     => __( '_blank', 'woo-category-slider' ),
-							'_parent'    => __( '_parent', 'woo-category-slider' ),
-							'_top'       => __( '_top', 'woo-category-slider' ),
-							'framename'  => __( 'framename', 'woo-category-slider' ),
+							'_self'     => __( '_self', 'woo-category-slider' ),
+							'_blank'    => __( '_blank', 'woo-category-slider' ),
+							'_parent'   => __( '_parent', 'woo-category-slider' ),
+							'_top'      => __( '_top', 'woo-category-slider' ),
+							'framename' => __( 'framename', 'woo-category-slider' ),
 						),
 						'default'    => '_self',
 						'dependency' => array( 'wcsp_cat_shop_now_button', '==', 'true' ),

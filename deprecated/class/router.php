@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Woo Category Slider - route class
- * 
+ *
  * @since 1.0
  */
 class WPL_WCS_Router {
@@ -21,9 +21,9 @@ class WPL_WCS_Router {
 
 	/**
 	 * @since 1.0
-	 * 
+	 *
 	 * @static
-	 * 
+	 *
 	 * @return WPL_WCS_Router
 	 */
 	public static function instance() {
@@ -38,7 +38,7 @@ class WPL_WCS_Router {
 	 * Include the required files
 	 *
 	 * @since 1.0
-	 * 
+	 *
 	 * @return void
 	 */
 	function includes() {
@@ -49,22 +49,11 @@ class WPL_WCS_Router {
 	 * Function
 	 *
 	 * @since 1.0
-	 * 
+	 *
 	 * @return void
 	 */
 	function wpl_wcs_function() {
 		include_once WPL_WCS_PATH . 'includes/functions.php';
-	}
-
-	/**
-	 * MeatBox
-	 *
-	 * @since 1.0
-	 * 
-	 * @return void
-	 */
-	function wpl_wcs_metabox() {
-		include_once WPL_WCS_PATH . '/admin/views/metabox/sp-framework.php';
 	}
 
 }

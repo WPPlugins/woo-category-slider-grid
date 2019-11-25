@@ -153,7 +153,7 @@ class Woo_Category_Slider_Admin {
 	/**
 	 * Add plugin action menu
 	 *
-	 * @param array $links
+	 * @param array  $links
 	 * @param string $file
 	 *
 	 * @return array
@@ -226,7 +226,7 @@ class Woo_Category_Slider_Admin {
 		$screen = get_current_screen();
 		if ( 'sp_wcslider' == $screen->post_type ) {
 			$url  = 'https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post';
-			$text = sprintf( __( 'If you like <strong>WooCommerce Category Slider</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-category-slider' ), $url );
+			$text = sprintf( __( 'If you like <strong>Category Slider for WooCommerce</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-category-slider' ), $url );
 		}
 
 		return $text;
@@ -296,7 +296,7 @@ class Woo_Category_Slider_Admin {
 		$sign        = empty( $_GET ) ? '?' : '&';
 
 		echo '<div class="updated notice is-dismissible notice-sp-wcsp-woo"><p>';
-		echo __( 'Please ' . $type . ' <a href="' . $actual_link . $sign . 'sp-wcsp-woo=' . $type . '">WooCommerce</a> plugin to make the <b>WooCommerce Category Slider</b> work.', 'woo-category-slider' );
+		echo __( 'Please ' . $type . ' <a href="' . $actual_link . $sign . 'sp-wcsp-woo=' . $type . '">WooCommerce</a> plugin to make the <b>Category Slider for WooCommerce</b> work.', 'woo-category-slider' );
 		echo '</p></div>';
 	}
 

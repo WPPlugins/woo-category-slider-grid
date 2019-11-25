@@ -25,7 +25,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 		public $args = array(
 
 			// framework title.
-			'framework_title'         => 'Codestar Framework <small>by Codestar</small>',
+			'framework_title'         => 'ShapedPlugin',
 			'framework_class'         => '',
 
 			// menu settings.

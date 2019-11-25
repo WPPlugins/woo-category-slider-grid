@@ -2,7 +2,7 @@
  *
  * -----------------------------------------------------------
  *
- * Codestar Framework Gutenberg Block
+ * ShapedPlugin Gutenberg Block
  * A Simple and Lightweight WordPress Option Framework
  *
  * -----------------------------------------------------------

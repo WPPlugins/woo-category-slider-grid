@@ -57,17 +57,11 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 			// Initialize the action hooks.
 			$this->init_actions();
 
-			// Initialize the filter hooks.
-			$this->init_filters();
-
 			// Required class file include.
 			spl_autoload_register( array( $this, 'autoload' ) );
 
 			// Include required files.
 			$this->includes();
-
-			// instantiate classes.
-			$this->instantiate();
 
 		}
 
@@ -102,17 +96,6 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		 */
 		public function init_actions() {
 			add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
-			//add_action( 'manage_wpl_wcslider_posts_custom_column', array( $this, 'add_shortcode_form' ), 10, 2 );
-		}
-
-		/**
-		 * Initialize WordPress filter hooks
-		 *
-		 * @return void
-		 */
-		function init_filters() {
-			//add_filter( 'plugin_action_links', array( $this, 'add_plugin_action_links' ), 10, 2 );
-			//add_filter( 'manage_wpl_wcslider_posts_columns', array( $this, 'add_shortcode_column' ) );
 		}
 
 		/**
@@ -123,27 +106,6 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 			load_textdomain( 'woo-category-slider', WP_LANG_DIR . '/woo-category-slider-grid/languages/woo-category-slider-' . apply_filters( 'plugin_locale', get_locale(), 'woo-category-slider' ) . '.mo' );
 			load_plugin_textdomain( 'woo-category-slider', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
 		}
-
-		/**
-		 * Add plugin action menu
-		 *
-		 * @param array $links
-		 * @param string $file
-		 *
-		 * @return array
-		 */
-		// public function add_plugin_action_links( $links, $file ) {
-
-		// 	if ( WPL_WCS_BASENAME == $file ) {
-		// 		$new_links = sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=wpl_wcslider' ), __( 'Add Slider', 'woo-category-slider' ) );
-
-		// 		array_unshift( $links, $new_links );
-
-		// 		$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-category-slider-pro/' );
-		// 	}
-
-		// 	return $links;
-		// }
 
 		/**
 		 * Autoload class files on demand
@@ -160,17 +122,6 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 					require_once $filename;
 				}
 			}
-		}
-
-		/**
-		 * Instantiate all the required classes
-		 *
-		 * @since 1.0
-		 */
-		public function instantiate() {
-			$this->shortcode = WPL_WCS_Shortcode::getInstance();
-
-			do_action( 'wpl_wcs_instantiate', $this );
 		}
 
 		/**
@@ -191,44 +142,8 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		 */
 		public function includes() {
 			$this->page()->wpl_wcs_function();
-			$this->page()->wpl_wcs_metabox();
 			$this->router->includes();
 		}
-
-		/**
-		 * ShortCode Column
-		 *
-		 * @param $columns
-		 *
-		 * @return array
-		 */
-		// public function add_shortcode_column() {
-		// 	$new_columns['cb']        = '<input type="checkbox" />';
-		// 	$new_columns['title']     = __( 'Title', 'woo-category-slider' );
-		// 	$new_columns['shortcode'] = __( 'Shortcode', 'woo-category-slider' );
-		// 	$new_columns['']          = '';
-		// 	$new_columns['date']      = __( 'Date', 'woo-category-slider' );
-
-		// 	return $new_columns;
-		// }
-
-		/**
-		 * ShortCode Column Form
-		 *
-		 * @param $column
-		 * @param $post_id
-		 */
-		// public function add_shortcode_form( $column, $post_id ) {
-		// 	switch ( $column ) {
-		// 		case 'shortcode':
-		// 			$column_field = '<input style="width: 230px;padding: 6px;" type="text" onClick="this.select();" readonly="readonly" value="[woo_cat_slider ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
-		// 			echo $column_field;
-		// 			break;
-		// 		default:
-		// 			break;
-
-		// 	} // end switch
-		// }
 
 	}
 }

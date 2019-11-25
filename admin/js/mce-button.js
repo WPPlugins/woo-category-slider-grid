@@ -4,7 +4,7 @@
             text: false,
             icon: false,
             image: url + '/woo-category-slider-icon.svg',
-            tooltip: 'WooCommerce Category Slider',
+            tooltip: 'Category Slider for WooCommerce',
             onclick: function () {
                 editor.windowManager.open({
                     title: 'Insert Shortcode',

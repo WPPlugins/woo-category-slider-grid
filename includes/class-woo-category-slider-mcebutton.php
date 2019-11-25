@@ -21,7 +21,7 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 
 		/**
 		 * Initiator
-		 * 
+		 *
 		 * @since 1.0.0
 		 */
 		public static function init() {
@@ -30,7 +30,7 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 
 		/**
 		 * Constructor
-		 * 
+		 *
 		 * @since 1.0.0
 		 */
 		public function __construct() {
@@ -66,34 +66,36 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 
 		/**
 		 * Function to fetch cpt posts list
-		 * 
+		 *
 		 * @since 1.0.0
-		 * 
+		 *
 		 * @return string
 		 */
 		public function posts( $post_type ) {
 			global $wpdb;
-			$cpt_type = $post_type;
+			$cpt_type        = $post_type;
 			$cpt_post_status = 'publish';
-			$cpt = $wpdb->get_results( $wpdb->prepare(
-				"SELECT ID, post_title
+			$cpt             = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT ID, post_title
 				FROM $wpdb->posts 
 				WHERE $wpdb->posts.post_type = %s
 				AND $wpdb->posts.post_status = %s
 				ORDER BY ID DESC",
-				$cpt_type,
-				$cpt_post_status
-			));
+					$cpt_type,
+					$cpt_post_status
+				)
+			);
 
 			$list = array();
 
 			foreach ( $cpt as $post ) {
-				$selected = '';
-				$post_id = $post->ID;
+				$selected  = '';
+				$post_id   = $post->ID;
 				$post_name = $post->post_title;
-				$list[] = array(
-					'text' => $post_name,
-					'value' => $post_id
+				$list[]    = array(
+					'text'  => $post_name,
+					'value' => $post_id,
 				);
 			}
 
@@ -102,9 +104,9 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 
 		/**
 		 * Function to fetch buttons
-		 * 
+		 *
 		 * @since 1.0.0
-		 * 
+		 *
 		 * @return string
 		 */
 		public function wcs_list_ajax() {
@@ -116,16 +118,16 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 
 		/**
 		 * Function to output button list ajax script
-		 * 
+		 *
 		 * @since 1.0.0
-		 * 
+		 *
 		 * @return string
 		 */
 		public function wcs_cpt_list() {
 			// create nonce.
 			global $current_screen;
 			$current_screen->post_type;
-			if ( $current_screen == 'post' || 'page') {
+			if ( $current_screen == 'post' || 'page' ) {
 				$nonce = wp_create_nonce( 'sp-mce-nonce' );
 				?>
 				<script type="text/javascript">

@@ -31,7 +31,7 @@ class SP_WCS_Metaboxs {
 		SP_WCS::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'WooCommerce Category Slider', 'woo-category-slider' ),
+				'title'        => __( 'Category Slider for WooCommerce', 'woo-category-slider' ),
 				'post_type'    => 'sp_wcslider',
 				'show_restore' => false,
 				'context'      => 'normal',

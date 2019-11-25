@@ -72,9 +72,6 @@ class WPL_WCS_Front_Scripts {
 		wp_enqueue_style( 'wpl-wcs-style', WPL_WCS_URL . 'public/assets/css/style.css', array(), WPL_WCS_VERSION );
 		wp_enqueue_style( 'wpl-wcs-responsive', WPL_WCS_URL . 'public/assets/css/responsive.css', array(), WPL_WCS_VERSION );
 
-		// Fonts.
-		wp_enqueue_style( 'wpl-wcs-google-fonts', $this->wpl_wcs_google_fonts_url(), array(), WPL_WCS_VERSION );
-
 		// JS Files.
 		wp_register_script( 'wpl-wcs-slick-js', WPL_WCS_URL . 'public/assets/js/slick.min.js', array( 'jquery' ), WPL_WCS_VERSION, true );
 		wp_register_script( 'wpl-wcs-slick-config', WPL_WCS_URL . 'public/assets/js/slick-config.js', array( 'jquery' ), WPL_WCS_VERSION, true );

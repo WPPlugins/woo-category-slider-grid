@@ -94,11 +94,11 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 						'hide_empty' => 0,
 						'parent'     => 0,
 					);
-					$tags = get_terms( $taxonomies, $cat_args );
+					$tags       = get_terms( $taxonomies, $cat_args );
 
 					if ( ! is_wp_error( $tags ) && ! empty( $tags ) ) {
 						foreach ( $tags as $tag ) {
-							$options[$tag->term_id] = $tag->name . ' (' . $tag->count . ')';
+							$options[ $tag->term_id ] = $tag->name . ' (' . $tag->count . ')';
 						}
 					}
 

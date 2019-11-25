@@ -40,7 +40,7 @@ class SP_WCS_Advanced {
 						'id'       => 'wcsp_delete_all_data',
 						'type'     => 'checkbox',
 						'title'    => __( 'Remove Data when Delete', 'woo-category-slider' ),
-						'subtitle' => __( 'Check this box if you would like WooCommerce Category Slider to completely remove all of its data when the plugin is deleted.', 'woo-category-slider' ),
+						'subtitle' => __( 'Check this box if you would like Category Slider for WooCommerce to completely remove all of its data when the plugin is deleted.', 'woo-category-slider' ),
 						'default'  => false,
 					),
 					array(

@@ -15,7 +15,7 @@ class Woo_Category_Slider_Help {
 	 * Add SubMenu Page
 	 */
 	public function help_page() {
-		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'WooCommerce Category Slider Help', 'woo-category-slider' ), __( 'Help', 'woo-category-slider' ), 'manage_options', 'wcsp_help', array( $this, 'help_page_callback' ) );
+		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'Category Slider for WooCommerce Help', 'woo-category-slider' ), __( 'Help', 'woo-category-slider' ), 'manage_options', 'wcsp_help', array( $this, 'help_page_callback' ) );
 	}
 
 	/**
@@ -24,9 +24,12 @@ class Woo_Category_Slider_Help {
 	public function help_page_callback() {
 		?>
 		<div class="wrap about-wrap sp-wcsp-help">
-			<h1><?php _e( 'Welcome to WooCommerce Category Slider!', 'woo-category-slider' ); ?></h1>
-			<p class="about-text"><?php _e( 'Thank you for installing WooCommerce Category Slider! You\'re now running the most popular WooCommerce Category Slider plugin. This video will help you get started with the plugin.', 'woo-category-slider' );
-				?></p>
+			<h1><?php _e( 'Welcome to Category Slider for WooCommerce!', 'woo-category-slider' ); ?></h1>
+			<p class="about-text">
+			<?php
+			_e( 'Thank you for installing Category Slider for WooCommerce! You\'re now running the most popular WooCommerce Category Slider plugin. This video will help you get started with the plugin.', 'woo-category-slider' );
+			?>
+				</p>
 			<div class="wp-badge"></div>
 
 			<hr>
@@ -50,7 +53,7 @@ class Woo_Category_Slider_Help {
 					<div class="sp-wcsp-feature sp-wcsp-text-center">
 						<i class="sp-wcsp-font fa fa-file-text" aria-hidden="true"></i>
 						<h3>Looking for Documentation?</h3>
-						<p>We have detailed documentation on every aspect of WooCommerce Category Slider.</p>
+						<p>We have detailed documentation on every aspect of Category Slider for WooCommerce.</p>
 						<a href="https://shapedplugin.com/docs/docs/woocommerce-category-slider/" target="_blank" class="button button-primary">Documentation</a>
 					</div>
 				</div>
@@ -58,7 +61,7 @@ class Woo_Category_Slider_Help {
 					<div class="sp-wcsp-feature sp-wcsp-text-center">
 						<i class="sp-wcsp-font fa fa-thumbs-up" aria-hidden="true"></i>
 						<h3>Like This Plugin?</h3>
-						<p>If you like WooCommerce Category Slider, please leave us a 5 star rating.</p>
+						<p>If you like Category Slider for WooCommerce, please leave us a 5 star rating.</p>
 						<a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank" class="button button-primary">Rate the Plugin</a>
 					</div>
 				</div>

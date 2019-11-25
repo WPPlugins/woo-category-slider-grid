@@ -13,6 +13,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
 $preloader_image = SP_WCS_URL . 'public/img/preloader.gif';
 if ( ! empty( $preloader_image ) ) {
 	$output .= '<div id="wcsp-preloader-' . $post_id . '" class="sp-wcsp-preloader"><img src=" ' . $preloader_image . ' "/></div>';

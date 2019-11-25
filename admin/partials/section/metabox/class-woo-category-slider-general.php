@@ -44,16 +44,16 @@ class SP_WCS_General {
 						'class'       => 'wcsp_layout_presets',
 						'option_name' => true,
 						'options'     => array(
-							'slider'        => array(
+							'slider' => array(
 								'image'       => SP_WCS_URL . 'admin/img/slider.png',
 								'option_name' => __( 'Slider', 'woo-category-slider' ),
 							),
-							'grid'            => array(
+							'grid'   => array(
 								'image'       => SP_WCS_URL . 'admin/img/grid.png',
 								'option_name' => __( 'Grid', 'woo-category-slider' ),
 								'pro_only'    => true,
 							),
-							'block'          => array(
+							'block'  => array(
 								'image'       => SP_WCS_URL . 'admin/img/block.png',
 								'option_name' => __( 'Block', 'woo-category-slider' ),
 								'pro_only'    => true,
@@ -74,19 +74,36 @@ class SP_WCS_General {
 							'tablet'        => '2',
 							'mobile'        => '1',
 						),
-						'help'=> '<i class="fa fa-television"></i> LARGE DESKTOP - Screens larger than 1280px.<br/>
+						'help'     => '<i class="fa fa-television"></i> LARGE DESKTOP - Screens larger than 1280px.<br/>
 							<i class="fa fa-desktop"></i> DESKTOP - Screens smaller than 1280px.<br/>
 							<i class="fa fa-laptop"></i> LAPTOP - Screens smaller than 980px.<br/>
 							<i class="fa fa-tablet"></i> TABLET - Screens smaller than 736px.<br/>
 							<i class="fa fa-mobile"></i> MOBILE - Screens smaller than 480px.<br/>',
 					),
 					array(
-						'id'         => 'wcsp_filter_categories',
-						'type'       => 'selectf',
-						'title'      => __( 'Filter Categories', 'woo-category-slider' ),
-						'subtitle'   => __( 'Select an option to filter the categories.', 'woo-category-slider' ),
-						'options'    => array(
-							'all' => array(
+						'id'       => 'wcsp_child_categories',
+						'type'     => 'button_setf',
+						'title'    => __( 'Category Type', 'woo-category-slider' ),
+						'subtitle' => __( 'Select a category type.', 'woo-category-slider' ),
+						'options'  => array(
+							'hide'             => array(
+								'text'     => __( 'Parent', 'woo-category-slider' ),
+								'pro_only' => false,
+							),
+							'parent_and_child' => array(
+								'text'     => __( 'Parent and Child (Pro)', 'woo-category-slider' ),
+								'pro_only' => true,
+							),
+						),
+						'default'  => 'hide',
+					),
+					array(
+						'id'       => 'wcsp_filter_categories',
+						'type'     => 'selectf',
+						'title'    => __( 'Filter Categories', 'woo-category-slider' ),
+						'subtitle' => __( 'Select an option to filter the categories.', 'woo-category-slider' ),
+						'options'  => array(
+							'all'      => array(
 								'text'     => __( 'All', 'woo-category-slider' ),
 								'pro_only' => false,
 							),
@@ -94,12 +111,12 @@ class SP_WCS_General {
 								'text'     => __( 'Specific', 'woo-category-slider' ),
 								'pro_only' => false,
 							),
-							'exclude' => array(
+							'exclude'  => array(
 								'text'     => __( 'Exclude (Pro)', 'woo-category-slider' ),
 								'pro_only' => true,
 							),
 						),
-						'default'    => 'all',
+						'default'  => 'all',
 					),
 					array(
 						'id'          => 'wcsp_categories_list',
@@ -108,7 +125,7 @@ class SP_WCS_General {
 						'subtitle'    => __( 'Choose the specific category(s) to show.', 'woo-category-slider' ),
 						'options'     => 'sp_wcsp_categories',
 						'attributes'  => array(
-							'style'   => 'width: 280px;',
+							'style' => 'width: 280px;',
 						),
 						'multiple'    => 'multiple',
 						'placeholder' => __( 'Select Category(s)', 'woo-category-slider' ),
@@ -120,36 +137,11 @@ class SP_WCS_General {
 						),
 					),
 					array(
-						'id'         => 'wcsp_hide_empty_categories',
-						'type'       => 'checkbox',
-						'title'      => __( 'Hide Empty Categories', 'woo-category-slider' ),
-						'subtitle'   => __( 'Check to hide empty categories from the slider.', 'woo-category-slider' ),
-						'default'    => false,
-					),
-					array(
-						'id'         => 'wcsp_child_categories',
-						'type'       => 'button_setf',
-						'title'      => __( 'Display Child/Subcategories', 'woo-category-slider' ),
-						'subtitle'   => __( 'Select an option to show/hide child or subcategories.', 'woo-category-slider' ),
-						'options'  => array(
-							'hide'          => array(
-								'text'     => __( 'Hide', 'woo-category-slider' ),
-								'pro_only' => false,
-							),
-							'beside_parent' => array(
-								'text'     => __( 'Beside Parent', 'woo-category-slider' ),
-								'pro_only' => false,
-							),
-							'below_parent'  => array(
-								'text'     => __( 'Below Parent (Pro)', 'woo-category-slider' ),
-								'pro_only' => true,
-							),
-							'child_only'    => array(
-								'text'     => __( 'Child Only (Pro)', 'woo-category-slider' ),
-								'pro_only' => true,
-							),
-						),
-						'default'  => 'hide',
+						'id'       => 'wcsp_hide_empty_categories',
+						'type'     => 'checkbox',
+						'title'    => __( 'Hide Empty Categories', 'woo-category-slider' ),
+						'subtitle' => __( 'Check to hide empty categories from the slider.', 'woo-category-slider' ),
+						'default'  => false,
 					),
 					array(
 						'id'              => 'wcsp_number_of_total_categories',
@@ -166,11 +158,11 @@ class SP_WCS_General {
 						),
 					),
 					array(
-						'id'      => 'wcsp_order_by',
-						'type'    => 'select',
-						'title'   => __( 'Order by', 'woo-category-slider' ),
-						'subtitle'    => __( 'Select an order by option.', 'woo-category-slider' ),
-						'options' => array(
+						'id'       => 'wcsp_order_by',
+						'type'     => 'select',
+						'title'    => __( 'Order by', 'woo-category-slider' ),
+						'subtitle' => __( 'Select an order by option.', 'woo-category-slider' ),
+						'options'  => array(
 							'ID'         => __( 'ID', 'woo-category-slider' ),
 							'name'       => __( 'Name', 'woo-category-slider' ),
 							'date'       => __( 'Date', 'woo-category-slider' ),
@@ -178,7 +170,7 @@ class SP_WCS_General {
 							'count'      => __( 'Count number of product', 'woo-category-slider' ),
 							'none'       => __( 'None', 'woo-category-slider' ),
 						),
-						'default' => 'date',
+						'default'  => 'date',
 					),
 					array(
 						'id'       => 'wcsp_order',

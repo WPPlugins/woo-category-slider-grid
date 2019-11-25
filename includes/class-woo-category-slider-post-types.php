@@ -87,7 +87,7 @@ class Woo_Category_Slider_Post_Type {
 				'not_found'          => esc_html__( 'No Category Slider Found', 'woo-category-slider' ),
 				'not_found_in_trash' => esc_html__( 'No Category Slider Found in Trash', 'woo-category-slider' ),
 				'parent'             => esc_html__( 'Parent Category Slider', 'woo-category-slider' ),
-				'all_items'          => esc_html__( 'All Cat Sliders', 'woo-category-slider' ),
+				'all_items'          => esc_html__( 'Manage Sliders', 'woo-category-slider' ),
 			)
 		);
 
