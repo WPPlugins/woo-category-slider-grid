@@ -1064,7 +1064,6 @@ Category Slider for WooCommerce Custom CSS.
 .spf-field-border .spf--input select, .spf-field-spacing .spf--input select, .spf-field-column .spf--input select, .spf-field-dimensions .spf--input select, .spf-field-dimensions_advanced .spf--input select,
 .spf-field-box_shadow .spf--input select {
   margin: 0;
-  line-height: 26px;
 }
 
 .spf-field-border .spf--input input, .spf-field-spacing .spf--input input, .spf-field-column .spf--input input, .spf-field-dimensions .spf--input input, .spf-field-dimensions_advanced .spf--input input,
@@ -1076,6 +1075,26 @@ Category Slider for WooCommerce Custom CSS.
   width: 65px;
   max-width: 100%;
   text-align: center;
+}
+.spf-field-spacing.wcsp-cat-button-margin .spf--input input,
+.spf-field-spacing.wcsp-description-margin .spf--input input,
+.spf-field-spacing.wcsp-cat-name-margin .spf--input input,
+.spf-field-spacing.wcsp-section-title-margin .spf--input input,
+.spf-field-spacing.wcsp-thumb-margin .spf--input input,
+.spf-field-column .spf--input input {
+  border-radius: 0 4px 4px 0;
+}
+
+.spf-field-spacing.wcsp-cat-padding .spf--input input,
+.spf-field-border .spf--input input,
+.spf-field-dimensions_advanced.wcsp-cat-thum-size .spf--input input{
+  border-radius: 0;
+}
+
+.spf-field-spacing.wcsp-space-between-cat .spf--input input,
+.spf-field-spacing.wcsp-auto-play-speed .spf--input input,
+.spf-field-spacing.wcsp-standard-scroll-speed .spf--input input{
+  border-radius: 4px 0 0 4px;
 }
 
 .spf-field-border .spf--label, .spf-field-spacing .spf--label, .spf-field-column .spf--label, .spf-field-dimensions .spf--label, .spf-field-dimensions_advanced .spf--label,
@@ -1096,14 +1115,16 @@ Category Slider for WooCommerce Custom CSS.
 .spf-field-box_shadow .spf--label-icon {
   min-width: 20px;
   border-right: 0;
-  border-radius: 2px 0 0 2px;
+  border-radius: 4px 0 0 4px;
+  min-height: 28px;
 }
 
 .spf-field-border .spf--label-unit, .spf-field-spacing .spf--label-unit, .spf-field-column .spf--label-unit, .spf-field-dimensions .spf--label-unit, .spf-field-dimensions_advanced .spf--label-unit,
 .spf-field-box_shadow .spf--label-unit {
   color: #999;
   border-left: 0;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 4px 4px 0;
+  min-height: 28px;
 }
 
 /* Border & Box-Shadow */
@@ -2426,7 +2447,7 @@ Category Slider for WooCommerce Custom CSS.
 .spf-field-typography .spf--input {
   margin: 0;
   width: 100%;
-  padding: 5px 5px;
+  border-radius: 4px 0 0 4px;
 }
 
 .spf-field-typography .spf--unit {
@@ -2439,7 +2460,7 @@ Category Slider for WooCommerce Custom CSS.
   color: #777;
   border: 1px solid #ddd;
   background-color: #eee;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 4px 4px 0;
   border-left: 0;
 }
 

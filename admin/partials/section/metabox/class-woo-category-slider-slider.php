@@ -45,6 +45,7 @@ class SP_WCS_Slider {
 					array(
 						'id'              => 'wcsp_auto_play_speed',
 						'type'            => 'spacing',
+						'class'           => 'wcsp-auto-play-speed',
 						'title'           => __( 'AutoPlay Speed', 'woo-category-slider' ),
 						'subtitle'        => __( 'Set auto play speed. Default value is 3000 milliseconds.', 'woo-category-slider' ),
 						'all'             => true,
@@ -66,6 +67,7 @@ class SP_WCS_Slider {
 					array(
 						'id'              => 'wcsp_standard_scroll_speed',
 						'type'            => 'spacing',
+						'class'           => 'wcsp-standard-scroll-speed',
 						'title'           => __( 'Scroll Speed', 'woo-category-slider' ),
 						'subtitle'        => __( 'Set pagination/slide scroll speed. Default value is 600 milliseconds.', 'woo-category-slider' ),
 						'all'             => true,
@@ -156,6 +158,7 @@ class SP_WCS_Slider {
 					array(
 						'id'          => 'wcsp_nav_border',
 						'type'        => 'border',
+						'class'       => 'wcsp-nav-border',
 						'title'       => __( 'Navigation Border', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set border for the slider navigation.', 'woo-category-slider' ),
 						'all'         => true,

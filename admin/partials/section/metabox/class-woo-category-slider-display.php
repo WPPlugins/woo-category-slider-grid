@@ -60,6 +60,7 @@ class SP_WCS_Display {
 					array(
 						'id'          => 'wcsp_section_title_margin',
 						'type'        => 'spacing',
+						'class'       => 'wcsp-section-title-margin',
 						'title'       => __( 'Margin from Section Title', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set margin for category showcase section title.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
@@ -83,6 +84,7 @@ class SP_WCS_Display {
 					array(
 						'id'          => 'wcsp_space_between_cat',
 						'type'        => 'spacing',
+						'class'       => 'wcsp-space-between-cat',
 						'title'       => __( 'Space Between Categories', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set space between categories.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
@@ -181,6 +183,7 @@ class SP_WCS_Display {
 					array(
 						'id'          => 'wcsp_cat_padding',
 						'type'        => 'spacing',
+						'class'       => 'wcsp-cat-padding',
 						'title'       => __( 'Inner Padding', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set category content inner padding.', 'woo-category-slider' ),
 						'output_mode' => 'padding',
@@ -223,6 +226,7 @@ class SP_WCS_Display {
 					array(
 						'id'          => 'wcsp_cat_name_margin',
 						'type'        => 'spacing',
+						'class'       => 'wcsp-cat-name-margin',
 						'title'       => __( 'Category Name Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set category name margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
@@ -342,6 +346,7 @@ class SP_WCS_Display {
 					array(
 						'id'          => 'wcsp_description_margin',
 						'type'        => 'spacing',
+						'class'       => 'wcsp-description-margin',
 						'title'       => __( 'Description Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set description margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',
@@ -416,6 +421,7 @@ class SP_WCS_Display {
 					array(
 						'id'          => 'wcsp_cat_button_margin',
 						'type'        => 'spacing',
+						'class'       => 'wcsp-cat-button-margin',
 						'title'       => __( 'Button Margin', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set shop now button margin.', 'woo-category-slider' ),
 						'output_mode' => 'margin',

@@ -64,6 +64,7 @@ class SP_WCS_Thumbnail {
 						'title'             => __( 'Custom Size', 'woo-category-slider' ),
 						'subtitle'          => __( 'Set a custom width and height of the thumbnail.', 'woo-category-slider' ),
 						'chosen'            => true,
+						'class'             => 'wcsp-cat-thum-size',
 						'bottom'            => false,
 						'left'              => false,
 						'color'             => false,
@@ -85,7 +86,7 @@ class SP_WCS_Thumbnail {
 						'attributes'        => array(
 							'min' => 0,
 						),
-						'dependency' => array(
+						'dependency'        => array(
 							'wcsp_thumbnail|wcsp_thumbnail_size',
 							'==|==',
 							'true|custom',
@@ -98,15 +99,15 @@ class SP_WCS_Thumbnail {
 						'subtitle'   => __( 'Choose a shape for thumbnail.', 'woo-category-slider' ),
 						'options'    => array(
 							'square'  => array(
-								'text' => __( 'Square', 'woo-category-slider' ),
+								'text'     => __( 'Square', 'woo-category-slider' ),
 								'pro_only' => false,
 							),
 							'rounded' => array(
-								'text' => __( 'Rounded (Pro)', 'woo-category-slider' ),
+								'text'     => __( 'Rounded (Pro)', 'woo-category-slider' ),
 								'pro_only' => true,
 							),
 							'circle'  => array(
-								'text' => __( 'Circle (Pro)', 'woo-category-slider' ),
+								'text'     => __( 'Circle (Pro)', 'woo-category-slider' ),
 								'pro_only' => true,
 							),
 						),
@@ -123,7 +124,7 @@ class SP_WCS_Thumbnail {
 						'title'      => __( 'Border', 'woo-category-slider' ),
 						'subtitle'   => __( 'Border on/off.', 'woo-category-slider' ),
 						'options'    => array(
-							'border'     => array(
+							'border' => array(
 								'text'     => __( 'Border', 'woo-category-slider' ),
 								'pro_only' => false,
 							),
@@ -140,6 +141,7 @@ class SP_WCS_Thumbnail {
 						'type'        => 'border',
 						'title'       => __( 'Border', 'woo-category-slider' ),
 						'subtitle'    => __( 'Set border for thumbnail.', 'woo-category-slider' ),
+						'class'       => 'wcsp-cat-thumb-border',
 						'hover_color' => true,
 						'default'     => array(
 							'top'         => '1',
@@ -149,19 +151,20 @@ class SP_WCS_Thumbnail {
 							'color'       => '#e2e2e2',
 							'hover_color' => '#e2e2e2',
 						),
-						'dependency' => array(
+						'dependency'  => array(
 							'wcsp_thumbnail|wcsp_cat_border_box_shadow',
 							'==|==',
 							'true|true',
 						),
 					),
 					array(
-						'id'          => 'wcsp_thumb_margin',
-						'type'        => 'spacing',
-						'title'       => __( 'Margin', 'woo-category-slider' ),
-						'subtitle'    => __( 'Set margin for thumbnail.', 'woo-category-slider' ),
-						'units'       => array( 'px', '%' ),
-						'default'     => array(
+						'id'         => 'wcsp_thumb_margin',
+						'type'       => 'spacing',
+						'title'      => __( 'Margin', 'woo-category-slider' ),
+						'subtitle'   => __( 'Set margin for thumbnail.', 'woo-category-slider' ),
+						'class'      => 'wcsp-thumb-margin',
+						'units'      => array( 'px', '%' ),
+						'default'    => array(
 							'top'    => '0',
 							'right'  => '0',
 							'bottom' => '0',
