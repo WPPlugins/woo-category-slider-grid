@@ -83,7 +83,6 @@ class Woo_Category_Slider_Public {
 			wp_register_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), $this->version, 'all' );
 		}
 		wp_register_style( $this->plugin_name, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
-		wp_register_style( 'sp-wcs-responsive', SP_WCS_URL . 'public/public/css/responsive' . $this->suffix . '.css', array(), $this->version, 'all' );
 
 	}
 

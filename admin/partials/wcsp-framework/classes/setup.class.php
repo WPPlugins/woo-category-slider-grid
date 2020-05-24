@@ -54,9 +54,6 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		// setup.
 		public static function setup() {
 
-			// welcome page.
-			self::include_plugin_file( 'views/welcome.php' );
-
 			// setup options.
 			$params = array();
 			if ( ! empty( self::$args['options'] ) ) {

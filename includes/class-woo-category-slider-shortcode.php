@@ -162,7 +162,6 @@ class Woo_Category_Slider_Shortcode {
 
 		wp_enqueue_style( 'sp-wcs-font-awesome' );
 		wp_enqueue_style( 'woo-category-slider-grid' );
-		wp_enqueue_style( 'sp-wcs-responsive' );
 
 		/**
 		 * Filter Category.

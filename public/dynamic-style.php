@@ -142,7 +142,8 @@ $nav_border_hover_color      = isset( $nav_border['hover_color'] ) ? $nav_border
 $nav_colors_hover_color      = isset( $nav_colors['hover_color'] ) ? $nav_colors['hover_color'] : '';
 $nav_colors_hover_background = isset( $nav_colors['hover_background'] ) ? $nav_colors['hover_background'] : '';
 $dynamic_style              .= '.sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-button-prev, .sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-button-next{
-	border: ' . $nav_border_all . 'px ' . $nav_border_style . ' ' . $nav_border_color . ';
+	outline: ' . $nav_border_all . 'px ' . $nav_border_style . ' ' . $nav_border_color . ';
+    outline-offset: -' . $nav_border_all . 'px;
 	color: ' . $nav_colors_color . ';
 	background: ' . $nav_colors_background . ';
 	height: 30px;
@@ -152,7 +153,7 @@ $dynamic_style              .= '.sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-b
 }
 .sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-button-prev:hover,
 .sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-button-next:hover{
-	border-color: ' . $nav_border_hover_color . ';
+	outline-color: ' . $nav_border_hover_color . ';
 	color: ' . $nav_colors_hover_color . ';
 	background: ' . $nav_colors_hover_background . ';
 }';
