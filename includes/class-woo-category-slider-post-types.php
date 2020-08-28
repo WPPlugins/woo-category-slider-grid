@@ -105,7 +105,7 @@ class Woo_Category_Slider_Post_Type {
 				'hierarchical'        => false,
 				'query_var'           => false,
 				'supports'            => array( 'title' ),
-				'menu_position'       => 56,
+				'menu_position'       => 25,
 				'capability_type'     => 'post',
 			)
 		);

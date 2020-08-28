@@ -57,8 +57,8 @@ class Woo_Category_Slider_Updates {
 		$installed_version = get_option( 'woo_category_slider_version' );
 
 		if ( false === $installed_version ) {
-			update_option( 'woo_category_slider_version', '1.2.1' );
-			update_option( 'woo_category_slider_db_version', '1.2.1' );
+			update_option( 'woo_category_slider_version', SP_WCS_VERSION );
+			update_option( 'woo_category_slider_db_version', SP_WCS_VERSION );
 		}
 
 		if ( version_compare( $installed_version, SP_WCS_VERSION, '<' ) ) {
