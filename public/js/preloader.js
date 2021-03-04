@@ -4,7 +4,7 @@
         var wcsp_id = $(this).attr('id'),
             parents_class = jQuery('#' + wcsp_id).parent('.sp-wcsp-slider-area'),
             parents_siblings_id = parents_class.find('.sp-wcsp-preloader').attr('id');
-        jQuery(window).load(function () {
+        jQuery(document).ready(function() {
             jQuery('#' + parents_siblings_id).animate({ opacity: 0 }, 600).remove();
             jQuery('#' + wcsp_id).animate({ opacity: 1 }, 600)  
         })

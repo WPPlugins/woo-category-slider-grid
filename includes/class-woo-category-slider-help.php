@@ -54,7 +54,7 @@ class Woo_Category_Slider_Help {
 						<i class="sp-wcsp-font fa fa-file-text" aria-hidden="true"></i>
 						<h3>Looking for Documentation?</h3>
 						<p>We have detailed documentation on every aspect of Category Slider for WooCommerce.</p>
-						<a href="https://shapedplugin.com/docs/docs/woocommerce-category-slider/" target="_blank" class="button button-primary">Documentation</a>
+						<a href="https://shapedplugin.com/docs/docs/woocommerce-category-slider/introduction/" target="_blank" class="button button-primary">Documentation</a>
 					</div>
 				</div>
 				<div class="col">

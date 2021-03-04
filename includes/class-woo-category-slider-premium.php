@@ -175,9 +175,9 @@ class Woo_Category_Slider_Premium {
 			</div>
 			<hr>
 			<div class="sp-wcsp-join-community sp-wcsp-text-center">
-				<h2>Join the <b>5000+</b> Happy Users Worldwide!</h2>
+				<h2>Join the <b>6000+</b> Happy Users Worldwide!</h2>
 				<a class="wcsp-upgrade-btn" target="_blank" href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/">Get a license instantly</a>
-				<p>Every purchase comes with <b>7-day</b> money back guarantee and access to our incredibly Top-notch Support with lightening-fast response time and 100% satisfaction rate. One-Time payment, lifetime automatic update.</p>
+				<p>Every purchase comes with <b>14-days</b> money back guarantee and access to our incredibly Top-notch Support with lightening-fast response time and 100% satisfaction rate.</p>
 			</div>
 			<br>
 			<br>
