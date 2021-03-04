@@ -4644,6 +4644,9 @@ Category Slider for WooCommerce Custom CSS.
   margin-top: 30px;
   margin-left: 0;
 }
+#sp_wcsp_shortcode_banner_options .postbox-header,
+#sp_wcsp_shortcode_options .postbox-header,
+#sp_wcsp_display_shortcode .postbox-header,
 #sp_wcsp_display_shortcode .hndle, #sp_wcsp_display_shortcode .handlediv,
 #sp_wcsp_shortcode_options .hndle, #sp_wcsp_shortcode_options .handlediv,
 #sp_wcsp_shortcode_banner_options .handlediv, #sp_wcsp_shortcode_banner_options .hndle {

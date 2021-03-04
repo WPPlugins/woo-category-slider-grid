@@ -362,7 +362,7 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 
 				// Framework core styles.
 				wp_enqueue_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), SP_WCS_VERSION, 'all' );
-				wp_enqueue_style( 'sp-wcs-icon', SP_WCS_URL . 'public/css/sp-wcsp-icon.css', array(), SP_WCS_VERSION, 'all' );
+				//wp_enqueue_style( 'sp-wcs-icon', SP_WCS_URL . 'public/css/sp-wcsp-icon.css', array(), SP_WCS_VERSION, 'all' );
 				wp_enqueue_style( 'spf', SP_WCS_URL . 'admin/partials/wcsp-framework/assets/css/spf' . $min . '.css', array(), '1.0.0', 'all' );
 
 				// rtl styles.
