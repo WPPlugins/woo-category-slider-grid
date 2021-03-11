@@ -251,7 +251,7 @@ class Woo_Category_Slider_Admin {
 	public function add_shortcode_form( $column, $post_id ) {
 		switch ( $column ) {
 			case 'shortcode':
-				$column_field = '<input style="width: 230px;padding: 6px;" type="text" onClick="this.select();" readonly="readonly" value="[woocatslider ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
+				$column_field = '<div class="wcsp-after-copy-text"><i class="fa fa-check-circle"></i>  Shortcode  Copied to Clipboard! </div><input style="width: 230px;padding: 6pwidth: 230px;padding: 6px;;cursor:pointer;" type="text" onClick="this.select();" readonly="readonly" value="[woocatslider ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
 				echo $column_field;
 				break;
 			default:
@@ -276,7 +276,7 @@ class Woo_Category_Slider_Admin {
 
 			array_unshift( $links, $ui_links );
 
-			$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-category-slider-pro/' );
+			$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115' );
 		}
 
 		return $links;
@@ -302,7 +302,7 @@ class Woo_Category_Slider_Admin {
 	public function plugin_row_meta( $plugin_meta, $plugin_file ) {
 		if ( SP_WCS_BASENAME === $plugin_file ) {
 			$row_meta = [
-				'live_demo' => '<a href="https://shapedplugin.com/demo/woocommerce-category-slider/" aria-label="' . esc_attr( __( 'Live Demo', 'woo-category-slider' ) ) . '" target="_blank">' . __( 'Live Demo', 'woo-category-slider' ) . '</a>',
+				'live_demo' => '<a href="https://demo.shapedplugin.com/woocommerce-category-slider/" aria-label="' . esc_attr( __( 'Live Demo', 'woo-category-slider' ) ) . '" target="_blank">' . __( 'Live Demo', 'woo-category-slider' ) . '</a>',
 			];
 
 			$plugin_meta = array_merge( $plugin_meta, $row_meta );
@@ -349,15 +349,15 @@ class Woo_Category_Slider_Admin {
 	 * @param [type] $wp_screen_object
 	 * @return void
 	 */
-	public function sp_wcsp_remove_screen_options( $display_boolean, $wp_screen_object ) {
-		$screen = get_current_screen();
-		if ( 'sp_wcslider' == $screen->post_type ) {
-			$wp_screen_object->render_screen_layout();
-			$wp_screen_object->render_per_page_options();
-			return false;
-		}
-		return true;
-	}
+	// public function sp_wcsp_remove_screen_options( $display_boolean, $wp_screen_object ) {
+	// $screen = get_current_screen();
+	// if ( 'sp_wcslider' == $screen->post_type ) {
+	// $wp_screen_object->render_screen_layout();
+	// $wp_screen_object->render_per_page_options();
+	// return false;
+	// }
+	// return true;
+	// }
 
 	/**
 	 * Show notice if woocommerce plugin is not installed
@@ -419,6 +419,17 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function dismiss_woo_notice() {
 		update_option( 'sp-wcsp-woo-notice-dismissed', 1 );
+	}
+
+	/**
+	 * Redirect after active.
+	 *
+	 * @return void
+	 */
+	public function redirect_to( $plugin ) {
+		if ( SP_WCS_BASENAME === $plugin ) {
+			exit( wp_redirect( admin_url( 'edit.php?post_type=sp_wcslider&page=wcsp_help' ) ) );
+		}
 	}
 
 }

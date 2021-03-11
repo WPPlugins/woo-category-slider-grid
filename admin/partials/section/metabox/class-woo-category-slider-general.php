@@ -41,25 +41,43 @@ class SP_WCS_General {
 						'type'        => 'image_select',
 						'title'       => __( 'Layout Preset', 'woo-category-slider' ),
 						'subtitle'    => __( 'Choose a layout preset.', 'woo-category-slider' ),
+						'desc'        => __( 'To unlock Grid and Block layouts, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade To Pro!</b></a>', 'woo-category-slider' ),
 						'class'       => 'wcsp_layout_presets',
 						'option_name' => true,
 						'options'     => array(
 							'slider' => array(
-								'image'       => SP_WCS_URL . 'admin/img/slider.png',
+								'image'       => SP_WCS_URL . 'admin/img/slider.svg',
 								'option_name' => __( 'Slider', 'woo-category-slider' ),
 							),
 							'grid'   => array(
-								'image'       => SP_WCS_URL . 'admin/img/grid.png',
+								'image'       => SP_WCS_URL . 'admin/img/grid.svg',
 								'option_name' => __( 'Grid', 'woo-category-slider' ),
 								'pro_only'    => true,
 							),
 							'block'  => array(
-								'image'       => SP_WCS_URL . 'admin/img/block.png',
+								'image'       => SP_WCS_URL . 'admin/img/block.svg',
 								'option_name' => __( 'Block', 'woo-category-slider' ),
 								'pro_only'    => true,
 							),
 						),
 						'default'     => 'slider',
+					),
+					array(
+						'id'       => 'wcsp_slider_mode',
+						'type'     => 'button_setf',
+						'title'    => __( 'Slider Mode', 'woo-category-slider' ),
+						'subtitle' => __( 'Set a mode for the slider.', 'woo-category-slider' ),
+						'options'  => array(
+							'standard' => array(
+								'text'     => __( 'Standard', 'woo-category-slider' ),
+								'pro_only' => false,
+							),
+							'ticker'   => array(
+								'text' => __( 'Ticker (Pro)', 'woo-category-slider' ),
+								'pro_only'    => true,
+							),
+						),
+						'default'  => 'standard',
 					),
 					array(
 						'id'       => 'wcsp_number_of_column',
@@ -188,14 +206,14 @@ class SP_WCS_General {
 						'type'       => 'switcher',
 						'title'      => __( 'Preloader', 'woo-category-slider' ),
 						'subtitle'   => __( 'Slider will be hidden until page load completed.', 'woo-category-slider' ),
-						'text_on'    => __( 'Enable', 'woo-category-slider' ),
-						'text_off'   => __( 'Disable', 'woo-category-slider' ),
-						'text_width' => 93,
+						'text_on'    => __( 'Enabled', 'woo-category-slider' ),
+						'text_off'   => __( 'Disabled', 'woo-category-slider' ),
+						'text_width' => 100,
 						'default'    => true,
 					),
 
 				), // Fields array end.
-			)
+			),
 		); // End of General section.
 	}
 }

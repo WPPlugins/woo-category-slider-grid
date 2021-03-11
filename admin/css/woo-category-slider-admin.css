@@ -1,5 +1,5 @@
 #adminmenu #menu-posts-sp_wcslider div.wp-menu-image.svg {
-    background-size: 18px auto;
+    background-size: 20px auto;
 }
 
 /* Admin Preloader */
@@ -72,9 +72,8 @@
 div.sp-wcsp-help .wp-badge{
     border: none;
     background: url(../img/icons-128x128.png) right no-repeat;
-    background-size: 100px 100px;
+    background-size: 128px 128px;
     box-shadow: none;
-    height: auto;
 }
 .sp-wcsp-help .headline-feature.feature-video {
     position: relative;
@@ -387,4 +386,13 @@ div.sp-wcsp-help .feature-section i.sp-wcsp-font{
     .sp-wcsp-upgrade .wp-badge {
         background-position-x: center;
     }
+}
+#adminmenu .menu-icon-sp_wcslider .wp-menu-image img {
+    width: 20px;
+    padding: 4px 0;
+    margin-top: 3px;
+    opacity: 1;
+}
+div#sp_wcsp_shortcode_options {
+    border-top-width: 0;
 }
