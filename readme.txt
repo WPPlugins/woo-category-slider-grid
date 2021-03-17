@@ -1,11 +1,14 @@
 === Category Slider for WooCommerce ===
-Contributors: shapedplugin, rubel_miah, shamimmiashuhagh
+Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
-Requires at least: 4.8
+Requires at least: 5.0
 Tested up to: 5.7
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Requires PHP: 5.6.39
+WC requires at least: 4.5
+WC tested up to: 5.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Display WooCommerce Categories aesthetically in a slider to your store and boost conversion rate! Highly customizable. No coding required! 
 
@@ -106,12 +109,6 @@ Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
 
 == Installation ==
 
-= MINIMUM REQUIREMENTS =
-
-* PHP 5.6 or later
-* MySQL 5.6 or later
-* WordPress 4.0 or later
-
 **This section describes how to install the plugin and get it working**
 
 = AUTOMATIC INSTALLATION (EASIEST WAY) =
@@ -158,6 +155,10 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.2.8 - Mar 11, 2021 =
+* New: Slider MouseWheel option.
+* Fix: PHP backward compatibility issue.
 
 = 1.2.7 - Mar 04, 2021 =
 * New: Shortcode onClick copy option.

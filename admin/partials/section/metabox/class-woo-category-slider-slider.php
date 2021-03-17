@@ -243,6 +243,13 @@ class SP_WCS_Slider {
 						'default'  => true,
 					),
 					array(
+						'id'         => 'wcsp_slider_mouse_wheel',
+						'type'       => 'switcher',
+						'title'      => __( 'Mousewheel Control', 'woo-category-slider' ),
+						'subtitle'   => __( 'On/Off mousewheel control.', 'woo-category-slider' ),
+						'default'    => false,
+					),
+					array(
 						'id'       => 'wcsp_auto_height',
 						'type'     => 'switcher',
 						'title'    => __( 'Auto Height', 'woo-category-slider' ),

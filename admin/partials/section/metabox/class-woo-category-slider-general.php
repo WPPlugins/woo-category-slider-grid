@@ -65,6 +65,7 @@ class SP_WCS_General {
 					array(
 						'id'       => 'wcsp_slider_mode',
 						'type'     => 'button_setf',
+						'class'      => 'pro_option',
 						'title'    => __( 'Slider Mode', 'woo-category-slider' ),
 						'subtitle' => __( 'Set a mode for the slider.', 'woo-category-slider' ),
 						'options'  => array(
@@ -73,7 +74,7 @@ class SP_WCS_General {
 								'pro_only' => false,
 							),
 							'ticker'   => array(
-								'text' => __( 'Ticker (Pro)', 'woo-category-slider' ),
+								'text' => __( 'Ticker', 'woo-category-slider' ),
 								'pro_only'    => true,
 							),
 						),
@@ -101,6 +102,7 @@ class SP_WCS_General {
 					array(
 						'id'       => 'wcsp_child_categories',
 						'type'     => 'button_setf',
+						'class'      => 'pro_option',
 						'title'    => __( 'Category Type', 'woo-category-slider' ),
 						'subtitle' => __( 'Select a category type.', 'woo-category-slider' ),
 						'options'  => array(
@@ -109,7 +111,7 @@ class SP_WCS_General {
 								'pro_only' => false,
 							),
 							'parent_and_child' => array(
-								'text'     => __( 'Parent and Child (Pro)', 'woo-category-slider' ),
+								'text'     => __( 'Parent and Child', 'woo-category-slider' ),
 								'pro_only' => true,
 							),
 						),
@@ -135,6 +137,28 @@ class SP_WCS_General {
 							),
 						),
 						'default'  => 'all',
+					),
+					array(
+						'id'         => 'wcsp_parent_child_display_type',
+						'type'       => 'button_setf',
+						'class'      => 'pro_option',
+						'title'      => __( 'Parent and Child Display Type', 'woo-category-slider' ),
+						'subtitle'   => __( 'Select an display type for parent and child categories.', 'woo-category-slider' ),
+						'options'    => array(
+							'individualize_each' => array (
+								'text'           => __( 'Individualize Each', 'woo-category-slider' ),
+								'pro_only'        => true,
+							),
+							'child_only'   => array (
+								'text'     =>__( 'Child Only', 'woo-category-slider' ),
+								'pro_only' => true,
+							),
+							'under_parent' => array (
+								'text'     => __( 'Child Under Parent', 'woo-category-slider' ),
+								'pro_only' => true,
+							),
+						),
+						'default'    => 'individualize_each',
 					),
 					array(
 						'id'          => 'wcsp_categories_list',
@@ -213,7 +237,7 @@ class SP_WCS_General {
 					),
 
 				), // Fields array end.
-			),
+			)
 		); // End of General section.
 	}
 }

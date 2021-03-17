@@ -57,7 +57,9 @@ class Woo_Category_Slider_Help {
 		<!-- Upgrade section start -->
 		<section class="sp-wcsp-help upgrade">
 			<div class="upgrade-area">
-			<img src="<?php echo SP_WCS_URL . 'admin/css/images/wcs-icon.svg'; ?>" alt="">
+				<div class="upgrade-img">
+				<img src="<?php echo SP_WCS_URL . 'admin/css/images/wcs-icon.svg'; ?>" alt="">
+				</div>
 				<h2>Upgrade To WooCommerceCategory Slider Pro</h2>
 				<p>Display by filtering your WooCommerce products categories atheistically in strategic position 
 to your shop or site and boost sales magically!.</p>

@@ -111,7 +111,7 @@ class Woo_Category_Slider_Premium {
 						<h3 class="sp-wcsp-font-24">
 						<?php
 						$active_installations = array_column( $plugin_names, 'downloads', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/woo-category-slider-grid'] ) . '+';
+						echo esc_attr( $active_installations['http://wordpress.org/plugins/woo-category-slider-grid'] );
 						?>
 						</h3>
 						<span class="sp-wcsp-font-weight-400">all time downloads</span>

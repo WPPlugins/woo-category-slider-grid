@@ -114,15 +114,8 @@
   text-align: center;
   position: relative;
 }
-.sp-woo-cat-slider-help-page .upgrade-area img {
-  position: absolute;
-  bottom: -14px;
-  right: 40px;
-  opacity: .1;
-  z-index: -1;
-}
 @media screen and (min-width: 1200px) {
-  .sp-woo-cat-slider-help-page .upgrade-area img {
+  .sp-woo-cat-slider-help-page .upgrade-area .upgrade-img {
     right: 40px;
   }
 }
@@ -227,7 +220,7 @@
 }
 .sp-woo-cat-slider-help-page .sp-wcsp-help.header .header-area .header-logo::before,
 .sp-woo-cat-slider-help-page .sp-wcsp-help.upgrade .upgrade-pro .pro-content .pro-icon:before,
-.sp-woo-cat-slider-help-page .sp-wcsp-help.upgrade .upgrade-area:before {
+.sp-woo-cat-slider-help-page .sp-wcsp-help.upgrade .upgrade-area .upgrade-img:before {
   position: absolute;
   left: 0;
   top: 0;
@@ -235,6 +228,13 @@
   bottom: 0;
   content: '';
   z-index: 99;
+}
+.sp-woo-cat-slider-help-page .sp-wcsp-help.upgrade .upgrade-area .upgrade-img{
+  position: absolute;
+  bottom: -20px;
+  right: 40px;
+  opacity: .1;
+  z-index: -1;
 }
 .sp-woo-cat-slider-help-page .sp-wcsp-help.upgrade .upgrade-area {
   padding: 50px 30px;
