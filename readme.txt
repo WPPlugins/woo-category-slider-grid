@@ -4,7 +4,7 @@ Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
 Tested up to: 5.7
-Requires PHP: 5.6.39
+Requires PHP: 5.6
 WC requires at least: 4.5
 WC tested up to: 5.1.0
 License: GPLv2 or later
@@ -155,6 +155,9 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.2.9 - Mar 17, 2021 =
+* Improved: Filter Categories(Specific) moved to right place.
 
 = 1.2.8 - Mar 11, 2021 =
 * New: Slider MouseWheel option.

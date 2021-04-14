@@ -65,7 +65,7 @@ class Woo_Category_Slider_Premium {
 				<div class="row">
 					<div class="sp-wcsp-col-xl-6">
 						<div class="sp-wcsp-banner-content">
-							<h2 class="sp-wcsp-font-30 main-color sp-wcsp-font-weight-500"><?php _e( 'Upgrade to WooCommerce Category Slider Pro', 'woo-category-slider' ); ?></h2>
+							<h2 class="sp-wcsp-font-30 main-color sp-wcsp-font-weight-500"><?php _e( 'Upgrade To WooCommerce Category Slider Pro', 'woo-category-slider' ); ?></h2>
 							<p class="sp-wcsp-mt-25 text-color-2 line-height-20 sp-wcsp-font-weight-400">
 							<?php
 							_e(
@@ -322,7 +322,7 @@ class Woo_Category_Slider_Premium {
 							}
 							echo esc_attr( $install + '15000' ) . '+';
 							?>
-							 Happys Users in 160+ Countries </h2>
+							 Happy Users in 160+ Countries </h2>
 							<p class="sp-wcsp-font-16 sp-wcsp-mt-25 sp-wcsp-line-height-22">98% of customers are happy with <b>ShapedPlugin's</b> products and support. <br>
 								So it’s a great time to join them.</p>
 							<a class="sp-wcsp-btn sp-wcsp-btn-buy sp-wcsp-mt-40" href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank">Get Started for $39 Today!</a>

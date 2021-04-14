@@ -1017,7 +1017,7 @@ Category Slider for WooCommerce Custom CSS.
   width: 100%;
 }
 
-.spf-field-group .spf-field-background_adv .spf-field,
+.spf-field-custom_group .spf-field-background_adv .spf-field,
 .spf-field-background_adv .spf-field,
 .spf-field-background .spf-field {
   float: left;
@@ -1319,7 +1319,7 @@ Category Slider for WooCommerce Custom CSS.
 .spf-field-button_setf .spf--active:hover,
 .spf-field-button_setf .spf--active {
   z-index: 2;
-  color: #fff;
+  color: #ffffff !important;
   border-color: #006799;
   background-color: #0085ba;
 }
@@ -1665,38 +1665,38 @@ Category Slider for WooCommerce Custom CSS.
  * 03. 14. Field: group
  */
 
-.spf-field-group .spf-field {
+.spf-field-custom_group .spf-field {
   padding: 20px;
 }
 
-.spf-field-group .spf-cloneable-hidden {
+.spf-field-custom_group .spf-cloneable-hidden {
   display: none !important;
 }
 
-.spf-field-group .spf-cloneable-wrapper {
+.spf-field-custom_group .spf-cloneable-wrapper {
   position: relative;
 }
 
-.spf-field-group .spf-cloneable-item {
+.spf-field-custom_group .spf-cloneable-item {
   display: none;
   position: relative;
   margin-bottom: 5px;
 }
 
-.spf-field-group .spf-cloneable-item h4 {
+.spf-field-custom_group .spf-cloneable-item h4 {
   font-size: 1em;
 }
 
-.spf-field-group .ui-accordion .spf-cloneable-item {
+.spf-field-custom_group .ui-accordion .spf-cloneable-item {
   display: block;
 }
 
-.spf-field-group .spf-cloneable-content {
+.spf-field-custom_group .spf-cloneable-content {
   border: 1px solid #e5e5e5;
   background: #fff;
 }
 
-.spf-field-group .spf-cloneable-title {
+.spf-field-custom_group .spf-cloneable-title {
   display: block;
   cursor: pointer;
   position: relative;
@@ -1714,15 +1714,15 @@ Category Slider for WooCommerce Custom CSS.
   transition: border-color 0.15s;
 }
 
-.spf-field-group .spf-cloneable-title:active,
-.spf-field-group .spf-cloneable-title:hover,
-.spf-field-group .spf-cloneable-title:focus {
+.spf-field-custom_group .spf-cloneable-title:active,
+.spf-field-custom_group .spf-cloneable-title:hover,
+.spf-field-custom_group .spf-cloneable-title:focus {
   border: 1px solid #bbb;
   background: #fafafa;
   outline: none;
 }
 
-.spf-field-group .spf-cloneable-helper {
+.spf-field-custom_group .spf-cloneable-helper {
   position: absolute;
   top: 12px;
   right: 10px;
@@ -1731,28 +1731,28 @@ Category Slider for WooCommerce Custom CSS.
   line-height: 1em;
 }
 
-.spf-field-group .spf-cloneable-helper i {
+.spf-field-custom_group .spf-cloneable-helper i {
   display: inline-block;
   cursor: pointer;
   padding: 5px;
   color: #999;
 }
 
-.spf-field-group .spf-cloneable-helper i:hover {
+.spf-field-custom_group .spf-cloneable-helper i:hover {
   color: #555;
 }
 
-.spf-field-group .spf-cloneable-content {
+.spf-field-custom_group .spf-cloneable-content {
   padding: 0;
   border-top: 0;
 }
 
-.spf-field-group .spf-cloneable-title-prefix,
-.spf-field-group .spf-cloneable-title-number {
+.spf-field-custom_group .spf-cloneable-title-prefix,
+.spf-field-custom_group .spf-cloneable-title-number {
   margin-right: 5px;
 }
 
-.spf-field-group .spf-cloneable-alert {
+.spf-field-custom_group .spf-cloneable-alert {
   display: none;
   margin-bottom: 5px;
   padding: 10px 20px;
@@ -1761,13 +1761,13 @@ Category Slider for WooCommerce Custom CSS.
   background-color: #f2dede;
 }
 
-.spf-field-group .widget-placeholder {
+.spf-field-custom_group .widget-placeholder {
   margin-bottom: 10px;
   border: 1px dashed #f1c40f;
   background-color: #fffae4;
 }
 
-.spf-field-group .spf-cloneable-header-icon {
+.spf-field-custom_group .spf-cloneable-header-icon {
   display: inline-block;
   text-align: center;
   font-size: 14px;
@@ -1777,7 +1777,7 @@ Category Slider for WooCommerce Custom CSS.
   vertical-align: text-top;
 }
 
-.spf-field-group .spf-cloneable-placeholder {
+.spf-field-custom_group .spf-cloneable-placeholder {
   background-color: #ddd;
   margin-top: 4px;
   width: 100px;
@@ -3242,7 +3242,7 @@ Category Slider for WooCommerce Custom CSS.
   font-size: 12px;
 }
 
-.control-section .spf-field-group .spf-field,
+.control-section .spf-field-custom_group .spf-field,
 .control-section .spf-field-tabbed .spf-field,
 .control-section .spf-field-sortable .spf-field,
 .control-section .spf-field-repeater .spf-field,
@@ -3250,7 +3250,7 @@ Category Slider for WooCommerce Custom CSS.
   padding: 10px;
 }
 
-.control-section .spf-field-group .spf-field .spf-title,
+.control-section .spf-field-custom_group .spf-field .spf-title,
 .control-section .spf-field-tabbed .spf-field .spf-title,
 .control-section .spf-field-sortable .spf-field .spf-title,
 .control-section .spf-field-repeater .spf-field .spf-title,
@@ -3258,7 +3258,7 @@ Category Slider for WooCommerce Custom CSS.
   margin-bottom: 5px;
 }
 
-.control-section .spf-field-group .spf-field h4,
+.control-section .spf-field-custom_group .spf-field h4,
 .control-section .spf-field-tabbed .spf-field h4,
 .control-section .spf-field-sortable .spf-field h4,
 .control-section .spf-field-repeater .spf-field h4,
@@ -4984,6 +4984,7 @@ Category Slider for WooCommerce Custom CSS.
   right: -1px;
   font-size: 8px;
   background: #d4d4d4;
+  color: #a5a5a5;
   padding: 0 3px;
   text-transform: uppercase;
 }
@@ -4999,6 +5000,8 @@ Category Slider for WooCommerce Custom CSS.
   opacity: 1;
   line-height: 18px;
 }
+.spf-field-custom_group .spf-cloneable-wrapper,
+.spf-field-custom_group .spf-cloneable-add,
 .spf-field.spf-field-column.pro_only_field {
   pointer-events: none;
   opacity: 0.7;
