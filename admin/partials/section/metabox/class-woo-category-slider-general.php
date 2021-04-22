@@ -102,7 +102,6 @@ class SP_WCS_General {
 					array(
 						'id'       => 'wcsp_child_categories',
 						'type'     => 'button_setf',
-						'class'    => 'pro_option',
 						'title'    => __( 'Category Type', 'woo-category-slider' ),
 						'subtitle' => __( 'Select a category type.', 'woo-category-slider' ),
 						'options'  => array(

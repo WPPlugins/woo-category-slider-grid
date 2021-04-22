@@ -2791,26 +2791,20 @@
 
       $this.on({
         mouseenter: function () {
-
           $tooltip = $('<div class="spf-tooltip"></div>').html($this.find('.spf-help-text').html()).appendTo('body');
-          offset_left = (SP_WCS.vars.is_rtl) ? ($this.offset().left + 24) : ($this.offset().left - $tooltip.outerWidth());
+          offset_left = (SP_WCS.vars.is_rtl) ? ($this.offset().left - $tooltip.outerWidth()) : ($this.offset().left + 24);
 
           $tooltip.css({
             top: $this.offset().top - (($tooltip.outerHeight() / 2) - 14),
             left: offset_left,
           });
-
         },
         mouseleave: function () {
-
           if ($tooltip !== undefined) {
             $tooltip.remove();
           }
-
         }
-
       });
-
     });
   };
 

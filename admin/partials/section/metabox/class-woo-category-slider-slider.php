@@ -243,11 +243,18 @@ class SP_WCS_Slider {
 						'default'  => true,
 					),
 					array(
-						'id'         => 'wcsp_slider_mouse_wheel',
-						'type'       => 'switcher',
-						'title'      => __( 'Mousewheel Control', 'woo-category-slider' ),
-						'subtitle'   => __( 'On/Off mousewheel control.', 'woo-category-slider' ),
-						'default'    => false,
+						'id'       => 'wcsp_slider_mouse_wheel',
+						'type'     => 'switcher',
+						'title'    => __( 'Mousewheel Control', 'woo-category-slider' ),
+						'subtitle' => __( 'On/Off mousewheel control.', 'woo-category-slider' ),
+						'default'  => false,
+					),
+					array(
+						'id'       => 'wcsp_slider_mouse_draggable',
+						'type'     => 'switcher',
+						'title'    => __( 'Mouse Draggable', 'woo-category-slider' ),
+						'subtitle' => __( 'On/Off mouse draggable.', 'woo-category-slider' ),
+						'default'  => false,
 					),
 					array(
 						'id'       => 'wcsp_auto_height',

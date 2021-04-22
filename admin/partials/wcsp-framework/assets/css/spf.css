@@ -689,7 +689,7 @@ Category Slider for WooCommerce Custom CSS.
   z-index: 5000001;
   font-size: 12px;
   line-height: 1.4;
-  text-align: center;
+  text-align: left;
   text-decoration: none;
   padding: 6px 12px;
   max-width: 200px;
@@ -4939,6 +4939,10 @@ Category Slider for WooCommerce Custom CSS.
   cursor: pointer;
   border-radius: 3px;
   border: 1px solid rgba(204, 43, 94, 0.09);
+  background-image: url(../images/copy.svg);
+  background-size: 16px;
+  background-position: 10px center;
+  background-repeat: no-repeat;
 }
 .wcsp-after-copy-text {
   top: 0px;
@@ -5015,4 +5019,10 @@ Category Slider for WooCommerce Custom CSS.
   height: 11px;
   line-height: 30px;
   margin-left: 5px;
+}
+.spf-field-button_setf.pro_option .spf--button:first-child{
+  z-index: 2;
+  color: #ffffff !important;
+  border-color: #006799;
+  background-color: #0085ba;
 }

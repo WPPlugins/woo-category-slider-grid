@@ -474,16 +474,13 @@ h3 {
   } */
 /* buy section css */
 .sp-woo-cat-slider-premium-page .sp-wcsp-buy {
-  padding-top: 15px;
+  padding-top: 100px;
+  padding-bottom: 100px;
   background-image: -moz-linear-gradient( 90deg, rgb(179,227,243) 0%, rgb(250,233,239) 0%, rgb(255,255,255) 100%);
   background-image: -webkit-linear-gradient( 90deg, rgb(179,227,243) 0%, rgb(250,233,239) 0%, rgb(255,255,255) 100%);
   background-image: -ms-linear-gradient( 90deg, rgb(179,227,243) 0%, rgb(250,233,239) 0%, rgb(255,255,255) 100%);
 }
-@media screen and (min-width: 1468px) {
-  .sp-woo-cat-slider-premium-page .sp-wcsp-buy {
-    padding-bottom: 90px;
-  }
-}
+
 .sp-woo-cat-slider-premium-page .sp-wcsp-banner .sp-wcsp-banner-img::before,
 .sp-woo-cat-slider-premium-page .sp-wcsp-buy .buy-img::before {
   position: absolute;
@@ -500,15 +497,6 @@ h3 {
   width: 80%;
   position: relative;
   margin: 0 auto;
-}
-
-.sp-woo-cat-slider-premium-page .sp-wcsp-buy .buy-content {
-  padding-top: 0px;
-}
-@media screen and (min-width: 1200px) {
-  .sp-woo-cat-slider-premium-page .sp-wcsp-buy .buy-content {
-    padding-top: 70px;
-  }
 }
 
 .sp-woo-cat-slider-premium-page .sp-wcsp-buy .buy-content h2 {

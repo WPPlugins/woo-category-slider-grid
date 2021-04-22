@@ -3,10 +3,10 @@ Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 5.7
+Tested up to: 5.7.1
 Requires PHP: 5.6
 WC requires at least: 4.5
-WC tested up to: 5.1.0
+WC tested up to: 5.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,20 +41,18 @@ If you can showcase your product categories in the strategic spots of your store
 * Shortcode Generator.
 * Filter the list of categories you want to show.
 * Display specific categories in the slider.
-* Display child categories (hide or beside parent).
 * Hide empty categories.
-* A total number of categories to display.
+* A total number of categories to display (you can limit).
 * Device-wise specific responsive control.
 * Display category content:
 **-Category name**
 **-Category thumbnail and flat color background**
-**-Child categories**
 **-Category counter**
 **-Description**
 **-Shop now button etc.**
 * Highly customizable.
-* Unlimited color and styling.    
-* 12+ Slider controls: 
+* Unlimited color and styling options.
+* 12+ Slider Controls:
 **-AutoPlay**
 **-AutoPlay speed**
 **-Slide scroll speed**
@@ -68,18 +66,16 @@ If you can showcase your product categories in the strategic spots of your store
 **-Pagination color and active color**
 **-Touch swipe**
 **-Auto height etc.**
-* RTL supported.
-* Multisite supported.
 * Display your categories in sidebar or widget.
-* Space between categories.
+* Set space between categories.
 * Ability to design material or flat style.
 * Category name show/hide and margin.
 * Show/hide product count and position.
 * Show/hide description content and control margin.
 * Show/hide shop now button, change the label, color, margin, link target, etc.
 * Show/hide category thumbnail.
-* Set thumbnail size.
-* Add custom thumbnail.
+* Category thumbnails available cropped sizes.
+* Add custom category thumbnail.
 * Thumbnail border, box-shadow, inner padding, margin, etc.
 * Classic & gradient color and background.
 * Category order and order by.
@@ -89,11 +85,13 @@ If you can showcase your product categories in the strategic spots of your store
 * Custom CSS option to override styles.
 * Option to remove data when the plugin deleted.
 * Page builders compatible.
+* RTL supported.
+* Multisite supported.
 * Multilingual ready.
 * Compatible with popular WooCommerce themes and plugins.
 * Frequently updated and secured codebase.
 * Fast forum support.
-* All modern browsers Supported.
+* All modern browsers supported.
 * SEO friendly and fully optimized.
 * And many more options.
 
@@ -155,6 +153,12 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.2.10 - Apr 14, 2021 =
+* Fix: Shortcode select area copy icon click issue.
+* Improved: Help tooltip text alignment change.
+* Fix: Dashboard style issue.
+* Tested: WooCommerce 5.2.0 compatibility.
 
 = 1.2.9 - Mar 17, 2021 =
 * Improved: Filter Categories(Specific) moved to right place.
