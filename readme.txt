@@ -3,10 +3,10 @@ Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 5.7.1
+Tested up to: 5.7.2
 Requires PHP: 5.6
 WC requires at least: 4.5
-WC tested up to: 5.2.2
+WC tested up to: 5.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -153,6 +153,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.2.12 - Jun 08, 2021 =
+* Fix: AutoPlay does not start again if swipe once at mobile.
+* Fix: Category order_by name issue.
+* Tested: Compatibility tested with WooCommerce 5.3.0 version.
 
 = 1.2.11 - Apr 22, 2021 =
 * Fix: Source map error issue.
