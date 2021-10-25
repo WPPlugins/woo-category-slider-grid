@@ -17,7 +17,7 @@ if ( ! empty( get_term_meta( $wcs_term->term_id, 'thumbnail_id', true ) ) ) {
 }
 $thumbnail_url_full       = wp_get_attachment_image_src( $thumbnail_id, 'full' );
 $thumbnail_url            = wp_get_attachment_image_src( $thumbnail_id, $thumbnail_size );
-$thumbnail_src            = $thumbnail_url[0];
+$thumbnail_src            = ! empty( $thumbnail_url ) ? $thumbnail_url[0] : '';
 $thumbnail_data           = true == $thumbnail && $thumbnail_src ? '<div class="sp-wcsp-cat-thumbnail"><a href="' . esc_url( get_term_link( $wcs_term->term_id ) ) . '"><img src="' . $thumbnail_src . '" alt="' . esc_html( $wcs_term->name ) . '" class="sp-wcsp-cat-thumb"/></a></div>' : '';
 $cat_product_count_data   = true == $cat_product_count ? $cat_product_count_before . esc_html( $wcs_term->count ) . $cat_product_count_after : '';
 $beside_cat_product_count = true == $cat_product_count && 'beside_cat' == $cat_product_count_position ? $cat_product_count_data : '';

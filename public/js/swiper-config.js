@@ -12,7 +12,7 @@ jQuery(document).ready(function ($) {
                 // Optional parameters
                 loop: wcspSliderData.infinite_loop,
                 speed: wcspSliderData.standard_scroll_speed,
-                autoplay: wcspSliderData.auto_play ? ({ delay: wcspSliderData.auto_play_speed }) : '',
+                autoplay: wcspSliderData.auto_play ? ({ delay: wcspSliderData.auto_play_speed, disableOnInteraction: false }) : '',
                 slidesPerView: wcspSliderData.breakpoints.mobile,
                 slidesPerGroup: wcspSliderData.breakpoints.mobile_scroll,
                 spaceBetween: wcspSliderData.space_between_cat,
@@ -93,6 +93,12 @@ jQuery(document).ready(function ($) {
                     wcspSlider.autoplay.start();
                 });
             }
+            
+            $(document).on( 'click scroll', function() {
+                if(wcspSliderData.auto_play == true) {
+                    wcspSlider.autoplay.start();
+                }
+            });
         }
 
     });

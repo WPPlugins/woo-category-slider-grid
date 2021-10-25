@@ -514,6 +514,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 		public function add_options_html() {
 
 			$has_nav       = ( count( $this->pre_tabs ) > 1 ) ? true : false;
+			$show_buttons  = isset( $this->args['show_buttons'] ) ? $this->args['show_buttons'] : true;
 			$show_all      = ( ! $has_nav ) ? ' spf-show-all' : '';
 			$ajax_class    = ( $this->args['ajax_save'] ) ? ' spf-save-ajax' : '';
 			$sticky_class  = ( $this->args['sticky_header'] ) ? ' spf-sticky-header' : '';
@@ -547,17 +548,20 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			echo '<div class="spf-header-inner">';
 
 			echo '<div class="spf-header-left">';
-			echo '<h1><img src="'. SP_WCS_URL . 'admin/img/wcs-icon-color.svg" alt="">' . $this->args['framework_title'] . '</h1>';
-
+			if ( $show_buttons ) {
+				echo '<h1><img src="' . SP_WCS_URL . 'admin/img/wcs-icon-color.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+			} else {
+				echo '<h1><img src="' . SP_WCS_URL . 'admin/img/import-export.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+			}
 			echo '</div>';
 			echo '<div class="spf-header-right">';
-
-			echo '<div class="spf-buttons">';
-			echo '<input type="submit" name="' . $this->unique . '[_nonce][save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
-			echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'woo-category-slider' ) . '">' : '';
-			echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
-			echo '</div>';
-
+			if ( $show_buttons ) {
+				echo '<div class="spf-buttons">';
+				echo '<input type="submit" name="' . $this->unique . '[_nonce][save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
+				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'woo-category-slider' ) . '">' : '';
+				echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
+				echo '</div>';
+			}
 			echo '</div>';
 
 			echo '<div class="clear"></div>';
@@ -667,18 +671,18 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 			// if ( ! empty( $this->args['show_footer'] ) ) {
 
-			// 	echo '<div class="spf-footer">';
+			// echo '<div class="spf-footer">';
 
-			// 	echo '<div class="spf-buttons">';
-			// 	echo '<input type="submit" name="spf_transient[save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
-			// 	echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'woo-category-slider' ) . '">' : '';
-			// 	echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
-			// 	echo '</div>';
+			// echo '<div class="spf-buttons">';
+			// echo '<input type="submit" name="spf_transient[save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
+			// echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'woo-category-slider' ) . '">' : '';
+			// echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
+			// echo '</div>';
 
-			// 	echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="spf-copyright">' . $this->args['footer_text'] . '</div>' : '';
+			// echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="spf-copyright">' . $this->args['footer_text'] . '</div>' : '';
 
-			// 	echo '<div class="clear"></div>';
-			// 	echo '</div>';
+			// echo '<div class="clear"></div>';
+			// echo '</div>';
 
 			// }
 

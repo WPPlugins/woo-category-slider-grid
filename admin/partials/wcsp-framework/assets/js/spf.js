@@ -3109,4 +3109,85 @@
     sel.removeAllRanges();
     sel.addRange(r);
   }
+
+  // Woo-Category-Slider export.
+  var $export_type = $('.wcsp_what_export').find('input:checked').val();
+  $('.wcsp_what_export').on('change', function () {
+    $export_type = $(this).find('input:checked').val();
+  });
+
+  $('.wcsp_export .spf--button').click(function (event) {
+    event.preventDefault();
+    var $shortcode_ids = $('.wcsp_post_ids select').val();
+    var $ex_nonce = $('#spf_options_nonce').val();
+    var selected_shortcode = $export_type === 'selected_shortcodes' ? $shortcode_ids : 'all_shortcodes';
+    if ($export_type === 'all_shortcodes' || $export_type === 'selected_shortcodes') {
+      var data = {
+        action: 'wcsp_export_shortcodes',
+        wcsp_ids: selected_shortcode,
+        nonce: $ex_nonce,
+      }
+    } else {
+      $('.spf-form-result.spf-form-success').text('No carousel selected.').show();
+      setTimeout(function () {
+        $('.spf-form-result.spf-form-success').hide().text('');
+      }, 3000);
+    }
+    $.post(ajaxurl, data, function (resp) {
+      if (resp) {
+        // Convert JSON Array to string.
+        var json = JSON.stringify(resp);
+        // Convert JSON string to BLOB.
+        json = [json];
+        var blob = new Blob(json);
+        var link = document.createElement('a');
+        var wcsp_time = $.now();
+        link.href = window.URL.createObjectURL(blob);
+        link.download = "woo-category-slider-pro-export-" + wcsp_time + ".json";
+        link.click();
+        $('.spf-form-result.spf-form-success').text('Exported successfully!').show();
+        setTimeout(function () {
+          $('.spf-form-result.spf-form-success').hide().text('');
+          $('.wcsp_post_ids select').val('').trigger('chosen:updated');
+        }, 3000);
+      }
+    });
+  });
+
+  // Category Slider import.
+  $('.wcsp_import button.import').click(function (event) {
+    event.preventDefault();
+    var wcsp_shortcodes = $('#import').prop('files')[0];
+    if ($('#import').val() != '') {
+      var $im_nonce = $('#spf_options_nonce').val();
+      var reader = new FileReader();
+      reader.readAsText(wcsp_shortcodes);
+      reader.onload = function (event) {
+        var jsonObj = JSON.stringify(event.target.result);
+        $.ajax({
+          url: ajaxurl,
+          type: 'POST',
+          data: {
+            shortcode: jsonObj,
+            action: 'wcsp_import_shortcodes',
+            nonce: $im_nonce,
+          },
+          success: function (resp) {
+            $('.spf-form-result.spf-form-success').text('Imported successfully!').show();
+            setTimeout(function () {
+              $('.spf-form-result.spf-form-success').hide().text('');
+              $('#import').val('');
+              window.location.replace($('#wcsp_shortcode_link_redirect').attr('href'));
+            }, 2000);
+          }
+        });
+      }
+    } else {
+      $('.spf-form-result.spf-form-success').text('No exported json file chosen.').show();
+      setTimeout(function () {
+        $('.spf-form-result.spf-form-success').hide().text('');
+      }, 3000);
+    }
+  });
+
 })(jQuery, window, document);

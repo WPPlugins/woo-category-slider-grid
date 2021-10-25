@@ -215,7 +215,7 @@ class SP_WCS_General {
 						'subtitle' => __( 'Select an order by option.', 'woo-category-slider' ),
 						'options'  => array(
 							'ID'         => __( 'ID', 'woo-category-slider' ),
-							'name'       => __( 'Name', 'woo-category-slider' ),
+							'title'       => __( 'Name', 'woo-category-slider' ),
 							'date'       => __( 'Date', 'woo-category-slider' ),
 							'menu_order' => __( 'Drag & Drop', 'woo-category-slider' ),
 							'count'      => __( 'Count number of product', 'woo-category-slider' ),

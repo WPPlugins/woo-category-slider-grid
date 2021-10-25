@@ -89,7 +89,7 @@ class Woo_Category_Slider_Shortcode {
 		$filter_categories = isset( $shortcode_meta['wcsp_filter_categories'] ) ? $shortcode_meta['wcsp_filter_categories'] : 'all';
 		$cat_list          = isset( $shortcode_meta['wcsp_categories_list'] ) ? $shortcode_meta['wcsp_categories_list'] : '';
 
-		$hide_empty_cat      = isset( $shortcode_meta['wcsp_hide_empty_categories'] ) && true == $shortcode_meta['wcsp_hide_empty_categories'] ? '1' : '0';
+		$hide_empty_cat      = isset( $shortcode_meta['wcsp_hide_empty_categories'] ) && true === $shortcode_meta['wcsp_hide_empty_categories'] ? '1' : '0';
 		$number_of_total_cat = isset( $shortcode_meta['wcsp_number_of_total_categories'] ) ? $shortcode_meta['wcsp_number_of_total_categories']['all'] : '12';
 		$order_by            = isset( $shortcode_meta['wcsp_order_by'] ) ? $shortcode_meta['wcsp_order_by'] : 'date';
 		$order               = isset( $shortcode_meta['wcsp_order'] ) ? $shortcode_meta['wcsp_order'] : 'DESC';
@@ -123,16 +123,16 @@ class Woo_Category_Slider_Shortcode {
 		$pagination_number_colors = isset( $shortcode_meta['wcsp_pagination_number_colors'] ) ? $shortcode_meta['wcsp_pagination_number_colors'] : '';
 
 			// Miscellaneous.
-		$touch_swipe = isset( $shortcode_meta['wcsp_touch_swipe'] ) ? $shortcode_meta['wcsp_touch_swipe'] : false;
-		$slider_mouse_wheel   = isset( $shortcode_meta['wcsp_slider_mouse_wheel'] ) && $shortcode_meta['wcsp_slider_mouse_wheel'] ? 'true' : 'false';
-		$slider_mouse_draggable   = isset( $shortcode_meta['wcsp_slider_mouse_draggable'] ) && $shortcode_meta['wcsp_slider_mouse_draggable'] ? 'true' : 'false';
+		$touch_swipe            = isset( $shortcode_meta['wcsp_touch_swipe'] ) ? $shortcode_meta['wcsp_touch_swipe'] : false;
+		$slider_mouse_wheel     = isset( $shortcode_meta['wcsp_slider_mouse_wheel'] ) && $shortcode_meta['wcsp_slider_mouse_wheel'] ? 'true' : 'false';
+		$slider_mouse_draggable = isset( $shortcode_meta['wcsp_slider_mouse_draggable'] ) && $shortcode_meta['wcsp_slider_mouse_draggable'] ? 'true' : 'false';
 
 		$auto_height = isset( $shortcode_meta['wcsp_auto_height'] ) ? $shortcode_meta['wcsp_auto_height'] : true;
 
 		//
 		// DISPLAY OPTIONS.
 		//
-		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && true == $shortcode_meta['wcsp_section_title'] ? true : false;
+		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && true === $shortcode_meta['wcsp_section_title'] ? true : false;
 		$section_title_margin = isset( $shortcode_meta['wcsp_section_title_margin'] ) ? $shortcode_meta['wcsp_section_title_margin'] : '';
 		$space_between_cat    = isset( $shortcode_meta['wcsp_space_between_cat'] ) ? $shortcode_meta['wcsp_space_between_cat']['all'] : '';
 		$content_position     = isset( $shortcode_meta['wcsp_cat_content_position'] ) ? $shortcode_meta['wcsp_cat_content_position'] : 'thumb_above_cont_below';
@@ -193,8 +193,8 @@ class Woo_Category_Slider_Shortcode {
 				break;
 		}
 
-		$number_of_total_child_cat = isset( $shortcode_meta['wcsp_child_categories'] ) && 'child_only' == $child_categories ? $number_of_total_cat : '';
-		$number_of_total_cat       = isset( $shortcode_meta['wcsp_child_categories'] ) && 'child_only' == $child_categories ? 100 : $number_of_total_cat;
+		$number_of_total_child_cat = isset( $shortcode_meta['wcsp_child_categories'] ) && 'child_only' === $child_categories ? $number_of_total_cat : '';
+		$number_of_total_cat       = isset( $shortcode_meta['wcsp_child_categories'] ) && 'child_only' === $child_categories ? 100 : $number_of_total_cat;
 		$cat_arg                   = array(
 			'taxonomy'   => 'product_cat',
 			'hide_empty' => $hide_empty_cat,
@@ -207,7 +207,7 @@ class Woo_Category_Slider_Shortcode {
 		$wcs_terms   = get_categories( $cat_args );
 		$output      = '';
 		$data_slider = '';
-		if ( 'slider' == $layout_preset ) {
+		if ( 'slider' === $layout_preset ) {
 			wp_enqueue_style( 'sp-wcs-swiper' );
 			wp_enqueue_script( 'sp-wcs-swiper-js' );
 			wp_enqueue_script( 'sp-wcs-swiper-config' );
@@ -260,7 +260,7 @@ class Woo_Category_Slider_Shortcode {
 		$output .= $dynamic_style;
 
 		$nav_top_right = '';
-		if ( 'show' == $navigation && 'slider' == $layout_preset || 'hide_mobile' == $navigation && 'slider' == $layout_preset ) {
+		if ( 'show' === $navigation && 'slider'=== $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
 			$nav_top_right = 'nav-top-right';
 		}
 		// Slider Area Starts.
