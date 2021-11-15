@@ -7,7 +7,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Author:            ShapedPlugin
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -17,7 +17,7 @@
  * Requires at least: 5.0
  * Requires PHP: 5.6
  * WC requires at least: 4.5
- * WC tested up to: 5.7.1
+ * WC tested up to: 5.8.0
  */
 
 // If this file is called directly, abort.
@@ -67,7 +67,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.3.0';
+	protected $version = '1.4.0';
 
 	/**
 	 * Holds class object
@@ -189,6 +189,7 @@ class Woo_Category_Slider {
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-import-export.php';
 		require_once SP_WCS_PATH . 'admin/partials/wcsp-framework/classes/setup.class.php';
 		require_once SP_WCS_PATH . 'admin/partials/notices/review.php';
+		require_once SP_WCS_PATH . 'admin/preview/class-woo-category-slider-preview.php';
 
 		$this->loader = new Woo_Category_Slider_Loader();
 
@@ -269,6 +270,7 @@ class Woo_Category_Slider {
 		$plugin_shortcode = new Woo_Category_Slider_Shortcode( $this->get_plugin_name(), $this->get_version() );
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
+		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_public, 'admin_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 
 	}

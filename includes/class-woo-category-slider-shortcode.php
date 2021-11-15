@@ -56,26 +56,19 @@ class Woo_Category_Slider_Shortcode {
 	}
 
 	/**
-	 * A shortcode for rendering the slider.
+	 * Full html show.
 	 *
-	 * @param integer $attributes The ID the shortcode.
-	 * @return void
+	 * @param array $post_id Shortcode ID.
+	 * @param array $shortcode_meta get all options.
+	 * @param array $title shows section title.
 	 */
-	public function sp_wcsp_shortcode_attr( $attributes ) {
-
-		if ( empty( $attributes['id'] ) ) {
-			return;
-		}
-		$post_id = $attributes['id'];
-
-		$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
-
+	public static function sp_wcsp_html_show( $post_id, $shortcode_meta, $title ) {
 		//
 		// GENERAL SETTINGS.
 		//
 		$layout_preset = isset( $shortcode_meta['wcsp_layout_presets'] ) ? $shortcode_meta['wcsp_layout_presets'] : '';
 
-			// Columns.
+		// Columns.
 		$column        = isset( $shortcode_meta['wcsp_number_of_column'] ) ? $shortcode_meta['wcsp_number_of_column'] : '';
 		$large_desktop = isset( $column['large_desktop'] ) ? $column['large_desktop'] : '';
 		$desktop       = isset( $column['desktop'] ) ? $column['desktop'] : '';
@@ -85,7 +78,7 @@ class Woo_Category_Slider_Shortcode {
 
 		$child_categories = isset( $shortcode_meta['wcsp_child_categories'] ) ? $shortcode_meta['wcsp_child_categories'] : '';
 
-			// Filter Categories.
+		// Filter Categories.
 		$filter_categories = isset( $shortcode_meta['wcsp_filter_categories'] ) ? $shortcode_meta['wcsp_filter_categories'] : 'all';
 		$cat_list          = isset( $shortcode_meta['wcsp_categories_list'] ) ? $shortcode_meta['wcsp_categories_list'] : '';
 
@@ -104,7 +97,7 @@ class Woo_Category_Slider_Shortcode {
 		$pause_on_hover        = isset( $shortcode_meta['wcsp_pause_on_hover'] ) ? $shortcode_meta['wcsp_pause_on_hover'] : '';
 		$infinite_loop         = isset( $shortcode_meta['wcsp_infinite_loop'] ) ? $shortcode_meta['wcsp_infinite_loop'] : true;
 
-			// Slide to scroll.
+		// Slide to scroll.
 		$slide_to_scroll      = isset( $shortcode_meta['wcsp_slide_to_scroll'] ) ? $shortcode_meta['wcsp_slide_to_scroll'] : '';
 		$large_desktop_scroll = isset( $slide_to_scroll['large_desktop'] ) ? $slide_to_scroll['large_desktop'] : '';
 		$desktop_scroll       = isset( $slide_to_scroll['desktop'] ) ? $slide_to_scroll['desktop'] : '';
@@ -112,17 +105,17 @@ class Woo_Category_Slider_Shortcode {
 		$tablet_scroll        = isset( $slide_to_scroll['tablet'] ) ? $slide_to_scroll['tablet'] : '';
 		$mobile_scroll        = isset( $slide_to_scroll['mobile'] ) ? $slide_to_scroll['mobile'] : '';
 
-			// Navigation.
+		// Navigation.
 		$navigation = isset( $shortcode_meta['wcsp_navigation'] ) ? $shortcode_meta['wcsp_navigation'] : '';
 		$nav_colors = isset( $shortcode_meta['wcsp_nav_colors'] ) ? $shortcode_meta['wcsp_nav_colors'] : '';
 		$nav_border = isset( $shortcode_meta['wcsp_nav_border'] ) ? $shortcode_meta['wcsp_nav_border'] : '';
 
-			// Pagination.
+		// Pagination.
 		$pagination               = isset( $shortcode_meta['wcsp_pagination'] ) ? $shortcode_meta['wcsp_pagination'] : '';
 		$pagination_colors        = isset( $shortcode_meta['wcsp_pagination_colors'] ) ? $shortcode_meta['wcsp_pagination_colors'] : '';
 		$pagination_number_colors = isset( $shortcode_meta['wcsp_pagination_number_colors'] ) ? $shortcode_meta['wcsp_pagination_number_colors'] : '';
 
-			// Miscellaneous.
+		// Miscellaneous.
 		$touch_swipe            = isset( $shortcode_meta['wcsp_touch_swipe'] ) ? $shortcode_meta['wcsp_touch_swipe'] : false;
 		$slider_mouse_wheel     = isset( $shortcode_meta['wcsp_slider_mouse_wheel'] ) && $shortcode_meta['wcsp_slider_mouse_wheel'] ? 'true' : 'false';
 		$slider_mouse_draggable = isset( $shortcode_meta['wcsp_slider_mouse_draggable'] ) && $shortcode_meta['wcsp_slider_mouse_draggable'] ? 'true' : 'false';
@@ -132,12 +125,12 @@ class Woo_Category_Slider_Shortcode {
 		//
 		// DISPLAY OPTIONS.
 		//
-		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && true === $shortcode_meta['wcsp_section_title'] ? true : false;
+		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && $shortcode_meta['wcsp_section_title'] ? $shortcode_meta['wcsp_section_title'] : false;
 		$section_title_margin = isset( $shortcode_meta['wcsp_section_title_margin'] ) ? $shortcode_meta['wcsp_section_title_margin'] : '';
 		$space_between_cat    = isset( $shortcode_meta['wcsp_space_between_cat'] ) ? $shortcode_meta['wcsp_space_between_cat']['all'] : '';
 		$content_position     = isset( $shortcode_meta['wcsp_cat_content_position'] ) ? $shortcode_meta['wcsp_cat_content_position'] : 'thumb_above_cont_below';
 
-			// Category content.
+		// Category content.
 		$cat_name                   = isset( $shortcode_meta['wcsp_cat_name'] ) ? $shortcode_meta['wcsp_cat_name'] : '';
 		$cat_product_count          = isset( $shortcode_meta['wcsp_cat_product_count'] ) ? $shortcode_meta['wcsp_cat_product_count'] : '';
 		$cat_product_count_position = isset( $shortcode_meta['wcsp_cat_product_count_position'] ) ? $shortcode_meta['wcsp_cat_product_count_position'] : '';
@@ -260,13 +253,13 @@ class Woo_Category_Slider_Shortcode {
 		$output .= $dynamic_style;
 
 		$nav_top_right = '';
-		if ( 'show' === $navigation && 'slider'=== $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
+		if ( 'show' === $navigation && 'slider' === $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
 			$nav_top_right = 'nav-top-right';
 		}
 		// Slider Area Starts.
 		$output .= '<div id="sp-wcsp-slider-area-' . $post_id . '" class="sp-wcsp-slider-area sp-wcsp-slider-area-' . $post_id . ' ' . $nav_top_right . ' content-position-' . $content_position . $area_class . '" ' . $data_slider . '>';
 		if ( $section_title ) {
-			$output .= '<h3 class="sp-wcsp-section-title">' . get_the_title( $post_id ) . '</h3>';
+			$output .= '<h3 class="sp-wcsp-section-title">' . $title . '</h3>';
 		}
 
 		/**
@@ -280,11 +273,27 @@ class Woo_Category_Slider_Shortcode {
 		}
 
 		require SP_WCS_PATH . 'public/layout/slider.php';
-		ob_end_clean();
 		wp_reset_postdata();
+		echo $output;
+	}
 
-		return $output;
+	/**
+	 * A shortcode for rendering the slider.
+	 *
+	 * @param integer $attributes The ID the shortcode.
+	 * @return void
+	 */
+	public function sp_wcsp_shortcode_attr( $attributes ) {
 
+		if ( empty( $attributes['id'] ) ) {
+			return;
+		}
+		$post_id        = $attributes['id'];
+		$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
+		$title          = get_the_title( $post_id );
+
+		self::sp_wcsp_html_show( $post_id, $shortcode_meta, $title );
+		return ob_get_clean();
 	}
 
 }

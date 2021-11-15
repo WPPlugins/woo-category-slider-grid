@@ -448,7 +448,8 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 
 				if ( ! empty( $field['title'] ) ) {
 					$subtitle = ( ! empty( $field['subtitle'] ) ) ? '<p class="spf-text-subtitle">' . $field['subtitle'] . '</p>' : '';
-					echo '<div class="spf-title"><h4>' . $field['title'] . '</h4>' . $subtitle . '</div>';
+					$title_help = ( ! empty( $field['title_help'] ) ) ? '<span class="spf-help spf-title-help"><span class="spf-help-text">' . $field['title_help'] . '</span><span class="fa fa-question-circle"></span></span>' : '';
+					echo '<div class="spf-title"><h4>' . $field['title'] . '</h4>' . $title_help . $subtitle . '</div>';
 				}
 
 				echo ( ! empty( $field['title'] ) ) ? '<div class="spf-fieldset">' : '';

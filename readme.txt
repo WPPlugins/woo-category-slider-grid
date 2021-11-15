@@ -5,9 +5,9 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 5.8.1
 Requires PHP: 5.6
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 WC requires at least: 4.5
-WC tested up to: 5.7.1
+WC tested up to: 5.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,7 +98,7 @@ If you can showcase your product categories in the strategic spots of your store
 
 
 = For Fast Support, Feature Request, and Bug Reporting = 
->Ask us at either via our [__Support__](https://shapedplugin.com/support/?user=lite) or [__WordPress.org__](https://wordpress.org/support/plugin/woo-category-slider-grid/)
+>Ask us at either via our [__Support__](https://shapedplugin.com/support/) or [__WordPress.org__](https://wordpress.org/support/plugin/woo-category-slider-grid/)
 
 We're really proud to serve and enhance [__WooCommerce__](https://wordpress.org/plugins/woocommerce/).
 
@@ -154,6 +154,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.0 - Oct 25, 2021 =
+* New: Shortcode live preview option.
+* Improved: Shortcode settings panel text.
+* Fix: Several minor tweaking.
 
 = 1.3.0 - Set 25, 2021 =
 * New: Export and Import option.

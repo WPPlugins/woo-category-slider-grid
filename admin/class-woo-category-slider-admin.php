@@ -36,6 +36,7 @@ class Woo_Category_Slider_Admin {
 
 		SP_WCS_Settings::settings( 'sp_wcsp_settings' );
 		SP_WCS_Tools::tools( 'sp_wcsp_tools' );
+		SP_WCS_Metaboxs::preview_metabox( 'sp_wcsp_live_preview' );
 		SP_WCS_Metaboxs::metabox_banner( 'sp_wcsp_shortcode_banner_options' );
 		SP_WCS_Metaboxs::metabox( 'sp_wcsp_shortcode_options' );
 

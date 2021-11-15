@@ -26,7 +26,7 @@ class WPL_WCS_Functions {
 			<div class="wpl-wcs-banner">
 				<div class="wpl-wcs-logo"><img src="<?php echo WPL_WCS_URL . 'admin/assets/images/wcs-logo.png'; ?>" alt="Category Slider for WooCommerce"></div>
 				<div class="wpl-wcs-short-links">
-					<a href="https://shapedplugin.com/support/?user=lite" target="_blank"><span><i class="fa fa-question"></i></span>Help</a>
+					<a href="https://shapedplugin.com/support/" target="_blank"><span><i class="fa fa-question"></i></span>Help</a>
 				</div>
 			</div>
 		</div>

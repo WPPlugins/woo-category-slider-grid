@@ -85,6 +85,39 @@ class Woo_Category_Slider_Public {
 		wp_register_style( $this->plugin_name, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
 
 	}
+	/**
+	 * Register the stylesheets for the live preview.
+	 *
+	 * @since    1.3.0
+	 */
+	public function admin_enqueue_styles() {
+
+		/**
+		 * This function is provided for demonstration purposes only.
+		 *
+		 * An instance of this class should be passed to the run() function
+		 * defined in Woo_Category_Slider_Loader as all of the hooks are defined
+		 * in that particular class.
+		 *
+		 * The Woo_Category_Slider_Loader will then create the relationship
+		 * between the defined hooks and the functions defined in this
+		 * class.
+		 */
+
+		$wcsp_options = get_option( 'sp_wcsp_settings', true );
+		// CSS Files.
+		if ( $wcsp_options['wcsp_swiper_css'] ) {
+			wp_enqueue_style( 'sp-wcs-swiper', SP_WCS_URL . 'public/css/swiper' . $this->suffix . '.css', array(), $this->version, 'all' );
+		}
+		if ( $wcsp_options['wcsp_fa_css'] ) {
+			wp_enqueue_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), $this->version, 'all' );
+		}
+		wp_enqueue_style( $this->plugin_name, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
+
+		// Js File.
+		wp_enqueue_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
+
+	}
 
 	/**
 	 * Register the JavaScript for the public-facing side of the site.

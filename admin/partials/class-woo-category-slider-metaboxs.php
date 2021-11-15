@@ -17,6 +17,36 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The metabox main class.
  */
 class SP_WCS_Metaboxs {
+
+	/**
+	 * Preview metabox.
+	 *
+	 * @param string $prefix The metabox main Key.
+	 * @return void
+	 */
+	public static function preview_metabox( $prefix ) {
+		SP_WCS::createMetabox(
+			$prefix,
+			array(
+				'title'        => __( 'Live Preview', 'woo-category-slider' ),
+				'post_type'    => 'sp_wcslider',
+				'show_restore' => false,
+				'context'      => 'normal',
+			)
+		);
+		SP_WCS::createSection(
+			$prefix,
+			array(
+				'fields' => array(
+					array(
+						'type' => 'preview',
+					),
+				),
+			)
+		);
+
+	}
+
 	/**
 	 * Metabox banner.
 	 *
@@ -50,7 +80,7 @@ class SP_WCS_Metaboxs {
 						'type'  => 'heading',
 						'image' => plugin_dir_url( __DIR__ ) . 'img/woo-category-slider-logo.svg',
 						'after' => '<i class="fa fa-life-ring"></i> Support',
-						'link'  => 'https://shapedplugin.com/support/?user=lite',
+						'link'  => 'https://shapedplugin.com/support/',
 						'class' => 'wcsp-admin-header',
 					),
 					array(

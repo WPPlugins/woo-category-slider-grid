@@ -252,9 +252,11 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 				$section_key++;
 			}
 
-						echo '</div>';
+			echo '</div>';
 
-						echo '<div class="clear"></div>';
+			echo '<a class="btn btn-success" id="sp-wcsp-show-preview" data-id="' . esc_attr( $post->ID ) . '"href=""> <i class="fa fa-eye" aria-hidden="true"></i> ' . esc_html( 'Show Preview' ) . '</a>';
+
+			echo '<div class="clear"></div>';
 
 			if ( ! empty( $this->args['show_restore'] ) ) {
 
