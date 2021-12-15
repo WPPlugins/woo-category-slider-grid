@@ -8,6 +8,10 @@
  * @subpackage Woo_Category_Slider/includes
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+ /**
+  * Woo_Category_Slider_Premium class
+  */
 class Woo_Category_Slider_Premium {
 
 	/**
@@ -16,13 +20,12 @@ class Woo_Category_Slider_Premium {
 	public function premium_page() {
 		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'Category Slider for WooCommerce Premium', 'woo-category-slider' ), __( 'Premium', 'woo-category-slider' ), 'manage_options', 'wcsp_premium', array( $this, 'premium_page_callback' ) );
 	}
-
 	/**
 	 * Happy users.
 	 *
-	 * @param boolean $username
-	 * @param array   $args
-	 * @return void
+	 * @param boolean $username happy users name.
+	 * @param array   $args users args.
+	 * @return array
 	 */
 	public function happy_users( $username = 'shapedplugin', $args = array() ) {
 		if ( $username ) {
@@ -65,10 +68,10 @@ class Woo_Category_Slider_Premium {
 				<div class="row">
 					<div class="sp-wcsp-col-xl-6">
 						<div class="sp-wcsp-banner-content">
-							<h2 class="sp-wcsp-font-30 main-color sp-wcsp-font-weight-500"><?php _e( 'Upgrade To WooCommerce Category Slider Pro', 'woo-category-slider' ); ?></h2>
+							<h2 class="sp-wcsp-font-30 main-color sp-wcsp-font-weight-500"><?php esc_html_e( 'Upgrade To WooCommerce Category Slider Pro', 'woo-category-slider' ); ?></h2>
 							<p class="sp-wcsp-mt-25 text-color-2 line-height-20 sp-wcsp-font-weight-400">
 							<?php
-							_e(
+							esc_html_e(
 								'Filter and Display your WooCommerce products categories 
                                 atheistically in strategic position to your shop or website and boost sales magically!',
 								'woo-category-slider'
@@ -322,7 +325,7 @@ class Woo_Category_Slider_Premium {
 							}
 							echo esc_attr( $install + '15000' ) . '+';
 							?>
-							 Happy Users in 160+ Countries </h2>
+							Happy Users in 160+ Countries </h2>
 							<p class="sp-wcsp-font-16 sp-wcsp-mt-25 sp-wcsp-line-height-22">98% of customers are happy with <b>ShapedPlugin's</b> products and support. <br>
 								So it’s a great time to join them.</p>
 							<a class="sp-wcsp-btn sp-wcsp-btn-buy sp-wcsp-mt-40" href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank">Get Started for $39 Today!</a>

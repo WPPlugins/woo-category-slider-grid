@@ -1,16 +1,28 @@
 <?php
+
+/**
+ * The category-slider page.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.1.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/includes
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Handles core plugin hooks and action setup.
- *
- * @package woo-category-slider
- *
- * @since 1.0
- */
 if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
+	/**
+	 * Handles core plugin hooks and action setup.
+	 *
+	 * @package woo-category-slider
+	 *
+	 * @since 1.0
+	 */
 	class WPL_Woo_Category_Slider {
 		/**
 		 * Plugin version
@@ -20,22 +32,30 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		public $version = '1.1.3';
 
 		/**
+		 * Shortcode
+		 *
 		 * @var WPL_WCS_Shortcode $shortcode
 		 */
 		public $shortcode;
 
 		/**
-		 * @var WPL_WCS_Router $router
+		 * Router
+		 *
+		 * @var WPL_WCS_Router $router.
 		 */
 		public $router;
 
 		/**
+		 * Instance
+		 *
 		 * @var null
 		 * @since 1.0
 		 */
 		protected static $_instance = null;
 
 		/**
+		 * Initialize
+		 *
 		 * @return WPL_Woo_Category_Slider
 		 * @since 1.0
 		 */
@@ -50,7 +70,7 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		/**
 		 * Constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 			// Define constants.
 			$this->define_constants();
 
@@ -80,8 +100,8 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		/**
 		 * Define constant if not already set
 		 *
-		 * @param string $name
-		 * @param string|bool $value
+		 * @param string      $name constant name define.
+		 * @param string|bool $value constant value define.
 		 */
 		public function define( $name, $value ) {
 			if ( ! defined( $name ) ) {
@@ -100,7 +120,6 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 
 		/**
 		 * Load TextDomain for plugin.
-		 *
 		 */
 		public function load_text_domain() {
 			load_textdomain( 'woo-category-slider', WP_LANG_DIR . '/woo-category-slider-grid/languages/woo-category-slider-' . apply_filters( 'plugin_locale', get_locale(), 'woo-category-slider' ) . '.mo' );
@@ -110,7 +129,7 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		/**
 		 * Autoload class files on demand
 		 *
-		 * @param string $class requested class name
+		 * @param string $class requested class name.
 		 */
 		public function autoload( $class ) {
 			$name = explode( '_', $class );

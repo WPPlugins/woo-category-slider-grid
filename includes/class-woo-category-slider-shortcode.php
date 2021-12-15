@@ -82,7 +82,7 @@ class Woo_Category_Slider_Shortcode {
 		$filter_categories = isset( $shortcode_meta['wcsp_filter_categories'] ) ? $shortcode_meta['wcsp_filter_categories'] : 'all';
 		$cat_list          = isset( $shortcode_meta['wcsp_categories_list'] ) ? $shortcode_meta['wcsp_categories_list'] : '';
 
-		$hide_empty_cat      = isset( $shortcode_meta['wcsp_hide_empty_categories'] ) && true === $shortcode_meta['wcsp_hide_empty_categories'] ? '1' : '0';
+		$hide_empty_cat      = isset( $shortcode_meta['wcsp_hide_empty_categories'] ) && $shortcode_meta['wcsp_hide_empty_categories'] ? true : false;
 		$number_of_total_cat = isset( $shortcode_meta['wcsp_number_of_total_categories'] ) ? $shortcode_meta['wcsp_number_of_total_categories']['all'] : '12';
 		$order_by            = isset( $shortcode_meta['wcsp_order_by'] ) ? $shortcode_meta['wcsp_order_by'] : 'date';
 		$order               = isset( $shortcode_meta['wcsp_order'] ) ? $shortcode_meta['wcsp_order'] : 'DESC';
@@ -127,7 +127,7 @@ class Woo_Category_Slider_Shortcode {
 		//
 		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && $shortcode_meta['wcsp_section_title'] ? $shortcode_meta['wcsp_section_title'] : false;
 		$section_title_margin = isset( $shortcode_meta['wcsp_section_title_margin'] ) ? $shortcode_meta['wcsp_section_title_margin'] : '';
-		$space_between_cat    = isset( $shortcode_meta['wcsp_space_between_cat'] ) ? $shortcode_meta['wcsp_space_between_cat']['all'] : '';
+		$space_between_cat    = isset( $shortcode_meta['wcsp_space_between_cat'] ) && ! empty( $shortcode_meta['wcsp_space_between_cat']['all'] ) ? $shortcode_meta['wcsp_space_between_cat']['all'] : '0';
 		$content_position     = isset( $shortcode_meta['wcsp_cat_content_position'] ) ? $shortcode_meta['wcsp_cat_content_position'] : 'thumb_above_cont_below';
 
 		// Category content.

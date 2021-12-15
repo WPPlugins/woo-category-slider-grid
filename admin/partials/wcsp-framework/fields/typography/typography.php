@@ -1,26 +1,61 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework typography field file.
  *
- * Field: typography
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin/partials/section/settings
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
+	/**
+	 *
+	 * Field: typography
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_WCS_Field_typography extends SP_WCS_Fields {
 
+		/**
+		 * Chosen
+		 *
+		 * @var boolean
+		 */
 		public $chosen = false;
-
+		/**
+		 * Value
+		 *
+		 * @var array
+		 */
 		public $value = array();
-
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render
+		 *
+		 * @return void
+		 */
 		public function render() {
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			$args = wp_parse_args(
 				$this->field,
@@ -77,7 +112,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			$this->chosen  = $args['chosen'];
 			$chosen_class  = ( $this->chosen ) ? ' spf--chosen' : '';
 
-			echo '<div class="spf--typography' . $chosen_class . '" data-unit="' . $args['unit'] . '" data-exclude="' . $args['exclude'] . '">';
+			echo '<div class="spf--typography' . esc_attr( $chosen_class ) . '" data-unit="' . esc_attr( $args['unit'] ) . '" data-exclude="' . esc_attr( $args['exclude'] ) . '">';
 
 			echo '<div class="spf--blocks spf--blocks-selects">';
 
@@ -99,13 +134,13 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Style', 'woo-category-slider' ) . '</div>';
 				echo '<select disabled class="spf--font-style-select" data-placeholder="Default">';
-				echo '<option value="">' . ( ! $this->chosen ? esc_html__( 'Default', 'woo-category-slider' ) : '' ) . '</option>';
+				echo '<option value="">' . ( ! $this->chosen ? esc_html__( 'Default', 'woo-category-slider' ) : '' ) . '</option>'; // phpcs:ignore
 				if ( ! empty( $this->value['font-weight'] ) || ! empty( $this->value['font-style'] ) ) {
-					echo '<option value="' . strtolower( $this->value['font-weight'] . $this->value['font-style'] ) . '" selected></option>';
+					echo '<option value="' . esc_attr( strtolower( $this->value['font-weight'] . $this->value['font-style'] ) ) . '" selected></option>';
 				}
 				echo '</select>';
-				echo '<input type="hidden" name="' . $this->field_name( '[font-weight]' ) . '" class="spf--font-weight" value="' . $this->value['font-weight'] . '" />';
-				echo '<input type="hidden" name="' . $this->field_name( '[font-style]' ) . '" class="spf--font-style" value="' . $this->value['font-style'] . '" />';
+				echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[font-weight]' ) ) . '" class="spf--font-weight" value="' . esc_attr( $this->value['font-weight'] ) . '" />';
+				echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[font-style]' ) ) . '" class="spf--font-style" value="' . esc_attr( $this->value['font-style'] ) . '" />';
 
 				//
 				// Extra Font Style Select.
@@ -113,7 +148,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 					echo '<div class="spf--block-extra-styles hidden">';
 					echo ( ! $this->chosen ) ? '<div class="spf--title">' . esc_html__( 'Load Extra Styles', 'woo-category-slider' ) . '</div>' : '';
 					$placeholder = ( $this->chosen ) ? esc_html__( 'Load Extra Styles', 'woo-category-slider' ) : esc_html__( 'Default', 'woo-category-slider' );
-					echo $this->create_select( $this->value['extra-styles'], 'extra-styles', $placeholder, true );
+					echo $this->create_select( $this->value['extra-styles'], 'extra-styles', $placeholder, true ); // phpcs:ignore
 					echo '</div>';
 				}
 
@@ -127,7 +162,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Subset', 'woo-category-slider' ) . '</div>';
 				$subset = ( is_array( $this->value['subset'] ) ) ? $this->value['subset'] : array_filter( (array) $this->value['subset'] );
-				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'woo-category-slider' ), $args['multi_subset'] );
+				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'woo-category-slider' ), $args['multi_subset'] ); // phpcs:ignore
 				echo '</div>';
 			}
 
@@ -136,7 +171,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			if ( ! empty( $args['text_align'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Text Align', 'woo-category-slider' ) . '</div>';
-				echo $this->create_select(
+				echo $this->create_select( // phpcs:ignore
 					array(
 						'inherit' => esc_html__( 'Inherit', 'woo-category-slider' ),
 						'left'    => esc_html__( 'Left', 'woo-category-slider' ),
@@ -156,7 +191,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			if ( ! empty( $args['font_variant'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Variant', 'woo-category-slider' ) . '</div>';
-				echo $this->create_select(
+				echo $this->create_select( // phpcs:ignore
 					array(
 						'normal'         => esc_html__( 'Normal', 'woo-category-slider' ),
 						'small-caps'     => esc_html__( 'Small Caps', 'woo-category-slider' ),
@@ -173,7 +208,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			if ( ! empty( $args['text_transform'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Text Transform', 'woo-category-slider' ) . '</div>';
-				echo $this->create_select(
+				echo $this->create_select( // phpcs:ignore
 					array(
 						'none'       => esc_html__( 'None', 'woo-category-slider' ),
 						'capitalize' => esc_html__( 'Capitalize', 'woo-category-slider' ),
@@ -191,7 +226,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			if ( ! empty( $args['text_decoration'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Text Decoration', 'woo-category-slider' ) . '</div>';
-				echo $this->create_select(
+				echo $this->create_select( // phpcs:ignore
 					array(
 						'none'               => esc_html__( 'None', 'woo-category-slider' ),
 						'underline'          => esc_html__( 'Solid', 'woo-category-slider' ),
@@ -213,13 +248,13 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			echo '<div class="spf--blocks spf--blocks-inputs">';
 
 			//
-			// Font Size
+			// Font Size.
 			if ( ! empty( $args['font_size'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Size', 'woo-category-slider' ) . '</div>';
 				echo '<div class="spf--blocks">';
-				echo '<div class="spf--block"><input disabled type="text" name="' . $this->field_name( '[font-size]' ) . '" class="spf--font-size spf--input spf-number" value="' . $this->value['font-size'] . '" /></div>';
-				echo '<div class="spf--block spf--unit">' . $args['unit'] . '</div>';
+				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[font-size]' ) ) . '" class="spf--font-size spf--input spf-number" value="' . esc_attr( $this->value['font-size'] ) . '" /></div>';
+				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -230,8 +265,8 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Line Height', 'woo-category-slider' ) . '</div>';
 				echo '<div class="spf--blocks">';
-				echo '<div class="spf--block"><input disabled type="text" name="' . $this->field_name( '[line-height]' ) . '" class="spf--line-height spf--input spf-number" value="' . $this->value['line-height'] . '" /></div>';
-				echo '<div class="spf--block spf--unit">' . $args['unit'] . '</div>';
+				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[line-height]' ) ) . '" class="spf--line-height spf--input spf-number" value="' . esc_attr( $this->value['line-height'] ) . '" /></div>';
+				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -242,8 +277,8 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Letter Spacing', 'woo-category-slider' ) . '</div>';
 				echo '<div class="spf--blocks">';
-				echo '<div class="spf--block"><input disabled type="text" name="' . $this->field_name( '[letter-spacing]' ) . '" class="spf--letter-spacing spf--input spf-number" value="' . $this->value['letter-spacing'] . '" /></div>';
-				echo '<div class="spf--block spf--unit">' . $args['unit'] . '</div>';
+				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[letter-spacing]' ) ) . '" class="spf--letter-spacing spf--input spf-number" value="' . esc_attr( $this->value['letter-spacing'] ) . '" /></div>';
+				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -254,8 +289,8 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Word Spacing', 'woo-category-slider' ) . '</div>';
 				echo '<div class="spf--blocks">';
-				echo '<div class="spf--block"><input disabled type="text" name="' . $this->field_name( '[word-spacing]' ) . '" class="spf--word-spacing spf--input spf-number" value="' . $this->value['word-spacing'] . '" /></div>';
-				echo '<div class="spf--block spf--unit">' . $args['unit'] . '</div>';
+				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[word-spacing]' ) ) . '" class="spf--word-spacing spf--input spf-number" value="' . esc_attr( $this->value['word-spacing'] ) . '" /></div>';
+				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -266,26 +301,26 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Font Color.
 			if ( ! empty( $args['color'] ) ) {
 				echo '<div class="spf--blocks spf--blocks-color">';
-				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . $default_value['color'] . '"' : '';
+				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['color'] ) . '"' : '';
 				echo '<div class="spf--block spf--block-font-color">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Color', 'woo-category-slider' ) . '</div>';
 				echo '<div class="spf-field-color">';
-				echo '<input type="text" name="' . $this->field_name( '[color]' ) . '" class="spf-color spf--color" value="' . $this->value['color'] . '"' . $default_color_attr . ' />';
+				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['color'] ) . '"' . $default_color_attr . ' />'; // phpcs:ignore
 				echo '</div>';
 				echo '</div>';
 
 				//
 				// Font Hover Color.
 				if ( ! empty( $args['hover-color'] ) ) {
-					$default_hover_color_attr = ( ! empty( $default_value['hover-color'] ) ) ? ' data-default-color="' . $default_value['hover-color'] . '"' : '';
+					$default_hover_color_attr = ( ! empty( $default_value['hover-color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['hover-color'] ) . '"' : '';
 					echo '<div class="spf--block spf--block-font-color">';
 					echo '<div class="spf--title">' . esc_html__( 'Font Hover Color', 'woo-category-slider' ) . '</div>';
 					echo '<div class="spf-field-color">';
-					echo '<input type="text" name="' . $this->field_name( '[hover-color]' ) . '" class="spf-color spf--color" value="' . $this->value['hover-color'] . '"' . $default_hover_color_attr . ' />';
+					echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover-color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['hover-color'] ) . '"' . $default_hover_color_attr . ' />'; // phpcs:ignore
 					echo '</div>';
 					echo '</div>';
 				}
-				echo '</div>'; // End of spf--blocks-color
+				echo '</div>'; // End of spf--blocks-color.
 			}
 
 			//
@@ -293,48 +328,57 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			if ( ! empty( $args['custom_style'] ) ) {
 				echo '<div class="spf--block spf--block-custom-style">';
 				echo '<div class="spf--title">' . esc_html__( 'Custom Style', 'woo-category-slider' ) . '</div>';
-				echo '<textarea name="' . $this->field_name( '[custom-style]' ) . '" class="spf--custom-style">' . $this->value['custom-style'] . '</textarea>';
+				echo '<textarea name="' . esc_attr( $this->field_name( '[custom-style]' ) ) . '" class="spf--custom-style">' . wp_kses_post( $this->value['custom-style'] ) . '</textarea>';
 				echo '</div>';
 			}
 
 			//
 			// Preview.
-			$always_preview = ( $args['preview'] !== 'always' ) ? ' hidden' : '';
+			$always_preview = ( 'always' !== $args['preview'] ) ? ' hidden' : '';
 
 			if ( ! empty( $args['preview'] ) ) {
-				echo '<div class="spf--block spf--block-preview' . $always_preview . '">';
+				echo '<div class="spf--block spf--block-preview' . esc_attr( $always_preview ) . '">';
 				echo '<div class="spf--toggle fa fa-toggle-off"></div>';
-				echo '<div class="spf--preview">' . $args['preview_text'] . '</div>';
+				echo '<div class="spf--preview">' . wp_kses_post( $args['preview_text'] ) . '</div>';
 				echo '</div>';
 			}
 
-			echo '<input type="hidden" name="' . $this->field_name( '[type]' ) . '" class="spf--type" value="' . $this->value['type'] . '" />';
-			echo '<input type="hidden" name="' . $this->field_name( '[unit]' ) . '" class="spf--unit-save" value="' . $args['unit'] . '" />';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[type]' ) ) . '" class="spf--type" value="' . esc_attr( $this->value['type'] ) . '" />';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[unit]' ) ) . '" class="spf--unit-save" value="' . esc_attr( $args['unit'] ) . '" />';
 
 			echo '</div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Create select
+		 *
+		 * @param  array  $options options.
+		 * @param  string $name name.
+		 * @param  mixed  $placeholder placeholder.
+		 * @param  bool   $is_multiple is_multiple.
+		 * @return statement
+		 */
 		public function create_select( $options, $name, $placeholder = '', $is_multiple = false ) {
 
 			$multiple_name = ( $is_multiple ) ? '[]' : '';
 			$multiple_attr = ( $is_multiple ) ? ' multiple data-multiple="true"' : '';
 			$chosen_rtl    = ( $this->chosen && is_rtl() ) ? ' chosen-rtl' : '';
 
-			$output  = '<select disabled name="' . $this->field_name( '[' . $name . ']' . $multiple_name ) . '" class="spf--' . $name . $chosen_rtl . '" data-placeholder="' . $placeholder . '"' . $multiple_attr . '>';
+			$output  = '<select disabled name="' . esc_attr( $this->field_name( '[' . $name . ']' . $multiple_name ) ) . '" class="spf--' . esc_attr( $name . $chosen_rtl ) . '" data-placeholder="' . esc_attr( $placeholder ) . '"' . wp_kses_post( $multiple_attr ) . '>';
 			$output .= ( ! empty( $placeholder ) ) ? '<option value="">' . ( ( ! $this->chosen ) ? $placeholder : '' ) . '</option>' : '';
 
 			if ( ! empty( $options ) ) {
 				foreach ( $options as $option_key => $option_value ) {
 					if ( $is_multiple ) {
-						$selected = ( in_array( $option_value, $this->value[ $name ] ) ) ? ' selected' : '';
-						$output  .= '<option value="' . $option_value . '"' . $selected . '>' . $option_value . '</option>';
+						$selected = ( in_array( $option_value, $this->value[ $name ], true ) ) ? ' selected' : '';
+						$output  .= '<option value="' . esc_attr( $option_value ) . '"' . esc_attr( $selected ) . '>' . esc_html( $option_value ) . '</option>';
 					} else {
 						$option_key = ( is_numeric( $option_key ) ) ? $option_value : $option_key;
 						$selected   = ( $option_key === $this->value[ $name ] ) ? ' selected' : '';
-						$output    .= '<option value="' . $option_key . '"' . $selected . '>' . $option_value . '</option>';
+						$output    .= '<option value="' . esc_attr( $option_key ) . '"' . esc_attr( $selected ) . '>' . esc_html( $option_value ) . '</option>';
 					}
 				}
 			}

@@ -9,6 +9,10 @@
  * @subpackage Woo_Category_Slider/includes
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+/**
+ * Woo_Category_Slider_Help class.
+ */
 class Woo_Category_Slider_Help {
 
 	/**
@@ -32,8 +36,8 @@ class Woo_Category_Slider_Help {
 			<div class="header-area">
 				<div class="container">
 					<div class="header-logo">
-						<img src="<?php echo SP_WCS_URL . 'admin/css/images/woo-category-slider-logo.svg'; ?>" alt="">
-						<span><?php echo SP_WCS_VERSION; ?></span>
+					<img src="<?php echo esc_url( SP_WCS_URL . 'admin/css/images/woo-category-slider-logo.svg' ); ?>" alt="">
+					<span><?php echo esc_html( SP_WCS_VERSION ); ?></span>
 					</div>
 					<div class="header-content">
 						<p>Thank you for installing Category Slider for WooCommerce plugin! This video will help you get started with the plugin.</p>

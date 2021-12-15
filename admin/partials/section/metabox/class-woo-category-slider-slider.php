@@ -24,7 +24,7 @@ class SP_WCS_Slider {
 	/**
 	 * Slider section.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix slider section prefix.
 	 * @return void
 	 */
 	public static function section( $prefix ) {

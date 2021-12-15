@@ -1,13 +1,27 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
+
 /**
+ * Framework custom import field file.
  *
- * Field: Custom_import
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin/partials/section/settings
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_WCS_Field_custom_import' ) ) {
+	/**
+	 *
+	 * Field: Custom_import
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_WCS_Field_custom_import extends SP_WCS_Fields {
 
 		/**

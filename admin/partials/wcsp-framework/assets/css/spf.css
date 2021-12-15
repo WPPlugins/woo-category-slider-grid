@@ -255,7 +255,11 @@ div.sp-wcsp-options .spf-buttons .button.spf-reset-all {
   background-color: #02bb71 !important;
   border: none;
 }
-
+.sp_wcslider_page_wcsp_settings .spf-header-right .spf-buttons .button.spf-save-ajax[disabled] {
+  background-color: #02cc7b !important;
+  color: #ffffff !important;
+  border: none;
+}
 .spf-buttons .button.spf-reset-all,
 .spf-buttons .button.spf-reset-section {
   background-color: #cd3c3c !important;
@@ -284,6 +288,46 @@ div.sp-wcsp-options .spf-buttons .button.spf-reset-all {
   color: #fff;
 }
 
+.sp_wcslider_page_wcsp_settings .spf-header-right .spf-buttons .button.spf-save {
+  background-color: #c5c5c6;
+  border-color: transparent;
+  color: #fff;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  text-shadow: none;
+  border-radius: 4px;
+  height: 38px;
+  width: 140px;
+  -webkit-transition: background-color .2s;
+  transition: background-color .2s;
+  pointer-events: none;
+  padding: 0;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+}
+.sp_wcslider_page_wcsp_settings .spf-header-right .spf-buttons .button.spf-save:hover {
+  background-color: #00b647 !important;
+}
+.sp_wcslider_page_wcsp_settings .spf-header-right .spf-buttons .button.spf-reset-section {
+  background-color: #cd3c3c!important;
+  border-color: transparent!important;
+  -webkit-box-shadow: none!important;
+  box-shadow: none!important;
+  text-shadow: none!important;
+  border-radius: 4px;
+  height: 38px;
+  -webkit-transition: background-color .2s;
+  transition: background-color .2s;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+}
+.sp_wcslider_page_wcsp_settings .spf-header-right .spf-buttons .button.spf-reset-section:hover {
+  background-color: #c03635!important;
+}
 /**
  * 01. 02. Sticky
  */

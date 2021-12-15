@@ -16,11 +16,11 @@ $wcsp_options = get_option( 'sp_wcsp_settings' );
 $dynamic_style  = '<style>';
 $dynamic_style .= $wcsp_options['wcsp_custom_css'];
 
-if ( true == $section_title ) {
+if ( $section_title ) {
 	$section_title_color = isset( $shortcode_meta['wcsp_section_title_color'] ) ? $shortcode_meta['wcsp_section_title_color'] : '';
 
 	$section_title_margin_bottom = $section_title_margin['bottom'];
-	if ( 'show' == $navigation && 'slider' == $layout_preset || 'hide_mobile' == $navigation && 'slider' == $layout_preset ) {
+	if ( 'show' === $navigation && 'slider' === $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
 		$section_title_margin_bottom = $section_title_margin['bottom'] - 50;
 	}
 	$dynamic_style .= '.sp-wcsp-slider-area.sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-section-title {
@@ -71,7 +71,7 @@ if ( $cat_name ) {
 		font-weight: 700;
 		font-style: normal;
 	}';
-	if ( true == $cat_product_count && 'under_cat' == $cat_product_count_position ) {
+	if ( $cat_product_count && 'under_cat' === $cat_product_count_position ) {
 		$product_count_color = isset( $shortcode_meta['wcsp_product_count_color'] ) ? $shortcode_meta['wcsp_product_count_color'] : '';
 
 		$dynamic_style .= '.sp-wcsp-slider-area #sp-wcsp-slider-section-' . $post_id . ' .sp-wcsp-cat-item .sp-wcsp-cat-details .sp-wcsp-cat-details-content .sp-wcsp-product-count {
@@ -125,7 +125,7 @@ $dynamic_style      .= '.sp-wcsp-slider-area #sp-wcsp-slider-section-' . $post_i
 }';
 
 // Navigation.
-if ( 'hide_mobile' == $navigation ) {
+if ( 'hide_mobile' === $navigation ) {
 	$dynamic_style .= '@media (max-width: 480px) {
 		.sp-wcsp-slider-area-' . $post_id . ' .sp-wcsp-button {
 			display: none;
@@ -216,7 +216,7 @@ if ( $cat_shop_now_button ) {
 }
 
 // Preloader.
-if ( true == $preloader ) {
+if ( $preloader ) {
 	$dynamic_style .= '
 	.sp-wcsp-slider-area-' . $post_id . '{
 		position: relative;
@@ -240,7 +240,7 @@ if ( true == $preloader ) {
 
 if ( is_array( $border_box_shadow ) ) {
 	// Border.
-	if ( in_array( 'border', $border_box_shadow ) ) {
+	if ( in_array( 'border', $border_box_shadow, true ) ) {
 		$dynamic_style .= '.sp-wcsp-slider-area #sp-wcsp-slider-section-' . $post_id . ' .sp-wcsp-cat-item .sp-wcsp-cat-thumbnail {
 			border-top: ' . $thumb_border['top'] . 'px;
 			border-right: ' . $thumb_border['right'] . 'px;

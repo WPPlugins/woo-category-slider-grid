@@ -13,6 +13,10 @@
  * @subpackage Woo_Category_Slider/includes
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+/**
+ * Woo_Category_Slider_i18n class
+ */
 class Woo_Category_Slider_i18n {
 	/**
 	 * Load the plugin text domain for translation.

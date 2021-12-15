@@ -1,20 +1,47 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * Framework column field file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin/partials/section/settings
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
-/**
- *
- * Field: column
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
+	/**
+	 *
+	 * Field: column
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_WCS_Field_column extends SP_WCS_Fields {
 
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -57,17 +84,17 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 
 			$value = wp_parse_args( $this->value, $default_values );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
-			$min = ( isset( $args['min'] ) ) ? ' min="' . $args['min'] . '"' : '';
+			$min = ( isset( $args['min'] ) ) ? ' min="' . esc_attr( $args['min'] ) . '"' : '';
 			if ( ! empty( $args['all'] ) ) {
 
-				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . $args['all_placeholder'] . '"' : '';
+				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . esc_attr( $args['all_placeholder'] ) . '"' : '';
 
 				echo '<div class="spf--input">';
-				echo ( ! empty( $args['all_text'] ) ) ? '<span class="spf--label spf--label-icon">' . $args['all_text'] . '</span>' : '';
-				echo '<input type="number" name="' . $this->field_name( '[all]' ) . '" value="' . $value['all'] . '"' . $placeholder . $min . ' class="spf-number" />';
-				echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . $args['units'][0] . '</span>' : '';
+				echo ( ! empty( $args['all_text'] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args['all_text'] ) . '</span>' : '';
+				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . $placeholder . $min . ' class="spf-number" />'; // phpcs:ignore
+				echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['units'][0] ) . '</span>' : '';
 				echo '</div>';
 
 			} else {
@@ -80,36 +107,39 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 					}
 				}
 
-				$properties = ( $properties === array( 'laptop', 'mobile' ) ) ? array_reverse( $properties ) : $properties;
+				$properties = ( array( 'laptop', 'mobile' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
 
-					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . $args[ $property . '_placeholder' ] . '"' : '';
+					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . esc_attr( $args[ $property . '_placeholder' ] ) . '"' : '';
 
 					echo '<div class="spf--input">';
-					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--label-icon">' . $args[ $property . '_icon' ] . '</span>' : '';
-					echo '<input type="number" name="' . $this->field_name( '[' . $property . ']' ) . '" value="' . $value[ $property ] . '"' . $placeholder . $min . ' class="spf-number" />';
-					echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . $args['units'][0] . '</span>' : '';
+					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
+					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . $placeholder . $min . ' class="spf-number" />'; // phpcs:ignore
+					echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['units'][0] ) . '</span>' : '';
 					echo '</div>';
 
 				}
 			}
 
 			if ( ! empty( $args['unit'] ) && count( $args['units'] ) > 1 ) {
-				echo '<select name="' . $this->field_name( '[unit]' ) . '">';
+				echo '<select name="' . esc_attr( $this->field_name( '[unit]' ) ) . '">';
 				foreach ( $args['units'] as $unit ) {
 					$selected = ( $value['unit'] === $unit ) ? ' selected' : '';
-					echo '<option value="' . $unit . '"' . $selected . '>' . $unit . '</option>';
+					echo '<option value="' . esc_attr( $unit ) . '"' . esc_attr( $selected ) . '>' . esc_html( $unit ) . '</option>';
 				}
 				echo '</select>';
 			}
 
-			// echo '<div class="clear"></div>';
-
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Output
+		 *
+		 * @return statement
+		 */
 		public function output() {
 
 			$output    = '';
@@ -118,10 +148,10 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 			$unit      = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : 'px';
 
 			$mode = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'padding';
-			$mode = ( $mode === 'relative' || $mode === 'absolute' || $mode === 'none' ) ? '' : $mode;
+			$mode = ( 'relative' === $mode || 'absolute' === $mode || 'none' === $mode ) ? '' : $mode;
 			$mode = ( ! empty( $mode ) ) ? $mode . '-' : '';
 
-			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && $this->value['all'] !== '' ) {
+			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && '' !== $this->value['all'] ) {
 
 				$output  = $element . '{';
 				$output .= $mode . 'large_desktop:' . $this->value['all'] . $unit . $important . ';';
@@ -133,13 +163,13 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 
 			} else {
 
-				$large_desktop    = ( isset( $this->value['large_desktop'] ) && $this->value['large_desktop'] !== '' ) ? $mode . 'large_desktop:' . $this->value['large_desktop'] . $unit . $important . ';' : '';
-				$desktop    = ( isset( $this->value['desktop'] ) && $this->value['desktop'] !== '' ) ? $mode . 'desktop:' . $this->value['desktop'] . $unit . $important . ';' : '';
-				$laptop  = ( isset( $this->value['laptop'] ) && $this->value['laptop'] !== '' ) ? $mode . 'laptop:' . $this->value['laptop'] . $unit . $important . ';' : '';
-				$tablet = ( isset( $this->value['tablet'] ) && $this->value['tablet'] !== '' ) ? $mode . 'tablet:' . $this->value['tablet'] . $unit . $important . ';' : '';
-				$mobile   = ( isset( $this->value['mobile'] ) && $this->value['mobile'] !== '' ) ? $mode . 'mobile:' . $this->value['mobile'] . $unit . $important . ';' : '';
+				$large_desktop = ( isset( $this->value['large_desktop'] ) && '' !== $this->value['large_desktop'] ) ? $mode . 'large_desktop:' . $this->value['large_desktop'] . $unit . $important . ';' : '';
+				$desktop       = ( isset( $this->value['desktop'] ) && '' !== $this->value['desktop'] ) ? $mode . 'desktop:' . $this->value['desktop'] . $unit . $important . ';' : '';
+				$laptop        = ( isset( $this->value['laptop'] ) && '' !== $this->value['laptop'] ) ? $mode . 'laptop:' . $this->value['laptop'] . $unit . $important . ';' : '';
+				$tablet        = ( isset( $this->value['tablet'] ) && '' !== $this->value['tablet'] ) ? $mode . 'tablet:' . $this->value['tablet'] . $unit . $important . ';' : '';
+				$mobile        = ( isset( $this->value['mobile'] ) && '' !== $this->value['mobile'] ) ? $mode . 'mobile:' . $this->value['mobile'] . $unit . $important . ';' : '';
 
-				if ( $large_desktop !== '' || $desktop !== '' || $laptop !== '' || $tablet !== '' || $mobile !== '' ) {
+				if ( '' !== $large_desktop || '' !== $desktop || '' !== $laptop || '' !== $tablet || '' !== $mobile ) {
 					$output = $element . '{' . $large_desktop . $desktop . $laptop . $tablet . $mobile . '}';
 				}
 			}

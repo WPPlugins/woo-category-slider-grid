@@ -1,24 +1,74 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework customize-options.class file.
  *
- * Customize Options Class
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/framework
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
-if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
-	class SP_WCS_Customize_Options extends SP_WCS_Abstract {
 
-		// constans.
-		public $unique     = '';
-		public $abstract   = 'customize';
-		public $options    = array();
-		public $sections   = array();
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
+if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
+	/**
+	 *
+	 * Customize Options Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	class SP_WCS_Customize_Options extends SP_WCS_Abstract {
+		/**
+		 * Unique ID/Name
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Abstract.
+		 *
+		 * @var string
+		 */
+		public $abstract = 'customize';
+		/**
+		 * Options
+		 *
+		 * @var array
+		 */
+		public $options = array();
+		/**
+		 * Setions.
+		 *
+		 * @var array
+		 */
+		public $sections = array();
+		/**
+		 * Pre fields.
+		 *
+		 * @var array
+		 */
 		public $pre_fields = array();
-		public $pre_tabs   = array();
-		public $priority   = 10;
-		public $args       = array(
+		/**
+		 * Pre tabs.
+		 *
+		 * @var array
+		 */
+		public $pre_tabs = array();
+		/**
+		 * Priority.
+		 *
+		 * @var array
+		 */
+		public $priority = 10;
+		/**
+		 * Default arguments.
+		 *
+		 * @var array
+		 */
+		public $args = array(
 			'database'        => 'option',
 			'transport'       => 'refresh',
 			'capability'      => 'manage_options',
@@ -29,7 +79,12 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 			'defaults'        => array(),
 		);
 
-		// run customize construct.
+		/**
+		 * Run framework construct.
+		 *
+		 * @param string $key The filter unique key.
+		 * @param array  $params The parameters.
+		 */
 		public function __construct( $key, $params ) {
 
 			$this->unique     = $key;
@@ -53,18 +108,36 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 		}
 
-		// instance.
+		/**
+		 * Instance.
+		 *
+		 * @param object $key The instance key.
+		 * @param array  $params All the parameters.
+		 * @return mixed
+		 */
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}
 
+		/**
+		 * Add customize save after.
+		 *
+		 * @param object $wp_customize Wp customize option.
+		 * @return void
+		 */
 		public function add_customize_save( $wp_customize ) {
 			do_action( "spf_{$this->unique}_save_before", $this->get_options(), $this, $wp_customize );
 			do_action( "spf_{$this->unique}_saved", $this->get_options(), $this, $wp_customize );
 			do_action( "spf_{$this->unique}_save_after", $this->get_options(), $this, $wp_customize );
 		}
 
-		// get default value.
+		/**
+		 * Get default value
+		 *
+		 * @param array $field default field.
+		 * @param array $options Framework Options.
+		 * @return string
+		 */
 		public function get_default( $field, $options = array() ) {
 
 			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : '';
@@ -75,10 +148,14 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 		}
 
-		// get option.
+		/**
+		 * Get option
+		 *
+		 * @return object
+		 */
 		public function get_options() {
 
-			if ( $this->args['database'] === 'theme_mod' ) {
+			if ( 'theme_mod' === $this->args['database'] ) {
 				$this->options = get_theme_mod( $this->unique, array() );
 			} else {
 				$this->options = get_option( $this->unique, array() );
@@ -92,7 +169,11 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 		}
 
-		// save defaults and set new fields value to main options.
+		/**
+		 * Save defaults and set new fields value to main options.
+		 *
+		 * @return void
+		 */
 		public function save_defaults() {
 
 			$tmp_options = $this->options;
@@ -107,7 +188,7 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 			if ( $this->args['save_defaults'] && empty( $this->args['show_in_customizer'] ) && empty( $tmp_options ) ) {
 
-				if ( $this->args['database'] === 'theme_mod' ) {
+				if ( 'theme_mod' === $this->args['database'] ) {
 					set_theme_mod( $this->unique, $this->options );
 				} else {
 					update_option( $this->unique, $this->options );
@@ -116,6 +197,12 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 		}
 
+		/**
+		 * Pre fields method.
+		 *
+		 * @param array $sections The sections.
+		 * @return $result
+		 */
 		public function pre_fields( $sections ) {
 
 			$result = array();
@@ -131,7 +218,12 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 			return $result;
 		}
 
-
+		/**
+		 * Pre tabs.
+		 *
+		 * @param array $sections All the sections.
+		 * @return mixed
+		 */
 		public function pre_tabs( $sections ) {
 
 			$result  = array();
@@ -155,6 +247,12 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 		}
 
+		/**
+		 * Add customize options.
+		 *
+		 * @param object $wp_customize Wp customize options.
+		 * @return void
+		 */
 		public function add_customize_options( $wp_customize ) {
 
 			if ( ! class_exists( 'WP_Customize_Panel_SP_WCS' ) ) {
@@ -173,7 +271,9 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 						$wp_customize->add_panel(
 							new WP_Customize_Panel_SP_WCS(
-								$wp_customize, $panel_id, array(
+								$wp_customize,
+								$panel_id,
+								array(
 									'title'       => $section['title'],
 									'priority'    => ( isset( $section['priority'] ) ) ? $section['priority'] : null,
 									'description' => ( ! empty( $section['description'] ) ) ? $section['description'] : null,
@@ -206,12 +306,22 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 		}
 
-		// add customize section.
+		/**
+		 * Add customize section
+		 *
+		 * @param object $wp_customize customize options.
+		 * @param string $section_id section id.
+		 * @param array  $section_args section argument.
+		 * @param int    $panel_id panel id.
+		 * @return void
+		 */
 		public function add_section( $wp_customize, $section_id, $section_args, $panel_id ) {
 
 			$wp_customize->add_section(
 				new WP_Customize_Section_SP_WCS(
-					$wp_customize, $section_id, array(
+					$wp_customize,
+					$section_id,
+					array(
 						'title'       => $section_args['title'],
 						'description' => ( isset( $section_args['description'] ) ) ? $section_args['description'] : null,
 						'priority'    => ( isset( $section_args['priority'] ) ) ? $section_args['priority'] : null,
@@ -239,7 +349,8 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 					$wp_customize->add_setting(
 						$setting_id,
 						wp_parse_args(
-							$setting_args, array(
+							$setting_args,
+							array(
 								'default'           => $field_default,
 								'type'              => $this->args['database'],
 								'transport'         => ( $has_selective ) ? 'postMessage' : $field_transport,
@@ -252,9 +363,11 @@ if ( ! class_exists( 'SP_WCS_Customize_Options' ) ) {
 
 					$wp_customize->add_control(
 						new WP_Customize_Control_SP_WCS(
-							$wp_customize, $setting_id,
+							$wp_customize,
+							$setting_id,
 							wp_parse_args(
-								$control_args, array(
+								$control_args,
+								array(
 									'unique'   => $this->unique,
 									'field'    => $field,
 									'section'  => $section_id,

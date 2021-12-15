@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class SP_WCS_Tools {
 	/**
-	 * tools page main function.
+	 * Tools page main function.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix metabox prefix.
 	 * @return void
 	 */
 	public static function tools( $prefix ) {

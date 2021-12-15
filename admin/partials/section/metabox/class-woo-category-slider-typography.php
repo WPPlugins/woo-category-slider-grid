@@ -24,7 +24,7 @@ class SP_WCS_Typography {
 	/**
 	 * Typography section.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix Typography section prefix.
 	 * @return void
 	 */
 	public static function section( $prefix ) {
@@ -62,7 +62,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'left',
 							'text-transform' => 'none',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 							'unit'           => 'px',
 						),
@@ -92,7 +91,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'center',
 							'text-transform' => 'none',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 						),
 						'preview'      => 'always',
@@ -119,7 +117,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'center',
 							'text-transform' => 'none',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 						),
 						'preview'      => 'always',
@@ -148,7 +145,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'center',
 							'text-transform' => 'none',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 						),
 						'preview'      => 'always',
@@ -175,7 +171,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'center',
 							'text-transform' => 'uppercase',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 						),
 						'preview'      => 'always',
@@ -202,7 +197,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'center',
 							'text-transform' => 'none',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 						),
 						'preview'      => 'always',
@@ -231,7 +225,6 @@ class SP_WCS_Typography {
 							'letter-spacing' => '0',
 							'text-align'     => 'center',
 							'text-transform' => 'none',
-							// 'subset'         => 'latin-ext',
 							'type'           => 'google',
 						),
 						'preview'      => 'always',

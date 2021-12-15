@@ -50,7 +50,7 @@ class SP_WCS_Metaboxs {
 	/**
 	 * Metabox banner.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix metabox prefix.
 	 * @return void
 	 */
 	public static function metabox_banner( $prefix ) {
@@ -95,7 +95,7 @@ class SP_WCS_Metaboxs {
 	/**
 	 * Metabox.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix metabox prefix.
 	 * @return void
 	 */
 	public static function metabox( $prefix ) {

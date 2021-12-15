@@ -1,27 +1,87 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
+
 /**
+ * Framework options.class file.
  *
- * Options Class
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/framework
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_WCS_Options' ) ) {
+	/**
+	 *
+	 * Options Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_WCS_Options extends SP_WCS_Abstract {
 
-		// constans.
-		public $unique       = '';
-		public $notice       = '';
-		public $abstract     = 'options';
-		public $sections     = array();
-		public $options      = array();
-		public $errors       = array();
-		public $pre_tabs     = array();
-		public $pre_fields   = array();
+		/**
+		 * Unique
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Notice
+		 *
+		 * @var string
+		 */
+		public $notice = '';
+		/**
+		 * Abstract
+		 *
+		 * @var string
+		 */
+		public $abstract = 'options';
+		/**
+		 * Sections
+		 *
+		 * @var array
+		 */
+		public $sections = array();
+		/**
+		 * Options
+		 *
+		 * @var array
+		 */
+		public $options = array();
+		/**
+		 * Errors
+		 *
+		 * @var array
+		 */
+		public $errors = array();
+		/**
+		 * Pre_tabs
+		 *
+		 * @var array
+		 */
+		public $pre_tabs = array();
+		/**
+		 * Pre_fields
+		 *
+		 * @var array
+		 */
+		public $pre_fields = array();
+		/**
+		 * Pre_sections
+		 *
+		 * @var array
+		 */
 		public $pre_sections = array();
-
-		// default args.
+		/**
+		 * Default Arguments.
+		 *
+		 * @var array
+		 */
 		public $args = array(
 
 			// framework title.
@@ -84,7 +144,13 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		);
 
-		// run framework construct.
+		/**
+		 * Run framework construct.
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return void
+		 */
 		public function __construct( $key, $params = array() ) {
 
 			$this->unique   = $key;
@@ -113,11 +179,23 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// instance.
+		/**
+		 * Instance
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return statement
+		 */
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}
 
+		/**
+		 * Pre_tabs
+		 *
+		 * @param  array $sections sections.
+		 * @return array
+		 */
 		public function pre_tabs( $sections ) {
 
 			$result  = array();
@@ -145,6 +223,12 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			return wp_list_sort( $result, array( 'priority' => 'ASC' ), 'ASC', true );
 		}
 
+		/**
+		 * Pre_fields
+		 *
+		 * @param  mixed $sections sections.
+		 * @return array
+		 */
 		public function pre_fields( $sections ) {
 
 			$result = array();
@@ -160,6 +244,13 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			return $result;
 		}
 
+
+		/**
+		 * Pre_sections
+		 *
+		 * @param  mixed $sections section.
+		 * @return array
+		 */
 		public function pre_sections( $sections ) {
 
 			$result = array();
@@ -178,7 +269,12 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			return $result;
 		}
 
-		// add admin bar menu.
+		/**
+		 * Add admin bar menu.
+		 *
+		 * @param object $wp_admin_bar admin bar.
+		 * @return void
+		 */
 		public function add_admin_bar_menu( $wp_admin_bar ) {
 
 			if ( ! empty( $this->args['show_bar_menu'] ) && empty( $this->args['menu_hidden'] ) ) {
@@ -223,13 +319,18 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
+		/**
+		 * Ajax_save
+		 *
+		 * @return void
+		 */
 		public function ajax_save() {
 
 			if ( ! empty( $_POST['data'] ) ) {
 
-				$_POST = json_decode( stripslashes( $_POST['data'] ), true );
+				$_POST = json_decode( stripslashes( $_POST['data'] ), true ); // phpcs:ignore
 
-				if ( ! empty( $_POST['spf_options_nonce'] ) && wp_verify_nonce( $_POST['spf_options_nonce'], 'spf_options_nonce' ) ) {
+				if ( ! empty( $_POST['spf_options_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['spf_options_nonce'] ) ), 'spf_options_nonce' ) ) {
 
 					$this->set_options();
 
@@ -256,7 +357,13 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// get default value
+		/**
+		 * Get default value
+		 *
+		 * @param  mixed $field field.
+		 * @param  array $options options.
+		 * @return mixed
+		 */
 		public function get_default( $field, $options = array() ) {
 
 			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : '';
@@ -267,7 +374,11 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// save defaults and set new fields value to main options.
+		/**
+		 * Save defaults and set new fields value to main options.
+		 *
+		 * @return void
+		 */
 		public function save_defaults() {
 
 			$tmp_options = $this->options;
@@ -284,7 +395,11 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// set options.
+		/**
+		 * Set options.
+		 *
+		 * @return bool
+		 */
 		public function set_options() {
 
 			if ( wp_verify_nonce( spf_get_var( 'spf_options_nonce' ), 'spf_options_nonce' ) ) {
@@ -305,7 +420,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 					foreach ( $this->pre_fields as $field ) {
 						if ( ! empty( $field['id'] ) ) {
-							  $request[ $field['id'] ] = $this->get_default( $field );
+							$request[ $field['id'] ] = $this->get_default( $field );
 						}
 					}
 
@@ -331,7 +446,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 						if ( ! empty( $field['id'] ) ) {
 
-							  // sanitize.
+							// sanitize.
 							if ( ! empty( $field['sanitize'] ) ) {
 
 								$sanitize                = $field['sanitize'];
@@ -385,14 +500,19 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// save options database.
+		/**
+		 * Save options database.
+		 *
+		 * @param  mixed $request Request.
+		 * @return void
+		 */
 		public function save_options( $request ) {
 
-			if ( $this->args['database'] === 'transient' ) {
+			if ( 'transient' === $this->args['database'] ) {
 				set_transient( $this->unique, $request, $this->args['transient_time'] );
-			} elseif ( $this->args['database'] === 'theme_mod' ) {
+			} elseif ( 'theme_mod' === $this->args['database'] ) {
 				set_theme_mod( $this->unique, $request );
-			} elseif ( $this->args['database'] === 'network' ) {
+			} elseif ( 'network' === $this->args['database'] ) {
 				update_site_option( $this->unique, $request );
 			} else {
 				update_option( $this->unique, $request );
@@ -402,14 +522,18 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// get options from database.
+		/**
+		 * Get options from database.
+		 *
+		 * @return mixed
+		 */
 		public function get_options() {
 
-			if ( $this->args['database'] === 'transient' ) {
+			if ( 'transient' === $this->args['database'] ) {
 				$this->options = get_transient( $this->unique );
-			} elseif ( $this->args['database'] === 'theme_mod' ) {
+			} elseif ( 'theme_mod' === $this->args['database'] ) {
 				$this->options = get_theme_mod( $this->unique );
-			} elseif ( $this->args['database'] === 'network' ) {
+			} elseif ( 'network' === $this->args['database'] ) {
 				$this->options = get_site_option( $this->unique );
 			} else {
 				$this->options = get_option( $this->unique );
@@ -423,12 +547,16 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
-		// wp api: admin menu.
+		/**
+		 * Wp api: admin menu.
+		 *
+		 * @return void
+		 */
 		public function add_admin_menu() {
 
-			extract( $this->args );
+			extract( $this->args ); // phpcs:ignore
 
-			if ( $menu_type === 'submenu' ) {
+			if ( 'submenu' === $menu_type ) {
 
 				$menu_page = call_user_func( 'add_submenu_page', $menu_parent, $menu_title, $menu_title, $menu_capability, $menu_slug, array( &$this, 'add_options_html' ) );
 
@@ -465,6 +593,11 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
+		/**
+		 * Add_page_on_load
+		 *
+		 * @return void
+		 */
 		public function add_page_on_load() {
 
 			if ( ! empty( $this->args['contextual_help'] ) ) {
@@ -482,6 +615,13 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 		}
 
+		/**
+		 * Error check
+		 *
+		 * @param  mixed $sections Sections.
+		 * @param  mixed $err error.
+		 * @return statement
+		 */
 		public function error_check( $sections, $err = '' ) {
 
 			if ( ! $this->args['ajax_save'] ) {
@@ -510,7 +650,11 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			return $err;
 		}
 
-		// option page html output
+		/**
+		 * Option page html output.
+		 *
+		 * @return void
+		 */
 		public function add_options_html() {
 
 			$has_nav       = ( count( $this->pre_tabs ) > 1 ) ? true : false;
@@ -520,19 +664,14 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			$sticky_class  = ( $this->args['sticky_header'] ) ? ' spf-sticky-header' : '';
 			$wrapper_class = ( $this->args['framework_class'] ) ? ' ' . $this->args['framework_class'] : '';
 
-			echo '<div class="spf spf-theme-' . $this->args['theme'] . ' spf-options' . $wrapper_class . '" data-slug="' . $this->args['menu_slug'] . '" data-unique="' . $this->unique . '">';
-
-			$notice_class = ( ! empty( $this->notice ) ) ? ' spf-form-show' : '';
-			$notice_text  = ( ! empty( $this->notice ) ) ? $this->notice : '';
-
-			echo '<div class="spf-form-result spf-form-success' . $notice_class . '">' . $notice_text . '</div>';
+			echo '<div class="spf spf-theme-' . esc_attr( $this->args['theme'] ) . ' spf-options' . esc_attr( $wrapper_class ) . '" data-slug="' . esc_attr( $this->args['menu_slug'] ) . '" data-unique="' . esc_attr( $this->unique ) . '">';
 
 			$error_class = ( ! empty( $this->errors ) ) ? ' spf-form-show' : '';
 
-			echo '<div class="spf-form-result spf-form-error' . $error_class . '">';
+			echo '<div class="spf-form-result spf-form-error' . esc_attr( $error_class ) . '">';
 			if ( ! empty( $this->errors ) ) {
 				foreach ( $this->errors as $error ) {
-					echo '<i class="spf-label-error">!</i> ' . $error . '<br />';
+					echo '<i class="spf-label-error">!</i> ' . wp_kses_post( $error ) . '<br />';
 				}
 			}
 			echo '</div>';
@@ -549,16 +688,16 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 			echo '<div class="spf-header-left">';
 			if ( $show_buttons ) {
-				echo '<h1><img src="' . SP_WCS_URL . 'admin/img/wcs-icon-color.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+				echo '<h1><img src="' . esc_attr( SP_WCS_URL . 'admin/img/wcs-icon-color.svg' ) . '" alt="">' . wp_kses_post( $this->args['framework_title'] ) . '</h1>';
 			} else {
-				echo '<h1><img src="' . SP_WCS_URL . 'admin/img/import-export.svg" alt="">' . $this->args['framework_title'] . '</h1>';
+				echo '<h1><img src="' . SP_WCS_URL . 'admin/img/import-export.svg" alt="">' . wp_kses_post( $this->args['framework_title'] ) . '</h1>';
 			}
 			echo '</div>';
 			echo '<div class="spf-header-right">';
 			if ( $show_buttons ) {
 				echo '<div class="spf-buttons">';
-				echo '<input type="submit" name="' . $this->unique . '[_nonce][save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
-				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'woo-category-slider' ) . '">' : '';
+				echo '<input type="submit" name="' . esc_attr( $this->unique ) . '[_nonce][save]" class="button button-primary spf-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save Settings', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
+				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Tab', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all the settings of this tab?', 'woo-category-slider' ) . '">' : '';
 				echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
 				echo '</div>';
 			}
@@ -568,7 +707,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			echo '</div>';
 			echo '</div>';
 
-			echo '<div class="spf-wrapper' . $show_all . '">';
+			echo '<div class="spf-wrapper' . esc_attr( $show_all ) . '">';
 
 			if ( $has_nav ) {
 				echo '<div class="spf-nav spf-nav-options">';
@@ -586,7 +725,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 						echo '<li class="spf-tab-depth-0">';
 
-						echo '<a href="#tab=' . $tab_key . '" class="spf-arrow">' . $tab_icon . $tab['title'] . $tab_error . '</a>';
+						echo '<a href="#tab=' . esc_attr( $tab_key ) . '" class="spf-arrow">' . wp_kses_post( $tab_icon . $tab['title'] . $tab_error ) . '</a>';
 
 						echo '<ul>';
 
@@ -595,7 +734,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 							$sub_error = $this->error_check( $sub );
 							$sub_icon  = ( ! empty( $sub['icon'] ) ) ? '<i class="' . $sub['icon'] . '"></i>' : '';
 
-							echo '<li class="spf-tab-depth-1"><a id="spf-tab-link-' . $tab_key . '" href="#tab=' . $tab_key . '">' . $sub_icon . $sub['title'] . $sub_error . '</a></li>';
+							echo '<li class="spf-tab-depth-1"><a id="spf-tab-link-' . esc_attr( $tab_key ) . '" href="#tab=' . esc_attr( $tab_key ) . '">' . wp_kses_post( $sub_icon . $sub['title'] . $sub_error ) . '</a></li>';
 
 							$tab_key++;
 						}
@@ -606,7 +745,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 					} else {
 
-						echo '<li class="spf-tab-depth-0"><a id="spf-tab-link-' . $tab_key . '" href="#tab=' . $tab_key . '">' . $tab_icon . $tab['title'] . $tab_error . '</a></li>';
+						echo '<li class="spf-tab-depth-0"><a id="spf-tab-link-' . esc_attr( $tab_key ) . '" href="#tab=' . esc_attr( $tab_key ) . '">' . wp_kses_post( $tab_icon . $tab['title'] . $tab_error ) . '</a></li>';
 
 						$tab_key++;
 					}
@@ -629,9 +768,9 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 				$onload       = ( ! $has_nav ) ? ' spf-onload' : '';
 				$section_icon = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon ' . $section['icon'] . '"></i>' : '';
 
-				echo '<div id="spf-section-' . $section_key . '" class="spf-section' . $onload . '">';
-				echo ( $has_nav ) ? '<div class="spf-section-title"><h3>' . $section_icon . $section['title'] . '</h3></div>' : '';
-				echo ( ! empty( $section['description'] ) ) ? '<div class="spf-field spf-section-description">' . $section['description'] . '</div>' : '';
+				echo '<div id="spf-section-' . esc_attr( $section_key ) . '" class="spf-section' . esc_attr( $onload ) . '">';
+				echo ( $has_nav ) ? '<div class="spf-section-title"><h3>' . wp_kses_post( $section_icon . $section['title'] ) . '</h3></div>' : '';
+				echo ( ! empty( $section['description'] ) ) ? '<div class="spf-field spf-section-description">' . wp_kses_post( $section['description'] ) . '</div>' : '';
 
 				if ( ! empty( $section['fields'] ) ) {
 
@@ -650,7 +789,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 					}
 				} else {
 
-								  echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider' ) . '</div>';
+					echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider' ) . '</div>';
 
 				}
 
@@ -669,31 +808,13 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 
 			echo '</div>';
 
-			// if ( ! empty( $this->args['show_footer'] ) ) {
-
-			// echo '<div class="spf-footer">';
-
-			// echo '<div class="spf-buttons">';
-			// echo '<input type="submit" name="spf_transient[save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
-			// echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'woo-category-slider' ) . '">' : '';
-			// echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
-			// echo '</div>';
-
-			// echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="spf-copyright">' . $this->args['footer_text'] . '</div>' : '';
-
-			// echo '<div class="clear"></div>';
-			// echo '</div>';
-
-			// }
-
 			echo '</form>';
 
 			echo '</div>';
 
 			echo '<div class="clear"></div>';
 
-			echo ( ! empty( $this->args['footer_after'] ) ) ? $this->args['footer_after'] : '';
-
+			echo ( ! empty( $this->args['footer_after'] ) ) ? wp_kses_post( $this->args['footer_after'] ) : '';
 			echo '</div>';
 
 		}

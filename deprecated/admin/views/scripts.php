@@ -1,5 +1,16 @@
 <?php
 
+/**
+ * The scripts Class.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.1.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/includes
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }  // if direct access
@@ -10,12 +21,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WPL_WCS_Admin_Scripts {
 
 	/**
+	 * Instance
+	 *
 	 * @var null
 	 * @since 1.0
 	 */
 	protected static $_instance = null;
 
 	/**
+	 * Initialize
+	 *
 	 * @return WPL_WCS_Admin_Scripts
 	 * @since 1.0
 	 */

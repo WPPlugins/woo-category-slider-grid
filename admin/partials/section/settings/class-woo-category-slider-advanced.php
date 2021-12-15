@@ -25,7 +25,7 @@ class SP_WCS_Advanced {
 	/**
 	 * Settings section.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix advance section prefix.
 	 * @return void
 	 */
 	public static function section( $prefix ) {
@@ -37,11 +37,11 @@ class SP_WCS_Advanced {
 				'icon'   => 'fa fa-cogs',
 				'fields' => array(
 					array(
-						'id'       => 'wcsp_delete_all_data',
-						'type'     => 'checkbox',
-						'title'    => __( 'Clean-up Data on Deletion', 'woo-category-slider' ),
+						'id'         => 'wcsp_delete_all_data',
+						'type'       => 'checkbox',
+						'title'      => __( 'Clean-up Data on Deletion', 'woo-category-slider' ),
 						'title_help' => __( 'Check this box if you would like Category Slider for WooCommerce to completely remove all of its data when the plugin is deleted.', 'woo-category-slider' ),
-						'default'  => false,
+						'default'    => false,
 					),
 					array(
 						'type'    => 'subheading',
@@ -51,7 +51,6 @@ class SP_WCS_Advanced {
 						'id'         => 'wcsp_swiper_css',
 						'type'       => 'switcher',
 						'title'      => __( 'Swiper CSS', 'woo-category-slider' ),
-						// 'subtitle'   => __( 'Enqueue/Dequeue swiper CSS.', 'woo-category-slider' ),
 						'text_on'    => __( 'Enqueue', 'woo-category-slider' ),
 						'text_off'   => __( 'Dequeue', 'woo-category-slider' ),
 						'text_width' => 95,
@@ -61,7 +60,6 @@ class SP_WCS_Advanced {
 						'id'         => 'wcsp_fa_css',
 						'type'       => 'switcher',
 						'title'      => __( 'Font Awesome CSS', 'woo-category-slider' ),
-						// 'subtitle'   => __( 'Enqueue/Dequeue font awesome CSS.', 'woo-category-slider' ),
 						'text_on'    => __( 'Enqueue', 'woo-category-slider' ),
 						'text_off'   => __( 'Dequeue', 'woo-category-slider' ),
 						'text_width' => 95,
@@ -75,7 +73,6 @@ class SP_WCS_Advanced {
 						'id'         => 'wcsp_swiper_js',
 						'type'       => 'switcher',
 						'title'      => __( 'Swiper JS', 'woo-category-slider' ),
-						// 'subtitle'   => __( 'Enqueue/Dequeue swiper JS.', 'woo-category-slider' ),
 						'text_on'    => __( 'Enqueue', 'woo-category-slider' ),
 						'text_off'   => __( 'Dequeue', 'woo-category-slider' ),
 						'text_width' => 95,

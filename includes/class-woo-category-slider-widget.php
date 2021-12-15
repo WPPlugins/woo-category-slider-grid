@@ -18,10 +18,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Widget main class.
  */
 class Woo_Category_Slider_Widget extends WP_Widget {
-
-	function __construct() {
+	/**
+	 * Construct function of the class.
+	 */
+	public function __construct() {
 		parent::__construct(
-			'Woo_Category_Slider_Widget', __( 'Woo Category Slider', 'woo-category-slider' ),
+			'Woo_Category_Slider_Widget',
+			__( 'Woo Category Slider', 'woo-category-slider' ),
 			array(
 				'description' => __( 'Display Category Slider for WooCommerce.', 'woo-category-slider' ),
 			)
@@ -31,8 +34,8 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 	/**
 	 * Outputs the content of the widget
 	 *
-	 * @param array $args
-	 * @param array $instance
+	 * @param array $args widget args.
+	 * @param array $instance widget instance value.
 	 */
 	public function widget( $args, $instance ) {
 		extract( $args );
@@ -44,21 +47,21 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 			return;
 		}
 
-		echo $args['before_widget'];
+		echo wp_kses_post( $args['before_widget'] );
 
 		if ( ! empty( $title ) ) {
-			echo $args['before_title'] . $title . $args['after_title'];
+			echo wp_kses_post( $args['before_title'] . $title . $args['after_title'] );
 		}
 
 		echo do_shortcode( '[woocatslider id=' . $shortcode_id . ']' );
-		echo $args['after_widget'];
+		echo wp_kses_post( $args['after_widget'] );
 	}
 
 
 	/**
 	 * Outputs the options form on admin
 	 *
-	 * @param array $instance The widget options
+	 * @param array $instance The widget options.
 	 */
 	public function form( $instance ) {
 		$shortcodes   = $this->shortcodes_list();
@@ -67,28 +70,28 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 
 		if ( count( $shortcodes ) > 0 ) {
 
-			echo sprintf( '<p><label for="%1$s">%2$s</label>', $this->get_field_id( 'title' ), __( 'Title:', 'woo-category-slider' ) );
-			echo sprintf( '<input type="text" class="widefat" id="%1$s" name="%2$s" value="%3$s" /></p>', $this->get_field_id( 'title' ), $this->get_field_name( 'title' ), $title );
+			echo sprintf( '<p><label for="%1$s">%2$s</label>', esc_attr( $this->get_field_id( 'title' ) ), esc_html( __( 'Title:', 'woo-category-slider' ) ) );
+			echo sprintf( '<input type="text" class="widefat" id="%1$s" name="%2$s" value="%3$s" /></p>', esc_attr( $this->get_field_id( 'title' ) ), esc_attr( $this->get_field_name( 'title' ) ), esc_attr( $title ) );
 
-			echo sprintf( '<p><label>%s</label>', __( 'Shortcode:', 'woo-category-slider' ) );
-			echo sprintf( '<select class="widefat" name="%s">', $this->get_field_name( 'shortcode_id' ) );
+			echo sprintf( '<p><label>%s</label>', esc_html( __( 'Shortcode:', 'woo-category-slider' ) ) );
+			echo sprintf( '<select class="widefat" name="%s">', esc_attr( $this->get_field_name( 'shortcode_id' ) ) );
 			foreach ( $shortcodes as $shortcode ) {
-				$selected = $shortcode->id == $shortcode_id ? 'selected="selected"' : '';
+				$selected = $shortcode->id === $shortcode_id ? 'selected="selected"' : '';
 				echo sprintf(
 					'<option value="%1$d" %3$s>%2$s</option>',
-					$shortcode->id,
-					$shortcode->title,
-					$selected
+					esc_attr( $shortcode->id ),
+					esc_html( $shortcode->title ),
+					wp_kses_post( $selected )
 				);
 			}
 			echo '</select></p>';
 
 		} else {
 			echo sprintf(
-				'<p>%1$s <a href="' . admin_url( 'post-new.php?post_type=sp_wcslider' ) . '">%3$s</a> %2$s</p>',
-				__( 'You did not generate any slider yet.', 'woo-category-slider' ),
-				__( 'to generate a new slider now.', 'woo-category-slider' ),
-				__( 'click here', 'woo-category-slider' )
+				'<p>%1$s <a href="' . esc_url( admin_url( 'post-new.php?post_type=sp_wcslider' ) ) . '">%3$s</a> %2$s</p>',
+				esc_html__( 'You did not generate any slider yet.', 'woo-category-slider' ),
+				esc_html__( 'to generate a new slider now.', 'woo-category-slider' ),
+				esc_html__( 'click here', 'woo-category-slider' )
 			);
 		}
 	}
@@ -96,8 +99,8 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 	/**
 	 * Processing widget options on save
 	 *
-	 * @param array $new_instance The new options
-	 * @param array $old_instance The previous options
+	 * @param array $new_instance The new options.
+	 * @param array $old_instance The previous options.
 	 */
 	public function update( $new_instance, $old_instance ) {
 		$instance                 = array();
@@ -107,6 +110,11 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 		return $instance;
 	}
 
+	/**
+	 * Shortcodes list function
+	 *
+	 * @return statement
+	 */
 	private function shortcodes_list() {
 		$shortcodes = get_posts(
 			array(
@@ -125,7 +133,8 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 						'id'    => absint( $shortcode->ID ),
 						'title' => esc_html( $shortcode->post_title ),
 					);
-			}, $shortcodes
+			},
+			$shortcodes
 		);
 	}
 

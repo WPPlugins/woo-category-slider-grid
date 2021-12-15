@@ -9,18 +9,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-/**
- * Category Slider for WooCommerce - Shortcode Render class
- *
- * @since 1.0
- */
+
 if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
+	/**
+	 * Category Slider for WooCommerce - Shortcode Render class
+	 *
+	 * @since 1.0
+	 */
 	class WPL_WCS_Shortcode_Render {
 
 		/**
-		 * WPL_WCS_Shortcode_Render single instance of the class
+		 * WPL_WCS_Shortcode_Render single instance of the class.
 		 *
 		 * @since 1.0
+		 * @var null
 		 */
 		protected static $_instance = null;
 
@@ -49,8 +51,9 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 		}
 
 		/**
-		 * @param $attributes
+		 * Shortcode render.
 		 *
+		 * @param array $attributes sortcode attributes.
 		 * @return string
 		 * @since 1.0
 		 */
@@ -94,26 +97,26 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 			$shop_now_hover_bg             = ( isset( $shortcode_data['shop_now_hover_bg'] ) ? $shortcode_data['shop_now_hover_bg'] : '' );
 			$shop_now_hover_color          = ( isset( $shortcode_data['shop_now_hover_color'] ) ? $shortcode_data['shop_now_hover_color'] : '' );
 			$category_info_overlay         = ( isset( $shortcode_data['category_info_overlay'] ) ? $shortcode_data['category_info_overlay'] : '' );
-			$auto_play                     = ( isset( $shortcode_data['auto_play'] ) && true == $shortcode_data['auto_play'] ? 'true' : 'false' );
+			$auto_play                     = ( isset( $shortcode_data['auto_play'] ) && $shortcode_data['auto_play'] ? 'true' : 'false' );
 			$auto_play_speed               = ( isset( $shortcode_data['auto_play_speed'] ) ? $shortcode_data['auto_play_speed'] : '' );
-			$swipe                         = ( isset( $shortcode_data['swipe'] ) && true == $shortcode_data['swipe'] ? 'true' : 'false' );
-			$mouse_draggable               = ( isset( $shortcode_data['mouse_draggable'] ) && true == $shortcode_data['mouse_draggable'] ? 'true' : 'false' );
-			$pagination                    = ( isset( $shortcode_data['pagination'] ) && true == $shortcode_data['pagination'] ? 'true' : 'false' );
-			$navigation                    = ( isset( $shortcode_data['navigation'] ) && true == $shortcode_data['navigation'] ? 'true' : 'false' );
-			$rtl                           = ( isset( $shortcode_data['rtl'] ) && true == $shortcode_data['rtl'] ? 'true' : 'false' );
-			$pause_on_hover                = ( isset( $shortcode_data['pause_on_hover'] ) && true == $shortcode_data['pause_on_hover'] ? 'true' : 'false' );
-			$slider_title                  = ( isset( $shortcode_data['slider_title'] ) && true == $shortcode_data['slider_title'] ? 'true' : 'false' );
-			$cat_name                      = ( isset( $shortcode_data['cat_name'] ) && true == $shortcode_data['cat_name'] ? 'true' : 'false' );
-			$product_count                 = ( isset( $shortcode_data['product_count'] ) && true == $shortcode_data['product_count'] ? 'true' : 'false' );
-			$shop_now                      = ( isset( $shortcode_data['shop_now'] ) && true == $shortcode_data['shop_now'] ? 'true' : 'false' );
-			$hide_empty_cat                = ( isset( $shortcode_data['hide_empty_cat'] ) && true == $shortcode_data['hide_empty_cat'] ? '1' : '0' );
-			$include_child_cat             = ( isset( $shortcode_data['include_child_cat'] ) && true == $shortcode_data['include_child_cat'] ? 'true' : 'false' );
-			$cat_image                     = ( isset( $shortcode_data['cat_image'] ) && true == $shortcode_data['cat_image'] ? 'true' : 'false' );
+			$swipe                         = ( isset( $shortcode_data['swipe'] ) && $shortcode_data['swipe'] ? 'true' : 'false' );
+			$mouse_draggable               = ( isset( $shortcode_data['mouse_draggable'] ) && $shortcode_data['mouse_draggable'] ? 'true' : 'false' );
+			$pagination                    = ( isset( $shortcode_data['pagination'] ) && $shortcode_data['pagination'] ? 'true' : 'false' );
+			$navigation                    = ( isset( $shortcode_data['navigation'] ) && $shortcode_data['navigation'] ? 'true' : 'false' );
+			$rtl                           = ( isset( $shortcode_data['rtl'] ) && $shortcode_data['rtl'] ? 'true' : 'false' );
+			$pause_on_hover                = ( isset( $shortcode_data['pause_on_hover'] ) && $shortcode_data['pause_on_hover'] ? 'true' : 'false' );
+			$slider_title                  = ( isset( $shortcode_data['slider_title'] ) && $shortcode_data['slider_title'] ? 'true' : 'false' );
+			$cat_name                      = ( isset( $shortcode_data['cat_name'] ) && $shortcode_data['cat_name'] ? 'true' : 'false' );
+			$product_count                 = ( isset( $shortcode_data['product_count'] ) && $shortcode_data['product_count'] ? 'true' : 'false' );
+			$shop_now                      = ( isset( $shortcode_data['shop_now'] ) && $shortcode_data['shop_now'] ? 'true' : 'false' );
+			$hide_empty_cat                = ( isset( $shortcode_data['hide_empty_cat'] ) && $shortcode_data['hide_empty_cat'] ? '1' : '0' );
+			$include_child_cat             = ( isset( $shortcode_data['include_child_cat'] ) && $shortcode_data['include_child_cat'] ? 'true' : 'false' );
+			$cat_image                     = ( isset( $shortcode_data['cat_image'] ) && $shortcode_data['cat_image'] ? 'true' : 'false' );
 
 			wp_enqueue_style( 'sp-wcs-font-awesome' );
 
-			if ( 'specific_cat' == $display_categories ) {
-				if ( 'false' == $include_child_cat && '' !== $cat_list ) {
+			if ( 'specific_cat' === $display_categories ) {
+				if ( 'false' === $include_child_cat && '' !== $cat_list ) {
 					$cat_args = array(
 						'taxonomy'         => 'product_cat',
 						'term_taxonomy_id' => $cat_list,
@@ -134,7 +137,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 					);
 				}
 			} else {
-				if ( 'false' == $include_child_cat ) {
+				if ( 'false' === $include_child_cat ) {
 					$cat_args = array(
 						'taxonomy'   => 'product_cat',
 						'hide_empty' => $hide_empty_cat,
@@ -160,7 +163,7 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 
 			$outline .= '<style>';
 
-			if ( 'slider' == $layout ) {
+			if ( 'slider' === $layout ) {
 				$outline .= '#wpl-wcs-slider-' . $post_id . ' .slick-dots li button{
 					background: ' . $pagination_bg . ';
 				}
@@ -180,47 +183,47 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 					border: 1px solid ' . $navigation_hover_border_color . ';
 				}';
 			}
-			if ( 'true' == $slider_title ) {
+			if ( 'true' === $slider_title ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' h2.wpl-wcs-slider-section-title{
 					color: ' . $slider_title_color . ';
 				}';
 			}
-			if ( 'true' == $navigation && 'true' !== $slider_title ) {
+			if ( 'true' === $navigation && 'true' !== $slider_title ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . '.wpl-wcs-slider-section{
 					padding-top: 45px;
 				}';
 			}
-			if ( 'theme_three' == $theme || 'theme_two' == $theme ) {
+			if ( 'theme_three' === $theme || 'theme_two' === $theme ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info{
 					background: ' . $category_info_bg . ';
 				}';
 			}
-			if ( 'theme_four' == $theme || 'theme_one' == $theme ) {
+			if ( 'theme_four' === $theme || 'theme_one' === $theme ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info{
 					background: ' . $category_info_overlay . ';
 				}';
 			}
-			if ( 'theme_three' == $theme && 'true' == $cat_name || 'theme_two' == $theme && 'true' == $cat_name ) {
+			if ( 'theme_three' === $theme && 'true' === $cat_name || 'theme_two' === $theme && 'true' === $cat_name ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info .wpl-wcs-cat-name{
 					color: ' . $cat_name_color . ';
 				}';
 			}
-			if ( 'theme_four' == $theme && 'true' == $cat_name || 'theme_one' == $theme && 'true' == $cat_name ) {
+			if ( 'theme_four' === $theme && 'true' === $cat_name || 'theme_one' === $theme && 'true' === $cat_name ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info .wpl-wcs-cat-name{
 					color: ' . $cat_name_color2 . ';
 				}';
 			}
-			if ( 'theme_three' == $theme && 'true' == $product_count ) {
+			if ( 'theme_three' === $theme && 'true' === $product_count ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info .wpl-wcs-product-count{
 					color: ' . $product_count_color . ';
 				}';
 			}
-			if ( 'theme_four' == $theme && 'true' == $product_count ) {
+			if ( 'theme_four' === $theme && 'true' === $product_count ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' .wpl-wcs-cat-info .wpl-wcs-product-count{
 					color: ' . $product_count_color2 . ';
 				}';
 			}
-			if ( 'theme_three' == $theme && 'true' == $shop_now || 'theme_four' == $theme && 'true' == $shop_now ) {
+			if ( 'theme_three' === $theme && 'true' === $shop_now || 'theme_four' === $theme && 'true' === $shop_now ) {
 				$outline .= '.wpl-wcs-slider-section-' . $post_id . ' a.wpl-wcs-shop-now{
 					color: ' . $shop_now_color . ';
 					background: ' . $shop_now_bg . ';
@@ -233,20 +236,20 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 
 			$outline .= '</style>';
 
-			if ( 'slider' == $layout ) {
+			if ( 'slider' === $layout ) {
 				wp_enqueue_style( 'wpl-wcs-slick' );
 				wp_enqueue_script( 'wpl-wcs-slick-js' );
 				wp_enqueue_script( 'wpl-wcs-slick-config' );
 			}
 			$outline .= '<div class="wpl-wcs-slider-section wpl-wcs-slider-section-' . $post_id . ' wpl-wcs-' . $theme . '">';
-			if ( 'true' == $slider_title ) {
+			if ( 'true' === $slider_title ) {
 				$outline .= '<h2 class="wpl-wcs-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
 
 			$outline .= '<div id="wpl-wcs-slider-' . $post_id . '" class="wpl-wcs-section';
-			if ( 'slider' == $layout ) {
+			if ( 'slider' === $layout ) {
 				$outline .= ' wpl-wcs-slider-config';
-			} elseif ( 'grid' == $layout ) {
+			} elseif ( 'grid' === $layout ) {
 				$outline .= ' wpl-wcs-grid-config';
 			}
 			$outline .= '" data-slick=\'{"slidesToShow": ' . $number_of_cat . ', "slidesToScroll": 1, "dots": ' . $pagination . ', "pauseOnHover": ' . $pause_on_hover . ', "speed": ' . $slider_speed . ', "arrows": ' . $navigation . ', "autoplay": ' . $auto_play . ', "autoplaySpeed": ' . $auto_play_speed . ', "swipe": ' . $swipe . ', "draggable": ' . $mouse_draggable . ', "rtl": ' . $rtl . ', "responsive": [ {"breakpoint": 1280, "settings": { "slidesToShow": ' . $number_of_cat_desktop . ' } }, {"breakpoint": 980, "settings": { "slidesToShow": ' . $number_of_cat_small_desktop . ' } }, {"breakpoint": 736, "settings": { "slidesToShow": ' . $number_of_cat_tablet . ' } }, {"breakpoint": 480, "settings": { "slidesToShow": ' . $number_of_cat_mobile . ' } } ] }\' >';
@@ -255,14 +258,14 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 				foreach ( $terms as $term ) {
 
 					$thumbnail_id = get_term_meta( $term->term_id, 'thumbnail_id', true );
-					if ( 'theme_three' == $theme || 'theme_four' == $theme ) {
+					if ( 'theme_three' === $theme || 'theme_four' === $theme ) {
 						$thumbnail_img = wp_get_attachment_image_url( $thumbnail_id, 'wpl-wcs-cat-img' );
-					} elseif ( 'theme_one' == $theme ) {
+					} elseif ( 'theme_one' === $theme ) {
 						$thumbnail_img = wp_get_attachment_image_url( $thumbnail_id, 'wpl-wcs-cat-img-two' );
 					}
 
 					$outline .= '<div class="wpl-wcs-cat-item ';
-					if ( 'grid' == $layout ) {
+					if ( 'grid' === $layout ) {
 						$outline .= 'wpl-wcs-col-xl-' . $number_of_cat . ' wpl-wcs-col-lg-' . $number_of_cat_desktop . ' wpl-wcs-col-md-' . $number_of_cat_small_desktop . ' wpl-wcs-col-sm-' . $number_of_cat_tablet . ' wpl-wcs-col-xs-' . $number_of_cat_mobile . '';
 					}
 					$outline .= '">';
@@ -282,19 +285,19 @@ if ( ! class_exists( 'WPL_WCS_Shortcode_Render' ) ) {
 					}
 
 					$outline .= '<div class="wpl-wcs-cat-info">';
-					if ( 'true' == $cat_name ) {
+					if ( 'true' === $cat_name ) {
 						$outline .= '<a class="wpl-wcs-cat-name" href="' . esc_url( get_term_link( $term->term_id ) ) . '">';
 						$outline .= esc_html( $term->name );
 
-						if ( 'theme_one' == $theme && 'true' == $product_count || 'theme_two' == $theme && 'true' == $product_count ) {
+						if ( 'theme_one' === $theme && 'true' === $product_count || 'theme_two' === $theme && 'true' === $product_count ) {
 							$outline .= ' (' . esc_html( $term->count ) . ')';
 						}
 						$outline .= ' </a>';
 					}
-					if ( 'theme_three' == $theme && 'true' == $product_count || 'theme_four' == $theme && 'true' == $product_count ) {
+					if ( 'theme_three' === $theme && 'true' === $product_count || 'theme_four' === $theme && 'true' === $product_count ) {
 						$outline .= '<div class="wpl-wcs-product-count">' . esc_html( $term->count ) . ' Products</div>';
 					}
-					if ( 'theme_three' == $theme && 'true' == $shop_now || 'theme_four' == $theme && 'true' == $shop_now ) {
+					if ( 'theme_three' === $theme && 'true' === $shop_now || 'theme_four' === $theme && 'true' === $shop_now ) {
 						$outline .= '<a class="wpl-wcs-shop-now" href="' . esc_url( get_term_link( $term->term_id ) ) . '">Shop Now</a>';
 					}
 

@@ -1,25 +1,63 @@
-<?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
-/**
- *
- * Profile Options Class
- *
- * @since 1.0.0
- * @version 1.0.0
- *
- */
-if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
-	class SP_WCS_Profile_Options extends SP_WCS_Abstract{
+<?php
 
-		// constans
-		public $unique   = '';
+/**
+ * Framework options.class file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/framework
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
+if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
+	/**
+	 *
+	 * Profile Options Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	class SP_WCS_Profile_Options extends SP_WCS_Abstract {
+
+		/**
+		 * Unique
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Abstract
+		 *
+		 * @var string
+		 */
 		public $abstract = 'profile';
+		/**
+		 * Sections
+		 *
+		 * @var array
+		 */
 		public $sections = array();
-		public $args     = array(
-			'data_type'    => 'serialize',
-			'defaults'     => array(),
+		/**
+		 * Default Arguments.
+		 *
+		 * @var array
+		 */
+		public $args = array(
+			'data_type' => 'serialize',
+			'defaults'  => array(),
 		);
 
-		// run profile construct
+		/**
+		 * Run framework construct.
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return void
+		 */
 		public function __construct( $key, $params ) {
 
 			$this->unique   = $key;
@@ -30,12 +68,22 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 
 		}
 
-		// instance
+		/**
+		 * Instance
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return statement
+		 */
 		public static function instance( $key, $params ) {
 			return new self( $key, $params );
 		}
 
-		// add profile add/edit fields
+		/**
+		 * Add profile add/edit fields
+		 *
+		 * @return void
+		 */
 		public function add_profile_options() {
 
 			add_action( 'show_user_profile', array( &$this, 'render_profile_form_fields' ) );
@@ -46,29 +94,40 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 
 		}
 
-		// get default value
+		/**
+		 * Get default value
+		 *
+		 * @param  mixed $field field.
+		 * @return mixed
+		 */
 		public function get_default( $field ) {
 
-			$default = ( isset( $this->args['defaults'][$field['id']] ) ) ? $this->args['defaults'][$field['id']] : '';
+			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : '';
 			$default = ( isset( $field['default'] ) ) ? $field['default'] : $default;
 
 			return $default;
 
 		}
 
-		// get default value
+		/**
+		 * Get meta value.
+		 *
+		 * @param string $user_id User id.
+		 * @param array  $field The field.
+		 * @return statement
+		 */
 		public function get_meta_value( $user_id, $field ) {
 
 			$value = '';
 
-			if( ! empty( $user_id ) && ! empty( $field['id'] ) ) {
+			if ( ! empty( $user_id ) && ! empty( $field['id'] ) ) {
 
-				if( $this->args['data_type'] !== 'serialize' ) {
+				if ( 'serialize' !== $this->args['data_type'] ) {
 					$meta  = get_user_meta( $user_id, $field['id'] );
 					$value = ( isset( $meta[0] ) ) ? $meta[0] : null;
 				} else {
 					$meta  = get_user_meta( $user_id, $this->unique, true );
-					$value = ( isset( $meta[$field['id']] ) ) ? $meta[$field['id']] : null;
+					$value = ( isset( $meta[ $field['id'] ] ) ) ? $meta[ $field['id'] ] : null;
 				}
 
 				$default = $this->get_default( $field );
@@ -80,7 +139,12 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 
 		}
 
-		// render profile add/edit form fields
+		/**
+		 * Render profile add/edit form fields.
+		 *
+		 * @param object $profileuser user profile.
+		 * @return void
+		 */
 		public function render_profile_form_fields( $profileuser ) {
 
 			$is_profile = ( is_object( $profileuser ) && isset( $profileuser->ID ) ) ? true : false;
@@ -88,8 +152,8 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 			$errors     = ( ! empty( $profile_id ) ) ? get_user_meta( $profile_id, '_spf_errors', true ) : array();
 			$errors     = ( ! empty( $errors ) ) ? $errors : array();
 
-			// clear errors
-			if( ! empty( $errors ) ) {
+			// clear errors.
+			if ( ! empty( $errors ) ) {
 				delete_user_meta( $profile_id, '_spf_errors' );
 			}
 
@@ -97,32 +161,36 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 
 			wp_nonce_field( 'spf_profile_nonce', 'spf_profile_nonce' );
 
-			foreach( $this->sections as $section ) {
+			foreach ( $this->sections as $section ) {
 
-				$section_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon '. $section['icon'] .'"></i>' : '';
+				$section_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon ' . $section['icon'] . '"></i>' : '';
 				$section_title = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
 
-				echo ( $section_title || $section_icon ) ? '<h2>'. $section_icon . $section_title .'</h2>' : '';
+				echo ( $section_title || $section_icon ) ? '<h2>' . wp_kses_post( $section_icon . $section_title ) . '</h2>' : '';
 
-				if( ! empty( $section['fields'] ) ) {
-					foreach( $section['fields'] as $field ) {
+				if ( ! empty( $section['fields'] ) ) {
+					foreach ( $section['fields'] as $field ) {
 
-						if( ! empty( $field['id'] ) && ! empty( $errors[$field['id']] ) ) {
-							$field['_error'] = $errors[$field['id']];
+						if ( ! empty( $field['id'] ) && ! empty( $errors[ $field['id'] ] ) ) {
+							$field['_error'] = $errors[ $field['id'] ];
 						}
 
 						SP_WCS::field( $field, $this->get_meta_value( $profile_id, $field ), $this->unique, 'profile' );
 
 					}
 				}
-
 			}
 
 			echo '</div>';
 
 		}
 
-		// save profile form fields
+		/**
+		 * Save profile form fields.
+		 *
+		 * @param  string $user_id User id.
+		 * @return void
+		 */
 		public function save_profile( $user_id ) {
 
 			if ( wp_verify_nonce( spf_get_var( 'spf_profile_nonce' ), 'spf_profile_nonce' ) ) {
@@ -133,71 +201,66 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 
 					$request = spf_get_var( $this->unique, array() );
 
-					// ignore _nonce
-					if( isset( $request['_nonce'] ) ) {
+					// ignore _nonce.
+					if ( isset( $request['_nonce'] ) ) {
 						unset( $request['_nonce'] );
 					}
 
-					// sanitize and validate
-					if( ! empty( $section['fields'] ) ) {
+					// sanitize and validate.
+					if ( ! empty( $section['fields'] ) ) {
 
-						foreach( $section['fields'] as $field ) {
+						foreach ( $section['fields'] as $field ) {
 
-							if( ! empty( $field['id'] ) ) {
+							if ( ! empty( $field['id'] ) ) {
 
-								// sanitize
-								if( ! empty( $field['sanitize'] ) ) {
+								// sanitize.
+								if ( ! empty( $field['sanitize'] ) ) {
 
-									$sanitize              = $field['sanitize'];
-									$value_sanitize        = spf_get_vars( $this->unique, $field['id'] );
-									$request[$field['id']] = call_user_func( $sanitize, $value_sanitize );
+									$sanitize                = $field['sanitize'];
+									$value_sanitize          = spf_get_vars( $this->unique, $field['id'] );
+									$request[ $field['id'] ] = call_user_func( $sanitize, $value_sanitize );
 
 								}
 
-								// validate
-								if( ! empty( $field['validate'] ) ) {
+								// validate.
+								if ( ! empty( $field['validate'] ) ) {
 
-									$validate = $field['validate'];
+									$validate       = $field['validate'];
 									$value_validate = spf_get_vars( $this->unique, $field['id'] );
-									$has_validated = call_user_func( $validate, $value_validate );
+									$has_validated  = call_user_func( $validate, $value_validate );
 
-									if( ! empty( $has_validated ) ) {
+									if ( ! empty( $has_validated ) ) {
 
-										$errors[$field['id']]  = $has_validated;
-										$request[$field['id']] = $this->get_meta_value( $user_id, $field );
+										$errors[ $field['id'] ]  = $has_validated;
+										$request[ $field['id'] ] = $this->get_meta_value( $user_id, $field );
 
 									}
-
 								}
 
-								// auto sanitize
-								if( ! isset( $request[$field['id']] ) || is_null( $request[$field['id']] ) ) {
-									$request[$field['id']] = '';
+								// auto sanitize.
+								if ( ! isset( $request[ $field['id'] ] ) || is_null( $request[ $field['id'] ] ) ) {
+									$request[ $field['id'] ] = '';
 								}
-
 							}
-
 						}
-
 					}
 
 					$request = apply_filters( "spf_{$this->unique}_save", $request, $user_id, $this );
 
 					do_action( "spf_{$this->unique}_save_before", $request, $user_id, $this );
 
-					if( empty( $request ) ) {
+					if ( empty( $request ) ) {
 
-						if( $this->args['data_type'] !== 'serialize' ) {
+						if ( 'serialize' !== $this->args['data_type'] ) {
 							foreach ( $request as $key => $value ) {
 								delete_user_meta( $user_id, $key );
 							}
 						} else {
 							delete_user_meta( $user_id, $this->unique );
 						}
-
 					} else {
 
-						if( $this->args['data_type'] !== 'serialize' ) {
+						if ( 'serialize' !== $this->args['data_type'] ) {
 							foreach ( $request as $key => $value ) {
 								update_user_meta( $user_id, $key, $value );
 							}
@@ -205,10 +268,9 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 							update_user_meta( $user_id, $this->unique, $request );
 						}
 
-						if( ! empty( $errors ) ) {
+						if ( ! empty( $errors ) ) {
 							update_user_meta( $user_id, '_spf_errors', $errors );
 						}
-
 					}
 
 					do_action( "spf_{$this->unique}_saved", $request, $user_id, $this );
@@ -216,7 +278,6 @@ if ( ! class_exists( 'SP_WCS_Profile_Options' ) ) {
 					do_action( "spf_{$this->unique}_save_after", $request, $user_id, $this );
 
 				}
-
 			}
 
 		}

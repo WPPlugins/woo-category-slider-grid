@@ -1,5 +1,16 @@
 <?php
 
+/**
+ * The Free router Class.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.1.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/includes
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -12,6 +23,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WPL_WCS_Router {
 
 	/**
+	 * Instance
+	 *
 	 * @var WPL_WCS_Router single instance of the class
 	 *
 	 * @since 1.0
@@ -20,6 +33,8 @@ class WPL_WCS_Router {
 
 
 	/**
+	 * Initialize
+	 *
 	 * @since 1.0
 	 *
 	 * @static
@@ -41,7 +56,7 @@ class WPL_WCS_Router {
 	 *
 	 * @return void
 	 */
-	function includes() {
+	public function includes() {
 		include_once WPL_WCS_PATH . 'includes/free/loader.php';
 	}
 
@@ -52,7 +67,7 @@ class WPL_WCS_Router {
 	 *
 	 * @return void
 	 */
-	function wpl_wcs_function() {
+	public function wpl_wcs_function() {
 		include_once WPL_WCS_PATH . 'includes/functions.php';
 	}
 

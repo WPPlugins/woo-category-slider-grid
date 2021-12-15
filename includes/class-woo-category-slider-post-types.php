@@ -1,7 +1,4 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 
 /**
  * The file that defines the woo category slider post type.
@@ -14,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * Custom post class to register the slider.
@@ -92,8 +92,8 @@ class Woo_Category_Slider_Post_Type {
 		);
 		// Base 64 encoded SVG image.
 
-		// $_menu_icon = ( SP_WCS_URL . 'admin/img/wcs-icon.svg' );
-		$_menu_icon = 'data:image/svg+xml;base64,' . base64_encode('<?xml version="1.0" encoding="utf-8"?>
+		$_menu_icon = 'data:image/svg+xml;base64,' . base64_encode(
+			'<?xml version="1.0" encoding="utf-8"?>
 		<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 144 144" enable-background="new 0 0 144 144" xml:space="preserve">
 		<g> <path fill="#A0A5AA" d="M108.6,60.7c1.8,2.6,5.5,3.1,8.1,1.3s3.1-5.5,1.3-8.1l-27.8-38c-1.8-2.6-5.5-3.1-8.1-1.3s-3.1,5.5-1.3,8.1
 				L108.6,60.7z"/>
@@ -105,7 +105,8 @@ class Woo_Category_Slider_Post_Type {
 				C129.3,69.7,14.7,69.7,14.7,69.7z M80.7,101.6c0,1.1-0.8,1.9-1.7,1.9H52.9c-0.9,0-1.7-0.9-1.7-1.9v-23c0-1.1,0.8-2,1.7-2H79
 				c0.9,0,1.7,0.9,1.7,2V101.6z M92.9,101.6c0,1.1-0.8,1.9-1.7,1.9h-6.9V76.6h6.9c0.9,0,1.7,0.9,1.7,2V101.6z"/>
 		</g>
-		</svg> ' );
+		</svg> '
+		);
 		// Set the WordPress carousel post type arguments.
 		$args = apply_filters(
 			'woo_category_slider_post_type_args',

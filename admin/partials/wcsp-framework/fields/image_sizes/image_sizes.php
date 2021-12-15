@@ -1,19 +1,45 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework Image sizes field file.
  *
- * Field: Image sizes.
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin/partials/section/settings
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
-if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
-	class SP_WCS_Field_image_sizes extends SP_WCS_Fields {
 
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
+if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
+	/**
+	 *
+	 * Field: Image sizes.
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	class SP_WCS_Field_image_sizes extends SP_WCS_Fields {
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -27,14 +53,14 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 
 			$this->value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			// Get the image sizes.
-            global $_wp_additional_image_sizes;
-            $sizes = array();
+			global $_wp_additional_image_sizes;
+			$sizes = array();
 
 			foreach ( get_intermediate_image_sizes() as $_size ) {
-				if ( in_array( $_size, array( 'thumbnail', 'medium', 'medium_large', 'large' ) ) ) {
+				if ( in_array( $_size, array( 'thumbnail', 'medium', 'medium_large', 'large' ), true ) ) {
 
 					$width  = get_option( "{$_size}_size_w" );
 					$height = get_option( "{$_size}_size_h" );
@@ -59,10 +85,8 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 				)
 			);
 
-			//if ( ! empty( $this->field['options'] ) ) {
 			if ( ! empty( $sizes ) ) {
 
-				//$options          = ( is_array( $this->field['options'] ) ) ? $this->field['options'] : $this->field_data( $this->field['options'] );
 				$multiple_name    = ( $args['multiple'] ) ? '[]' : '';
 				$multiple_attr    = ( $args['multiple'] ) ? ' multiple="multiple"' : '';
 				$chosen_rtl       = ( is_rtl() ) ? ' chosen-rtl' : '';
@@ -71,13 +95,13 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 
 				if ( ! empty( $sizes ) ) {
 
-					echo '<select name="' . $this->field_name( $multiple_name ) . '"' . $multiple_attr . $chosen_attr . $placeholder_attr . $this->field_attributes() . '>';
+					echo '<select name="' . esc_attr( $this->field_name( $multiple_name ) ) . '"' . wp_kses_post( $multiple_attr . $chosen_attr . $placeholder_attr . $this->field_attributes() ) . '>';
 
 					if ( $args['placeholder'] && empty( $args['multiple'] ) ) {
 						if ( ! empty( $args['chosen'] ) ) {
 							echo '<option value=""></option>';
 						} else {
-							echo '<option value="">' . $args['placeholder'] . '</option>';
+							echo '<option value="">' . wp_kses_post( $args['placeholder'] ) . '</option>';
 						}
 					}
 
@@ -85,18 +109,18 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 
 						if ( is_array( $option ) && ! empty( $option ) ) {
 
-							echo '<optgroup label="' . $option_key . '">';
+							echo '<optgroup label="' . esc_attr( $option_key ) . '">';
 
 							foreach ( $option as $sub_key => $sub_value ) {
-								$selected = ( in_array( $sub_key, $this->value ) ) ? ' selected' : '';
-								echo '<option value="' . $sub_key . '" ' . $selected . '>' . $sub_value . '</option>';
+								$selected = ( in_array( $sub_key, $this->value, true ) ) ? ' selected' : '';
+								echo '<option value="' . esc_attr( $sub_key ) . '" ' . esc_attr( $selected ) . '>' . wp_kses_post( $sub_value ) . '</option>';
 							}
 
 							echo '</optgroup>';
 
 						} else {
-							$selected = ( in_array( $option_key, $this->value ) ) ? ' selected' : '';
-							echo '<option value="' . $option_key . '" ' . $selected . '>' . $option . '</option>';
+							$selected = ( in_array( $option_key, $this->value, true ) ) ? ' selected' : '';
+							echo '<option value="' . esc_attr( $option_key ) . '" ' . esc_attr( $selected ) . '>' . wp_kses_post( $option ) . '</option>';
 						}
 					}
 
@@ -104,12 +128,12 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 
 				} else {
 
-					echo ( ! empty( $this->field['empty_message'] ) ) ? $this->field['empty_message'] : esc_html__( 'No image sizes found.', 'woo-category-slider' );
+					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No image sizes found.', 'woo-category-slider' );
 
 				}
 			}
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

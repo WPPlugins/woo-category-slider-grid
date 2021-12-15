@@ -1,18 +1,40 @@
-<?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+<?php
+
 /**
+ * Framework taxonomy-options.class file.
  *
- * Widgets Class
- *
- * @since 1.0.0
- * @version 1.0.0
- *
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/framework
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_WCS_Widget' ) ) {
+	/**
+	 *
+	 * Widgets Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_WCS_Widget extends WP_Widget {
 
-		// constans
-		public $unique  = '';
-		public $args    = array(
+		/**
+		 * Unique
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Default args.
+		 *
+		 * @var array
+		 */
+		public $args = array(
 			'title'       => '',
 			'classname'   => '',
 			'description' => '',
@@ -21,6 +43,13 @@ if ( ! class_exists( 'SP_WCS_Widget' ) ) {
 			'fields'      => array(),
 		);
 
+		/**
+		 * Widget construct
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return void
+		 */
 		public function __construct( $key, $params ) {
 
 			$widget_ops  = array();
@@ -29,21 +58,21 @@ if ( ! class_exists( 'SP_WCS_Widget' ) ) {
 			$this->unique = $key;
 			$this->args   = apply_filters( "spf_{$this->unique}_args", wp_parse_args( $params, $this->args ), $this );
 
-			// Set control options
-			if( ! empty( $this->args['width'] ) ) {
+			// Set control options.
+			if ( ! empty( $this->args['width'] ) ) {
 				$control_ops['width'] = $this->args['width'];
 			}
 
-			// Set widget options
-			if( ! empty( $this->args['description'] ) ) {
+			// Set widget options.
+			if ( ! empty( $this->args['description'] ) ) {
 				$widget_ops['description'] = $this->args['description'];
 			}
 
-			if( ! empty( $this->args['classname'] ) ) {
+			if ( ! empty( $this->args['classname'] ) ) {
 				$widget_ops['classname'] = $this->args['classname'];
 			}
 
-			// Set filters
+			// Set filters.
 			$widget_ops  = apply_filters( "spf_{$this->unique}_widget_ops", $widget_ops, $this );
 			$control_ops = apply_filters( "spf_{$this->unique}_control_ops", $control_ops, $this );
 
@@ -51,48 +80,70 @@ if ( ! class_exists( 'SP_WCS_Widget' ) ) {
 
 		}
 
-		// Register widget with WordPress
+		/**
+		 * Register widget with WordPress.
+		 *
+		 * @param  mixed $key key.
+		 * @param  mixed $params params.
+		 * @return array
+		 */
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}
 
-		// Front-end display of widget.
+		/**
+		 * Front-End display of widget.
+		 *
+		 * @param  array $args args.
+		 * @param  mixed $instance instance.
+		 * @return void
+		 */
 		public function widget( $args, $instance ) {
 			call_user_func( $this->unique, $args, $instance );
 		}
 
-		// get default value
+		/**
+		 * Get default value
+		 *
+		 * @param  array $field Field.
+		 * @param  array $options options.
+		 * @return string
+		 */
 		public function get_default( $field, $options = array() ) {
 
-			$default = ( isset( $this->args['defaults'][$field['id']] ) ) ? $this->args['defaults'][$field['id']] : '';
+			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : '';
 			$default = ( isset( $field['default'] ) ) ? $field['default'] : $default;
-			$default = ( isset( $options[$field['id']] ) ) ? $options[$field['id']] : $default;
+			$default = ( isset( $options[ $field['id'] ] ) ) ? $options[ $field['id'] ] : $default;
 
 			return $default;
 
 		}
 
-		// Back-end widget form.
+		/**
+		 * Back-end widget form.
+		 *
+		 * @param  mixed $instance instance.
+		 * @return void
+		 */
 		public function form( $instance ) {
 
-			if( ! empty( $this->args['fields'] ) ) {
+			if ( ! empty( $this->args['fields'] ) ) {
 
 				echo '<div class="spf spf-widgets spf-fields">';
 
-				foreach( $this->args['fields'] as $field ) {
+				foreach ( $this->args['fields'] as $field ) {
 
 					$field_value  = '';
 					$field_unique = '';
 
-					if( ! empty( $field['id'] ) ) {
+					if ( ! empty( $field['id'] ) ) {
 
 						$field_value  = $this->get_default( $field, $instance );
 						$field_unique = 'widget-' . $this->unique . '[' . $this->number . ']';
 
-						if( $field['id'] === 'title' ) {
-							$field['attributes']['id'] = 'widget-'. $this->unique .'-'. $this->number .'-title';
+						if ( 'title' === $field['id'] ) {
+							$field['attributes']['id'] = 'widget-' . $this->unique . '-' . $this->number . '-title';
 						}
-
 					}
 
 					SP_WCS::field( $field, $field_value, $field_unique );
@@ -105,7 +156,13 @@ if ( ! class_exists( 'SP_WCS_Widget' ) ) {
 
 		}
 
-		// Sanitize widget form values as they are saved.
+		/**
+		 * Sanitize widget form values as they are saved.
+		 *
+		 * @param  mixed $new_instance instance.
+		 * @param  mixed $old_instance instance.
+		 * @return statement
+		 */
 		public function update( $new_instance, $old_instance ) {
 
 			$new_instance = apply_filters( "spf_{$this->unique}_save", $new_instance, $this->args, $this );

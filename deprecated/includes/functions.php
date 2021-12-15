@@ -1,5 +1,16 @@
 <?php
 
+/**
+ * The deprecated functions file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.1.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/includes
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }// if direct access
@@ -19,9 +30,14 @@ class WPL_WCS_Functions {
 		add_action( 'in_admin_header', array( $this, 'wpl_wcs_admin_banner' ) );
 	}
 
-	function wpl_wcs_admin_banner() {
+	/**
+	 * Admin banner.
+	 *
+	 * @return void
+	 */
+	public function wpl_wcs_admin_banner() {
 		$screen = get_current_screen();
-		if ( 'wpl_wcslider' == $screen->post_type ) { ?>
+		if ( 'wpl_wcslider' === $screen->post_type ) { ?>
 		<div class="wpl-wcs-framework wpl-wcs-banner-area">
 			<div class="wpl-wcs-banner">
 				<div class="wpl-wcs-logo"><img src="<?php echo WPL_WCS_URL . 'admin/assets/images/wcs-logo.png'; ?>" alt="Category Slider for WooCommerce"></div>

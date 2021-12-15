@@ -24,7 +24,7 @@ class SP_WCS_Thumbnail {
 	/**
 	 * Thumbnail section.
 	 *
-	 * @param [type] $prefix
+	 * @param array $prefix Thumbnail section prefix.
 	 * @return void
 	 */
 	public static function section( $prefix ) {
@@ -99,9 +99,9 @@ class SP_WCS_Thumbnail {
 						'class'       => 'wcsp_cat_content_position thumbnail_shape',
 						'type'        => 'image_select',
 						'option_name' => true,
-						'title'       => __( 'Shape', 'woo-category-slider-pro' ),
+						'title'       => __( 'Shape', 'woo-category-slider' ),
 						'subtitle'    => __( 'Choose a shape for thumbnail.', 'woo-category-slider' ),
-						'desc'   => __( 'To unlock more thumbnail shapes and settings, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade To Pro!</b></a>', 'woo-category-slider' ),
+						'desc'        => __( 'To unlock more thumbnail shapes and settings, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade To Pro!</b></a>', 'woo-category-slider' ),
 						'options'     => array(
 							'square'  => array(
 								'image'       => SP_WCS_URL . 'admin/img/square.svg',
@@ -198,12 +198,12 @@ class SP_WCS_Thumbnail {
 					array(
 						'id'       => 'wcsp_cat_zoom',
 						'type'     => 'select',
-						'title'    => __( 'Zoom', 'woo-category-slider-pro' ),
-						'subtitle' => __( 'Set a zoom effect for thumbnail.', 'woo-category-slider-pro' ),
+						'title'    => __( 'Zoom', 'woo-category-slider' ),
+						'subtitle' => __( 'Set a zoom effect for thumbnail.', 'woo-category-slider' ),
 						'options'  => array(
-							'none'     => __( 'None', 'woo-category-slider-pro' ),
-							'zoom-in'  => __( 'Zoom In (Pro)', 'woo-category-slider-pro' ),
-							'zoom-out' => __( 'Zoom Out (Pro)', 'woo-category-slider-pro' ),
+							'none'     => __( 'None', 'woo-category-slider' ),
+							'zoom-in'  => __( 'Zoom In (Pro)', 'woo-category-slider' ),
+							'zoom-out' => __( 'Zoom Out (Pro)', 'woo-category-slider' ),
 						),
 						'default'  => 'none',
 					),
@@ -211,13 +211,13 @@ class SP_WCS_Thumbnail {
 					array(
 						'id'       => 'wcsp_cat_grayscale',
 						'type'     => 'select',
-						'title'    => __( 'Image Mode', 'woo-category-slider-pro' ),
-						'subtitle' => __( 'Set a mode for category thumbnail or image.', 'woo-category-slider-pro' ),
+						'title'    => __( 'Image Mode', 'woo-category-slider' ),
+						'subtitle' => __( 'Set a mode for category thumbnail or image.', 'woo-category-slider' ),
 						'options'  => array(
-							'none'            => __( 'Normal', 'woo-category-slider-pro' ),
-							'norman-on-hover' => __( 'Grayscale and normal on hover (Pro)', 'woo-category-slider-pro' ),
-							'on-hover'        => __( 'Grayscale on Hover (Pro)', 'woo-category-slider-pro' ),
-							'always'          => __( 'Always grayscale (Pro)', 'woo-category-slider-pro' ),
+							'none'            => __( 'Normal', 'woo-category-slider' ),
+							'norman-on-hover' => __( 'Grayscale and normal on hover (Pro)', 'woo-category-slider' ),
+							'on-hover'        => __( 'Grayscale on Hover (Pro)', 'woo-category-slider' ),
+							'always'          => __( 'Always grayscale (Pro)', 'woo-category-slider' ),
 						),
 						'default'  => 'none',
 					),

@@ -1,4 +1,16 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+
+/**
+ * Framework actions file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/framework
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
 
@@ -67,17 +79,18 @@ function wpsp_wcs_get_posts() {
 }
 add_action( 'wp_ajax_wpsp_wcs_get_posts', 'wpsp_wcs_get_posts' );
 
-/**
- *
- * Get icons from admin ajax
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! function_exists( 'spf_get_icons' ) ) {
+	/**
+	 *
+	 * Get icons from admin ajax
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_get_icons() {
 
-		if ( ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_icon_nonce' ) ) {
+		if ( ! empty( $_POST['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'spf_icon_nonce' ) ) {
 
 			ob_start();
 
@@ -89,10 +102,10 @@ if ( ! function_exists( 'spf_get_icons' ) ) {
 
 				foreach ( $icon_lists as $list ) {
 
-					echo ( count( $icon_lists ) >= 2 ) ? '<div class="spf-icon-title">' . $list['title'] . '</div>' : '';
+					echo ( count( $icon_lists ) >= 2 ) ? '<div class="spf-icon-title">' . wp_kses_post( $list['title'] ) . '</div>' : '';
 
 					foreach ( $list['icons'] as $icon ) {
-						echo '<a class="spf-icon-tooltip" data-spf-icon="' . $icon . '" title="' . $icon . '"><span class="spf-icon spf-selector"><i class="' . $icon . '"></i></span></a>';
+						echo '<a class="spf-icon-tooltip" data-spf-icon="' . esc_attr( $icon ) . '" title="' . esc_attr( $icon ) . '"><span class="spf-icon spf-selector"><i class="' . esc_attr( $icon ) . '"></i></span></a>';
 					}
 				}
 			} else {
@@ -124,17 +137,18 @@ if ( ! function_exists( 'spf_get_icons' ) ) {
 	add_action( 'wp_ajax_spf-get-icons', 'spf_get_icons' );
 }
 
-/**
- *
- * Export
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! function_exists( 'spf_export' ) ) {
+	/**
+	 *
+	 * Export
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_export() {
 
-		if ( ! empty( $_GET['export'] ) && ! empty( $_GET['nonce'] ) && wp_verify_nonce( $_GET['nonce'], 'spf_backup_nonce' ) ) {
+		if ( ! empty( $_GET['export'] ) && ! empty( $_GET['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ) ), 'spf_backup_nonce' ) ) {
 
 			header( 'Content-Type: application/json' );
 			header( 'Content-disposition: attachment; filename=backup-' . gmdate( 'd-m-Y' ) . '.json' );
@@ -142,7 +156,7 @@ if ( ! function_exists( 'spf_export' ) ) {
 			header( 'Pragma: no-cache' );
 			header( 'Expires: 0' );
 
-			echo json_encode( get_option( wp_unslash( $_GET['export'] ) ) );
+			echo wp_json_encode( get_option( wp_unslash( $_GET['export'] ) ) );
 
 		}
 
@@ -152,19 +166,19 @@ if ( ! function_exists( 'spf_export' ) ) {
 }
 
 
-/**
- *
- * Import Ajax
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! function_exists( 'spf_import_ajax' ) ) {
+	/**
+	 *
+	 * Import Ajax
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_import_ajax() {
 
-		if ( ! empty( $_POST['import_data'] ) && ! empty( $_POST['unique'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_backup_nonce' ) ) {
+		if ( ! empty( $_POST['import_data'] ) && ! empty( $_POST['unique'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'spf_backup_nonce' ) ) {
 
-			// $import_data = unserialize( stripslashes( trim( $_POST['import_data'] ) ) );
 			$import_data = json_decode( wp_unslash( trim( $_POST['import_data'] ) ), true );
 
 			if ( is_array( $import_data ) ) {
@@ -187,17 +201,18 @@ if ( ! function_exists( 'spf_import_ajax' ) ) {
 	add_action( 'wp_ajax_spf-import', 'spf_import_ajax' );
 }
 
-/**
- *
- * Reset Ajax
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! function_exists( 'spf_reset_ajax' ) ) {
+	/**
+	 *
+	 * Reset Ajax
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_reset_ajax() {
 
-		if ( ! empty( $_POST['unique'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_backup_nonce' ) ) {
+		if ( ! empty( $_POST['unique'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'spf_backup_nonce' ) ) {
 			delete_option( wp_unslash( $_POST['unique'] ) );
 			wp_send_json_success( array( 'success' => true ) );
 		}
@@ -213,17 +228,18 @@ if ( ! function_exists( 'spf_reset_ajax' ) ) {
 	add_action( 'wp_ajax_spf-reset', 'spf_reset_ajax' );
 }
 
-/**
- *
- * Set icons for wp dialog
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! function_exists( 'spf_set_icons' ) ) {
+	/**
+	 *
+	 * Set icons for wp dialog
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_set_icons() {
 		$screen = get_current_screen();
-		if ( 'product_cat' == $screen->taxonomy ) { ?>
+		if ( 'product_cat' === $screen->taxonomy ) { ?>
 			<div id="spf-modal-icon" class="spf-modal spf-modal-icon">
 				<div class="spf-modal-table">
 				<div class="spf-modal-table-cell">

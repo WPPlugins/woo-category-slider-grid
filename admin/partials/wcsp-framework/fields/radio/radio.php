@@ -1,19 +1,46 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework radio field file.
  *
- * Field: radio
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
  *
- * @since 1.0.0
- * @version 1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin/partials/section/settings
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_WCS_Field_radio' ) ) {
+	/**
+	 *
+	 * Field: radio
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_WCS_Field_radio extends SP_WCS_Fields {
 
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -25,7 +52,7 @@ if ( ! class_exists( 'SP_WCS_Field_radio' ) ) {
 
 			$inline_class = ( $args['inline'] ) ? ' class="spf--inline-list"' : '';
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			if ( isset( $this->field['options'] ) ) {
 
@@ -37,21 +64,21 @@ if ( ! class_exists( 'SP_WCS_Field_radio' ) ) {
 					echo '<ul' . $inline_class . '>';
 					foreach ( $options as $option_key => $option_value ) {
 						$checked = ( $option_key === $this->value ) ? ' checked' : '';
-						echo '<li><label><input type="radio" name="' . $this->field_name() . '" value="' . $option_key . '"' . $this->field_attributes() . $checked . '/> ' . $option_value . '</label></li>';
+						echo '<li><label><input type="radio" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $option_key ) . '"' . wp_kses_post( $this->field_attributes() . $checked ) . '/> ' . esc_html( $option_value ) . '</label></li>';
 					}
 					echo '</ul>';
 
 				} else {
 
-					echo ( ! empty( $this->field['empty_message'] ) ) ? $this->field['empty_message'] : esc_html__( 'No data provided for this option type.', 'woo-category-slider' );
+					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'woo-category-slider' );
 
 				}
 			} else {
-					  $label = ( isset( $this->field['label'] ) ) ? $this->field['label'] : '';
-					  echo '<label><input type="radio" name="' . $this->field_name() . '" value="1"' . $this->field_attributes() . checked( $this->value, 1, false ) . '/> ' . $label . '</label>';
+					$label = ( isset( $this->field['label'] ) ) ? $this->field['label'] : '';
+					echo '<label><input type="radio" name="' . esc_attr( $this->field_name() ) . '" value="1"' . wp_kses_post( $this->field_attributes() ) . checked( $this->value, 1, false ) . '/> ' . wp_kses_post( $label ) . '</label>';
 			}
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

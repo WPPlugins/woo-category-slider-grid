@@ -1,15 +1,36 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * Framework fields.class file.
  *
- * Fields Class
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/framework
+ * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
 if ( ! class_exists( 'SP_WCS_Fields' ) ) {
+	/**
+	 *
+	 * Fields Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	abstract class SP_WCS_Fields extends SP_WCS_Abstract {
 
+		/**
+		 * Field class constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field = array(), $value = '', $unique = '', $where = '', $parent = '' ) {
 			$this->field  = $field;
 			$this->value  = $value;
@@ -18,6 +39,12 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 			$this->parent = $parent;
 		}
 
+		/**
+		 * Field name method.
+		 *
+		 * @param string $nested_name Nested field name.
+		 * @return string
+		 */
 		public function field_name( $nested_name = '' ) {
 
 			$field_id   = ( ! empty( $this->field['id'] ) ) ? $this->field['id'] : '';
@@ -33,6 +60,12 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field attributes.
+		 *
+		 * @param array $custom_atts Custom attributes.
+		 * @return mixed
+		 */
 		public function field_attributes( $custom_atts = array() ) {
 
 			$field_id   = ( ! empty( $this->field['id'] ) ) ? $this->field['id'] : '';
@@ -52,7 +85,7 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 
 			if ( ! empty( $attributes ) ) {
 				foreach ( $attributes as $key => $value ) {
-					if ( $value === 'only-key' ) {
+					if ( 'only-key' === $value ) {
 						$atts .= ' ' . $key;
 					} else {
 						$atts .= ' ' . $key . '="' . $value . '"';
@@ -64,10 +97,20 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field before.
+		 *
+		 * @return mixed
+		 */
 		public function field_before() {
 			return ( ! empty( $this->field['before'] ) ) ? $this->field['before'] : '';
 		}
 
+		/**
+		 * Field after.
+		 *
+		 * @return mixed
+		 */
 		public function field_after() {
 
 			$output  = ( ! empty( $this->field['desc'] ) ) ? '<p class="spf-text-desc">' . $this->field['desc'] . '</p>' : '';
@@ -79,6 +122,13 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field Data.
+		 *
+		 * @param array $type post types.
+		 *
+		 * @return statement
+		 */
 		public function field_data( $type = '' ) {
 
 			$options    = array();

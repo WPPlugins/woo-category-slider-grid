@@ -20,7 +20,7 @@ class SP_WCS_Settings {
 	/**
 	 * Settings page main function.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix metabox prefix.
 	 * @return void
 	 */
 	public static function settings( $prefix ) {
@@ -34,7 +34,7 @@ class SP_WCS_Settings {
 				'menu_type'       => 'submenu',
 				'ajax_save'       => true,
 				'save_defaults'   => true,
-				'show_reset_all'  => true,
+				'show_reset_all'  => false,
 				'framework_title' => __( 'Settings', 'woo-category-slider' ),
 				'framework_class' => 'sp-wcsp-options',
 				'theme'           => 'light',

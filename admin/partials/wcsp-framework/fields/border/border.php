@@ -1,19 +1,45 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
-/**
- *
- * Field: border
- *
- * @since 1.0.0
- * @version 1.0.0
- */
-if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
-	class SP_WCS_Field_border extends SP_WCS_Fields {
+<?php
 
+/**
+ * Framework border field file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.0.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin/partials/section/settings
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; } // Cannot access directly.
+
+if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
+	/**
+	 *
+	 * Field: border
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
+	class SP_WCS_Field_border extends SP_WCS_Fields {
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
-
+		/**
+		 * Render field
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -42,14 +68,14 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 			);
 
 			$default_value = array(
-				'top'          => '',
-				'right'        => '',
-				'bottom'       => '',
-				'left'         => '',
-				'color'        => '',
-				'hover_color'  => '',
-				'style'        => 'solid',
-				'all'          => '',
+				'top'         => '',
+				'right'       => '',
+				'bottom'      => '',
+				'left'        => '',
+				'color'       => '',
+				'hover_color' => '',
+				'style'       => 'solid',
+				'all'         => '',
 			);
 
 			$border_props = array(
@@ -68,16 +94,16 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 
 			$value = wp_parse_args( $this->value, $default_value );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			if ( ! empty( $args['all'] ) ) {
 
-				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . $args['all_placeholder'] . '"' : '';
+				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . esc_attr( $args['all_placeholder'] ) . '"' : '';
 
 				echo '<div class="spf--left spf--input">';
-				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--label-icon">' . $args['all_icon'] . '</span>' : '';
-				echo '<input type="number" name="' . $this->field_name( '[all]' ) . '" value="' . $value['all'] . '"' . $placeholder . ' class="spf-number" />';
-				echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . $args['unit'] . '</span>' : '';
+				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
+				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . $placeholder . ' class="spf-number" />'; // phpcs:ignore
+				echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['unit'] ) . '</span>' : '';
 				echo '</div>';
 
 			} else {
@@ -90,16 +116,16 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 					}
 				}
 
-				$properties = ( $properties === array( 'right', 'left' ) ) ? array_reverse( $properties ) : $properties;
+				$properties = ( array( 'right', 'left' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
 
 					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . $args[ $property . '_placeholder' ] . '"' : '';
 
 					echo '<div class="spf--left spf--input">';
-					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--label-icon">' . $args[ $property . '_icon' ] . '</span>' : '';
-					echo '<input type="number" name="' . $this->field_name( '[' . $property . ']' ) . '" value="' . $value[ $property ] . '"' . $placeholder . ' class="spf-number" />';
-					echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . $args['unit'] . '</span>' : '';
+					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
+					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . $placeholder . ' class="spf-number" />'; // phpcs:ignore
+					echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['unit'] ) . '</span>' : '';
 					echo '</div>';
 
 				}
@@ -107,37 +133,43 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 
 			if ( ! empty( $args['style'] ) ) {
 				echo '<div class="spf--left spf--input">';
-				echo '<select name="' . $this->field_name( '[style]' ) . '">';
+				echo '<select name="' . esc_attr( $this->field_name( '[style]' ) ) . '">';
 				foreach ( $border_props as $border_prop_key => $border_prop_value ) {
 					$selected = ( $value['style'] === $border_prop_key ) ? ' selected' : '';
-					echo '<option value="' . $border_prop_key . '"' . $selected . '>' . $border_prop_value . '</option>';
+					echo '<option value="' . esc_attr( $border_prop_key ) . '"' . esc_attr( $selected ) . '>' . wp_kses_post( $border_prop_value ) . '</option>';
 				}
 				echo '</select>';
 				echo '</div>';
 			}
 
 			if ( ! empty( $args['color'] ) ) {
-				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . $default_value['color'] . '"' : '';
+				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['color'] ) . '"' : '';
 				echo '<div class="spf--left spf-field-color">';
 				echo '<div class="spf--title">Color</div>';
-				echo '<input type="text" name="' . $this->field_name( '[color]' ) . '" value="' . $value['color'] . '" class="spf-color"' . $default_color_attr . ' />';
+				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" value="' . esc_attr( $value['color'] ) . '" class="spf-color"' . $default_color_attr . ' />';// phpcs:ignore
 				echo '</div>';
 			}
 
 			if ( ! empty( $args['hover_color'] ) ) {
-				$default_hover_color_attr = ( ! empty( $default_value['hover_color'] ) ) ? ' data-default-hover-color="' . $default_value['hover_color'] . '"' : '';
+				$default_hover_color_attr = ( ! empty( $default_value['hover_color'] ) ) ? ' data-default-hover-color="' . esc_attr( $default_value['hover_color'] ) . '"' : '';
 				echo '<div class="spf--left spf-field-color">';
 				echo '<div class="spf--title">Hover Color</div>';
-				echo '<input type="text" name="' . $this->field_name( '[hover_color]' ) . '" value="' . $value['hover_color'] . '" class="spf-color"' . $default_hover_color_attr . ' />';
+				echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover_color]' ) ) . '" value="' . esc_attr( $value['hover_color'] ) . '" class="spf-color"' . $default_hover_color_attr . ' />';// phpcs:ignore
 				echo '</div>';
 			}
 
 			echo '<div class="clear"></div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+
+		/**
+		 * Output
+		 *
+		 * @return statement
+		 */
 		public function output() {
 
 			$output    = '';
@@ -146,34 +178,34 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
 
 			// properties.
-			$top    = ( isset( $this->value['top'] ) && $this->value['top'] !== '' ) ? $this->value['top'] : '';
-			$right  = ( isset( $this->value['right'] ) && $this->value['right'] !== '' ) ? $this->value['right'] : '';
-			$bottom = ( isset( $this->value['bottom'] ) && $this->value['bottom'] !== '' ) ? $this->value['bottom'] : '';
-			$left   = ( isset( $this->value['left'] ) && $this->value['left'] !== '' ) ? $this->value['left'] : '';
-			$style  = ( isset( $this->value['style'] ) && $this->value['style'] !== '' ) ? $this->value['style'] : '';
-			$color  = ( isset( $this->value['color'] ) && $this->value['color'] !== '' ) ? $this->value['color'] : '';
-			$hover_color  = ( isset( $this->value['hover_color'] ) && $this->value['hover_color'] !== '' ) ? $this->value['hover_color'] : '';
-			$all    = ( isset( $this->value['all'] ) && $this->value['all'] !== '' ) ? $this->value['all'] : '';
+			$top         = ( isset( $this->value['top'] ) && '' !== $this->value['top'] ) ? $this->value['top'] : '';
+			$right       = ( isset( $this->value['right'] ) && '' !== $this->value['right'] ) ? $this->value['right'] : '';
+			$bottom      = ( isset( $this->value['bottom'] ) && '' !== $this->value['bottom'] ) ? $this->value['bottom'] : '';
+			$left        = ( isset( $this->value['left'] ) && '' !== $this->value['left'] ) ? $this->value['left'] : '';
+			$style       = ( isset( $this->value['style'] ) && '' !== $this->value['style'] ) ? $this->value['style'] : '';
+			$color       = ( isset( $this->value['color'] ) && '' !== $this->value['color'] ) ? $this->value['color'] : '';
+			$hover_color = ( isset( $this->value['hover_color'] ) && '' !== $this->value['hover_color'] ) ? $this->value['hover_color'] : '';
+			$all         = ( isset( $this->value['all'] ) && '' !== $this->value['all'] ) ? $this->value['all'] : '';
 
-			if ( ! empty( $this->field['all'] ) && ( $all !== '' || $color !== '' || $hover_color !== '' ) ) {
+			if ( ! empty( $this->field['all'] ) && ( '' !== $all || '' !== $color || '' !== $hover_color ) ) {
 
 				$output  = $element . '{';
-				$output .= ( $all !== '' ) ? 'border-width:' . $all . $unit . $important . ';' : '';
-				$output .= ( $color !== '' ) ? 'border-color:' . $color . $important . ';' : '';
-				$output .= ( $hover_color !== '' ) ? 'border-hover-color:' . $hover_color . $important . ';' : '';
-				$output .= ( $style !== '' ) ? 'border-style:' . $style . $important . ';' : '';
+				$output .= ( '' !== $all ) ? 'border-width:' . $all . $unit . $important . ';' : '';
+				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
+				$output .= ( '' !== $hover_color ) ? 'border-hover-color:' . $hover_color . $important . ';' : '';
+				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
 
-			} elseif ( $top !== '' || $right !== '' || $bottom !== '' || $left !== '' || $color !== '' || $hover_color !== '' ) {
+			} elseif ( '' !== $top || '' !== $right || '' !== $bottom || '' !== $left || '' !== $color || '' !== $hover_color ) {
 
 				$output  = $element . '{';
-				$output .= ( $top !== '' ) ? 'border-top-width:' . $top . $unit . $important . ';' : '';
-				$output .= ( $right !== '' ) ? 'border-right-width:' . $right . $unit . $important . ';' : '';
-				$output .= ( $bottom !== '' ) ? 'border-bottom-width:' . $bottom . $unit . $important . ';' : '';
-				$output .= ( $left !== '' ) ? 'border-left-width:' . $left . $unit . $important . ';' : '';
-				$output .= ( $color !== '' ) ? 'border-color:' . $color . $important . ';' : '';
-				$output .= ( $hover_color !== '' ) ? 'border-hover-color:' . $hover_color . $important . ';' : '';
-				$output .= ( $style !== '' ) ? 'border-style:' . $style . $important . ';' : '';
+				$output .= ( '' !== $top ) ? 'border-top-width:' . $top . $unit . $important . ';' : '';
+				$output .= ( '' !== $right ) ? 'border-right-width:' . $right . $unit . $important . ';' : '';
+				$output .= ( '' !== $bottom ) ? 'border-bottom-width:' . $bottom . $unit . $important . ';' : '';
+				$output .= ( '' !== $left ) ? 'border-left-width:' . $left . $unit . $important . ';' : '';
+				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
+				$output .= ( '' !== $hover_color ) ? 'border-hover-color:' . $hover_color . $important . ';' : '';
+				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
 
 			}

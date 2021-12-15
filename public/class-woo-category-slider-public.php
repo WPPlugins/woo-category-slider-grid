@@ -10,6 +10,10 @@
  * @subpackage Woo_Category_Slider/public
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+/**
+ * Woo_Category_Slider_Public class
+ */
 class Woo_Category_Slider_Public {
 
 	/**
@@ -45,7 +49,6 @@ class Woo_Category_Slider_Public {
 	 * @since    1.0.0
 	 * @param string $plugin_name The name of the plugin.
 	 * @param string $version The version of this plugin.
-	 * @param string $suffix The style and script suffix of this plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
 

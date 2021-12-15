@@ -1,5 +1,16 @@
 <?php
 
+/**
+ * The scripts file.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.1.0
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/includes
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }  // if direct access
@@ -10,12 +21,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WPL_WCS_Front_Scripts {
 
 	/**
+	 * Instance
+	 *
 	 * @var null
 	 * @since 1.0
 	 */
 	protected static $_instance = null;
 
 	/**
+	 * Initialize
+	 *
 	 * @return WPL_WCS_Front_Scripts
 	 * @since 1.0
 	 */
@@ -42,7 +57,7 @@ class WPL_WCS_Front_Scripts {
 		$fonts     = array();
 		$subsets   = 'latin,latin-ext';
 
-		/*
+		/**
 		* Translators: If there are characters in your language that are not supported
 		* by Roboto, translate this to 'off'. Do not translate into your own language.
 		*/
@@ -66,7 +81,7 @@ class WPL_WCS_Front_Scripts {
 	/**
 	 * Plugin Scripts and Styles
 	 */
-	function front_scripts() {
+	public function front_scripts() {
 		// CSS Files.
 		wp_register_style( 'wpl-wcs-slick', WPL_WCS_URL . 'public/assets/css/slick.css', array(), WPL_WCS_VERSION );
 		wp_enqueue_style( 'wpl-wcs-style', WPL_WCS_URL . 'public/assets/css/style.css', array(), WPL_WCS_VERSION );

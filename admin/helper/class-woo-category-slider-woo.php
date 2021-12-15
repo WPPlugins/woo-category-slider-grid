@@ -20,9 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SP_WCS_WOO {
 
 	/**
-	 * Instance.
+	 * Instance
 	 *
-	 * @var
+	 * @var null
+	 * @since 1.0
 	 */
 	private static $instance;
 
@@ -43,24 +44,26 @@ class SP_WCS_WOO {
 	 * Woo constructor.
 	 */
 	public function __construct() {
-		require_once( ABSPATH . 'wp-admin/includes/class-wp-upgrader.php' );
-		require_once( ABSPATH . 'wp-admin/includes/plugin-install.php' );
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 	}
 
 	/**
 	 * Install plugin.
 	 *
-	 * @param [type] $url
-	 * @return void
+	 * @param string $url plugin url.
+	 * @return statement
 	 */
 	public function install_plugin( $url ) {
 		if ( strstr( $url, '.zip' ) != false ) {
 			$download_link = $url;
 		} else {
-			$slug = explode( '/', $url );
-			$slug = $slug[ count( $slug ) - 2 ];
-			$api = plugins_api( 'plugin_information', array(
-					'slug' => $slug,
+			$slug          = explode( '/', $url );
+			$slug          = $slug[ count( $slug ) - 2 ];
+			$api           = plugins_api(
+				'plugin_information',
+				array(
+					'slug'   => $slug,
 					'fields' => array( 'sections' => 'false' ),
 				)
 			);
@@ -69,8 +72,9 @@ class SP_WCS_WOO {
 
 		$upgrader = new Plugin_Upgrader();
 
-		if ( ! $upgrader->install( $download_link ) )
+		if ( ! $upgrader->install( $download_link ) ) {
 			return 0;
+		}
 
 		$plugin_to_activate = $upgrader->plugin_info();
 		$this->activate_woo_plugin( $plugin_to_activate );
@@ -81,7 +85,7 @@ class SP_WCS_WOO {
 	/**
 	 * Activate WooCommerce.
 	 *
-	 * @param [type] $plugin_to_activate
+	 * @param [type] $plugin_to_activate plugin.
 	 * @return void
 	 */
 	public function activate_woo_plugin( $plugin_to_activate ) {
@@ -98,7 +102,7 @@ class SP_WCS_WOO {
 	 */
 	public function show_activation_notice() {
 		echo '<div class="updated notice is-dismissible"><p>';
-		echo __( 'Plugin <strong>activated.</strong>', 'woo-category-slider' );
+		echo esc_html_e( 'Plugin <strong>activated.</strong>', 'woo-category-slider' );
 		echo '</p></div>';
 	}
 

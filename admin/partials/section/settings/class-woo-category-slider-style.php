@@ -25,7 +25,7 @@ class SP_WCS_Style {
 	/**
 	 * Settings section.
 	 *
-	 * @param [type] $prefix
+	 * @param string $prefix Settings section prefix.
 	 * @return void
 	 */
 	public static function section( $prefix ) {
@@ -42,7 +42,7 @@ class SP_WCS_Style {
 						'type'     => 'code_editor',
 						'title'    => __( 'Custom CSS', 'woo-category-slider' ),
 						'settings' => array(
-							'icon' => 'fa fa-sliders',
+							'icon'  => 'fa fa-sliders',
 							'theme' => 'mbo',
 							'mode'  => 'css',
 						),

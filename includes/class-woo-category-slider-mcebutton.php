@@ -1,7 +1,4 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 
 /**
  * The file that defines the woo category slider mce button.
@@ -14,9 +11,20 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
 
-if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
-	class SP_WCS_MCEbutton {
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
+if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
+	/**
+	 * SP_WCS_MCEbutton class
+	 */
+	class SP_WCS_MCEbutton {
+		/**
+		 * Instance
+		 *
+		 * @var string
+		 */
 		private static $instance;
 
 		/**
@@ -39,27 +47,41 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 			add_action( 'admin_head', array( $this, 'wcs_mce_button' ) );
 		}
 
-		// Hooks your functions into the correct filters.
-		function wcs_mce_button() {
+		/**
+		 * Hooks your functions into the correct filters.
+		 *
+		 * @return void
+		 */
+		public function wcs_mce_button() {
 			// check user permissions.
 			if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) {
 				return;
 			}
 			// check if WYSIWYG is enabled.
-			if ( 'true' == get_user_option( 'rich_editing' ) ) {
+			if ( 'true' === get_user_option( 'rich_editing' ) ) {
 				add_filter( 'mce_external_plugins', array( $this, 'add_mce_plugin' ) );
 				add_filter( 'mce_buttons', array( $this, 'register_mce_button' ) );
 			}
 		}
 
-		// Script for our mce button.
-		function add_mce_plugin( $plugin_array ) {
+		/**
+		 * Script for our mce button.
+		 *
+		 * @param array $plugin_array plugin file.
+		 * @return array
+		 */
+		public function add_mce_plugin( $plugin_array ) {
 			$plugin_array['sp_wcsp_mce_button'] = SP_WCS_URL . 'admin/js/mce-button.js';
 			return $plugin_array;
 		}
 
-		// Register our button in the editor.
-		function register_mce_button( $buttons ) {
+		/**
+		 * Register our button in the editor.
+		 *
+		 * @param array $buttons mce button.
+		 * @return array
+		 */
+		public function register_mce_button( $buttons ) {
 			array_push( $buttons, 'sp_wcsp_mce_button' );
 			return $buttons;
 		}
@@ -67,9 +89,9 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 		/**
 		 * Function to fetch cpt posts list
 		 *
+		 * @param object $post_type Post type.
 		 * @since 1.0.0
-		 *
-		 * @return string
+		 * @return void
 		 */
 		public function posts( $post_type ) {
 			global $wpdb;
@@ -121,20 +143,20 @@ if ( ! class_exists( 'SP_WCS_MCEbutton' ) ) {
 		 *
 		 * @since 1.0.0
 		 *
-		 * @return string
+		 * @return void
 		 */
 		public function wcs_cpt_list() {
 			// create nonce.
 			global $current_screen;
 			$current_screen->post_type;
-			if ( $current_screen == 'post' || 'page' ) {
+			if ( 'page' || 'post' === $current_screen ) {
 				$nonce = wp_create_nonce( 'sp-mce-nonce' );
 				?>
 				<script type="text/javascript">
 					jQuery( document ).ready( function( $ ) {
 						var data = {
 							'action' : 'wcs_cpt_list', // wp ajax action.
-							'security' : '<?php echo $nonce; ?>' // nonce value created earlier.
+							'security' : '<?php echo esc_html( $nonce ); ?>' // nonce value created earlier.
 						};
 						// fire ajax
 						jQuery.post( ajaxurl, data, function( response ) {

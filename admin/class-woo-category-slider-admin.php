@@ -12,6 +12,10 @@
  * @subpackage Woo_Category_Slider/admin
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+/**
+ * Woo_Category_Slider_Admin class
+ */
 class Woo_Category_Slider_Admin {
 
 	/**
@@ -27,7 +31,6 @@ class Woo_Category_Slider_Admin {
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
-	 * @param string $suffix The style and script suffix of this plugin.
 	 */
 	public function __construct() {
 
@@ -69,36 +72,36 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function wcs_shortcode_duplicate() {
 		global $wpdb;
-		if ( ! ( isset( $_GET['post'] ) || isset( $_POST['post'] ) || ( isset( $_REQUEST['action'] ) && 'wcs_shortcode_duplicate' == $_REQUEST['action'] ) ) ) {
-			wp_die( __( 'No shortcode to duplicate has been supplied!', 'woo-category-slider' ) );
+		if ( ! ( isset( $_GET['post'] ) || isset( $_POST['post'] ) || ( isset( $_REQUEST['action'] ) && 'wcs_shortcode_duplicate' === $_REQUEST['action'] ) ) ) {
+			wp_die( esc_html__( 'No shortcode to duplicate has been supplied!', 'woo-category-slider' ) );
 		}
 
 		/**
 		 * Nonce verification
 		 */
-		if ( ! isset( $_GET['sp_wcs_duplicate_nonce'] ) || ! wp_verify_nonce( $_GET['sp_wcs_duplicate_nonce'], basename( __FILE__ ) ) ) {
+		if ( ! isset( $_GET['sp_wcs_duplicate_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['sp_wcs_duplicate_nonce'] ) ), basename( __FILE__ ) ) ) {
 			return;
 		}
 
-		/*
+		/**
 		 * Get the original shortcode id
 		 */
 		$post_id = ( isset( $_GET['post'] ) ? absint( $_GET['post'] ) : absint( $_POST['post'] ) );
-		/*
-		 * and all the original shortcode data then
+		/**
+		 * And all the original shortcode data then.
 		 */
 		$post = get_post( $post_id );
 
 		$current_user    = wp_get_current_user();
 		$new_post_author = $current_user->ID;
 
-		/*
-		 * if shortcode data exists, create the shortcode duplicate
+		/**
+		 * If shortcode data exists, create the shortcode duplicate
 		 */
-		if ( isset( $post ) && $post != null ) {
+		if ( isset( $post ) && null !== $post ) {
 
-			/*
-			 * new shortcode data array
+			/**
+			 * New shortcode data array
 			 */
 			$args = array(
 				'comment_status' => $post->comment_status,
@@ -116,29 +119,29 @@ class Woo_Category_Slider_Admin {
 				'menu_order'     => $post->menu_order,
 			);
 
-			/*
-			 * insert the shortcode by wp_insert_post() function
+			/**
+			 * Insert the shortcode by wp_insert_post() function
 			 */
 			$new_post_id = wp_insert_post( $args );
 
-			/*
-			 * get all current post terms ad set them to the new post draft
+			/**
+			 * Get all current post terms ad set them to the new post draft
 			 */
-			$taxonomies = get_object_taxonomies( $post->post_type ); // returns array of taxonomy names for post type, ex array("category", "post_tag");
+			$taxonomies = get_object_taxonomies( $post->post_type );
 			foreach ( $taxonomies as $taxonomy ) {
 				$post_terms = wp_get_object_terms( $post_id, $taxonomy, array( 'fields' => 'slugs' ) );
 				wp_set_object_terms( $new_post_id, $post_terms, $taxonomy, false );
 			}
 
-			/*
-			 * duplicate all post meta just in two SQL queries
+			/**
+			 * Duplicate all post meta just in two SQL queries
 			 */
 			$post_meta_infos = $wpdb->get_results( "SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=$post_id" );
-			if ( count( $post_meta_infos ) != 0 ) {
+			if ( count( $post_meta_infos ) !== 0 ) {
 				$sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) ";
 				foreach ( $post_meta_infos as $meta_info ) {
 					$meta_key = $meta_info->meta_key;
-					if ( $meta_key == '_wp_old_slug' ) {
+					if ( '_wp_old_slug' === $meta_key ) {
 						continue;
 					}
 					$meta_value      = addslashes( $meta_info->meta_value );
@@ -148,25 +151,25 @@ class Woo_Category_Slider_Admin {
 				$wpdb->query( $sql_query );
 			}
 
-			/*
-			 * finally, redirect to the edit post screen for the new draft
+			/**
+			 * Finally, redirect to the edit post screen for the new draft
 			 */
-			wp_redirect( admin_url( 'edit.php?post_type=' . $post->post_type ) );
+			wp_safe_redirect( admin_url( 'edit.php?post_type=' . $post->post_type ) );
 			exit;
 		} else {
-			wp_die( __( 'Shortcode creation failed, could not find original post: ', 'woo-category-slider' ) . $post_id );
+			wp_die( esc_html__( 'Shortcode creation failed, could not find original post: ', 'woo-category-slider' ) . esc_html( $post_id ) );
 		}
 	}
 
 	/**
 	 * Add the duplicate link to action list for post_row_actions.
 	 *
-	 * @param [type] $actions
-	 * @param [type] $post
-	 * @return void
+	 * @param array  $actions shortcode duplicate action.
+	 * @param object $post Post type.
+	 * @return array
 	 */
 	public function wcs_shortcode_duplicate_link( $actions, $post ) {
-		if ( current_user_can( 'edit_posts' ) && $post->post_type == 'sp_wcslider' ) {
+		if ( current_user_can( 'edit_posts' ) && 'sp_wcslider' === $post->post_type ) {
 			$actions['duplicate'] = '<a href="' . wp_nonce_url( 'admin.php?action=wcs_shortcode_duplicate&post=' . $post->ID, basename( __FILE__ ), 'sp_wcs_duplicate_nonce' ) . '" rel="permalink">' . __( 'Duplicate', 'woo-category-slider' ) . '</a>';
 		}
 		return $actions;
@@ -230,8 +233,6 @@ class Woo_Category_Slider_Admin {
 	/**
 	 * ShortCode Column
 	 *
-	 * @param $columns
-	 *
 	 * @return array
 	 */
 	public function add_shortcode_column() {
@@ -247,14 +248,13 @@ class Woo_Category_Slider_Admin {
 	/**
 	 * ShortCode Column Form
 	 *
-	 * @param $column
-	 * @param $post_id
+	 * @param string $column sortcode column.
+	 * @param int    $post_id post id.
 	 */
 	public function add_shortcode_form( $column, $post_id ) {
 		switch ( $column ) {
 			case 'shortcode':
-				$column_field = '<div class="wcsp-after-copy-text"><i class="fa fa-check-circle"></i>  Shortcode  Copied to Clipboard! </div><input style="width: 230px;padding: 6pwidth: 230px;padding: 6px;;cursor:pointer;" type="text" onClick="this.select();" readonly="readonly" value="[woocatslider ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
-				echo $column_field;
+				echo '<div class="wcsp-after-copy-text"><i class="fa fa-check-circle"></i>  Shortcode  Copied to Clipboard! </div><input style="width: 230px;padding: 6pwidth: 230px;padding: 6px;;cursor:pointer;" type="text" onClick="this.select();" readonly="readonly" value="[woocatslider id=&quot;' . esc_attr( $post_id ) . '&quot;]"/>';
 				break;
 			default:
 				break;
@@ -265,14 +265,14 @@ class Woo_Category_Slider_Admin {
 	/**
 	 * Add plugin action menu
 	 *
-	 * @param array  $links
-	 * @param string $file
+	 * @param array  $links plugin menu links.
+	 * @param string $file plugin file.
 	 *
 	 * @return array
 	 */
 	public function add_plugin_action_links( $links, $file ) {
 
-		if ( $file == SP_WCS_BASENAME ) {
+		if ( $file === SP_WCS_BASENAME ) {
 
 			$ui_links = sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_wcslider' ), __( 'Create Slider', 'woo-category-slider' ) );
 
@@ -314,16 +314,18 @@ class Woo_Category_Slider_Admin {
 	}
 
 	/**
-	 * Post update messages for Shortcode Generator
+	 * Post update messages for Shortcode Generator.
+	 *
+	 * @param array $message post update message.
 	 */
 	public function post_update_message( $message ) {
 		$screen = get_current_screen();
-		if ( 'sp_wcslider' == $screen->post_type ) {
-			$message['post'][1]  = $title = esc_html__( 'Slider updated.', 'woo-category-slider' );
-			$message['post'][4]  = $title = esc_html__( 'Slider updated.', 'woo-category-slider' );
-			$message['post'][6]  = $title = esc_html__( 'Slider published.', 'woo-category-slider' );
-			$message['post'][8]  = $title = esc_html__( 'Slider submitted.', 'woo-category-slider' );
-			$message['post'][10] = $title = esc_html__( 'Slider draft updated.', 'woo-category-slider' );
+		if ( 'sp_wcslider' === $screen->post_type ) {
+			$message['post'][1]  = esc_html__( 'Slider updated.', 'woo-category-slider' );
+			$message['post'][4]  = esc_html__( 'Slider updated.', 'woo-category-slider' );
+			$message['post'][6]  = esc_html__( 'Slider published.', 'woo-category-slider' );
+			$message['post'][8]  = esc_html__( 'Slider submitted.', 'woo-category-slider' );
+			$message['post'][10] = esc_html__( 'Slider draft updated.', 'woo-category-slider' );
 		}
 
 		return $message;
@@ -332,6 +334,7 @@ class Woo_Category_Slider_Admin {
 	/**
 	 * Admin footer text.
 	 *
+	 * @param string $text Footer text.
 	 * @return string
 	 */
 	public function admin_footer( $text ) {
@@ -345,23 +348,6 @@ class Woo_Category_Slider_Admin {
 	}
 
 	/**
-	 * Remove Screen Options.
-	 *
-	 * @param [type] $display_boolean
-	 * @param [type] $wp_screen_object
-	 * @return void
-	 */
-	// public function sp_wcsp_remove_screen_options( $display_boolean, $wp_screen_object ) {
-	// $screen = get_current_screen();
-	// if ( 'sp_wcslider' == $screen->post_type ) {
-	// $wp_screen_object->render_screen_layout();
-	// $wp_screen_object->render_per_page_options();
-	// return false;
-	// }
-	// return true;
-	// }
-
-	/**
 	 * Show notice if woocommerce plugin is not installed
 	 *
 	 * @since 1.10
@@ -371,14 +357,14 @@ class Woo_Category_Slider_Admin {
 	public function admin_notice() {
 		if ( current_user_can( 'install_plugins' ) ) {
 
-			$action = empty( $_GET['sp-wcsp-woo'] ) ? '' : \sanitize_text_field( $_GET['sp-wcsp-woo'] );
+			$action = empty( $_GET['sp-wcsp-woo'] ) ? '' : \sanitize_text_field( wp_unslash( $_GET['sp-wcsp-woo'] ) );
 			$plugin = 'woocommerce/woocommerce.php';
 			require_once SP_WCS_PATH . 'admin/helper/class-woo-category-slider-woo.php';
 			$woo_install = new SP_WCS_WOO();
 
-			if ( $action === 'install' ) {
+			if ( 'install' === $action ) {
 				$woo_install->install_plugin( 'https://downloads.wordpress.org/plugin/woocommerce.zip' );
-			} elseif ( $action === 'activate' ) {
+			} elseif ( 'activate' === $action ) {
 				$woo_install->activate_woo_plugin( $plugin );
 			}
 
@@ -399,7 +385,7 @@ class Woo_Category_Slider_Admin {
 	 *
 	 * @since 1.1.0
 	 *
-	 * @param String $type
+	 * @param String $type notice message type.
 	 *
 	 * @return void
 	 */
@@ -408,7 +394,7 @@ class Woo_Category_Slider_Admin {
 		$sign        = empty( $_GET ) ? '?' : '&';
 
 		echo '<div class="updated notice is-dismissible notice-sp-wcsp-woo"><p>';
-		echo __( 'Please ' . $type . ' <a href="' . $actual_link . $sign . 'sp-wcsp-woo=' . $type . '">WooCommerce</a> plugin to make the <b>Category Slider for WooCommerce</b> work.', 'woo-category-slider' );
+		echo wp_kses_post( 'Please ' . $type . ' <a href="' . esc_url( $actual_link . $sign . 'sp-wcsp-woo=' . $type ) . '">WooCommerce</a> plugin to make the <b>Category Slider for WooCommerce</b> work.', 'woo-category-slider' );
 		echo '</p></div>';
 	}
 
@@ -448,8 +434,8 @@ class Woo_Category_Slider_Admin {
 			$button_text = esc_html__( 'Install', 'woo-category-slider' );
 			$install_url = esc_url( wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=' . $slug ), 'install-plugin_' . $slug ) );
 
-			if ( in_array( 'gallery-slider-for-woocommerce/woo-gallery-slider.php', $plugins ) ) {
-				$button_text = esc_html( 'Activate', 'woo-category-slider' );
+			if ( in_array( 'gallery-slider-for-woocommerce/woo-gallery-slider.php', $plugins, true ) ) {
+				$button_text = esc_html__( 'Activate', 'woo-category-slider' );
 				$install_url = esc_url( self_admin_url( 'plugins.php?action=activate&plugin=' . urlencode( 'gallery-slider-for-woocommerce/woo-gallery-slider.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . urlencode( wp_create_nonce( 'activate-plugin_gallery-slider-for-woocommerce/woo-gallery-slider.php' ) ) ) );
 			}
 
@@ -466,7 +452,7 @@ class Woo_Category_Slider_Admin {
 				)
 			);
 
-			echo sprintf( '<div class="woogs-notice notice is-dismissible"><img src="%1$s"/><div class="woogs-notice-text">To enable single <strong>Product Image Gallery Slider</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Gallery Slider for WooCommerce</strong></a> plugin <a href="%3$s" rel="noopener" class="woogs-activate-btn">%4$s</a></div></div>', $icon, $popup_url, $install_url, $button_text );
+			echo sprintf( '<div class="woogs-notice notice is-dismissible"><img src="%1$s"/><div class="woogs-notice-text">To enable single <strong>Product Image Gallery Slider</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Gallery Slider for WooCommerce</strong></a> plugin <a href="%3$s" rel="noopener" class="woogs-activate-btn">%4$s</a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $button_text ) );
 		}
 
 	}
@@ -485,11 +471,13 @@ class Woo_Category_Slider_Admin {
 	/**
 	 * Redirect after active.
 	 *
+	 * @param string $plugin plugin base name.
 	 * @return void
 	 */
 	public function redirect_to( $plugin ) {
 		if ( SP_WCS_BASENAME === $plugin ) {
-			exit( wp_redirect( admin_url( 'edit.php?post_type=sp_wcslider&page=wcsp_help' ) ) );
+			wp_safe_redirect( admin_url( 'edit.php?post_type=sp_wcslider&page=wcsp_help' ) );
+			exit();
 		}
 	}
 
