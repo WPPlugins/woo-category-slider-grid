@@ -143,7 +143,7 @@ class Woo_Category_Slider_Premium {
 				<div class="video-area text-center">
 					<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/learn-how-to-boost-sales.svg'; ?>" alt="">
 					<div class="video-button">
-						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/m5y4LBC1-48">
+						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/qk_uEaYdIFo">
 							<span><i class="fa fa-play"></i></span>
 						</a>
 					</div>

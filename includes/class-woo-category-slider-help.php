@@ -45,7 +45,7 @@ class Woo_Category_Slider_Help {
 				</div>
 			</div>
 			<div class="video-area">
-				<iframe width="560" height="315" src="https://www.youtube.com/embed/U0IrQbAADm8" frameborder="0" allowfullscreen=""></iframe>
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLoUb-7uG-5jMzpAUaCkor0Ldc4F_7gfjz" frameborder="0" allowfullscreen=""></iframe>
 			</div>
 			<div class="content-area">
 				<div class="container">

@@ -3239,4 +3239,14 @@
     $(this).css({"background-color": "#C5C5C6","pointer-events": "none"}).val('Changes Saved');
 })
 
+// Parent and child custom script.
+$(document).on('click', function() {
+  $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideUp(0);
+});
+
+$('.wcsp-chosen-container-free').on('click',function(event) {
+  event.stopPropagation();
+  $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideDown(0);
+});
+
 })(jQuery, window, document);

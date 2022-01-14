@@ -175,13 +175,18 @@ div.sp-wcsp-options .spf-buttons .button.spf-reset-all {
   position: absolute;
   top: 1px;
   right: 1px;
-  background: #e0e0e0;
-  padding: 0px 5px;
-  font-size: 9px;
-  color: #636363;
-  font-weight: 400;
+  color: #a5a5a5;
+  background-color: #e0e0e0;
+  padding: 0 4px;
+  font-size: 8px;
+  text-align: center;
+  font-weight: 500;
 }
-
+.spf-field.spf-field-image_select.wcsp_parent_child_display_type .spf--image .wcs-pro-only{
+  width: 15px;
+  top: 0;
+  left: 87px
+}
 .spf-field.spf-field-image_select.wcsp_layout_presets img {
   width: 100px;
 }
@@ -968,6 +973,18 @@ Category Slider for WooCommerce Custom CSS.
   margin: 0;
   color: #23282d;
   display: inline-block;
+}
+
+.spf-field.wcsp_parent_child_display_type .spf-title h4{
+  color: #a5a5a5;
+}
+
+.spf-field.wcsp_custom_select_parent_child_category .spf-title h4{
+  color: #a5a5a5;
+}
+
+.spf-field.wcsp_category_exclude_levels_checkbox .spf-title h4{
+  color: #a5a5a5;
 }
 
 .spf-field .spf-fieldset {
@@ -1879,11 +1896,17 @@ Category Slider for WooCommerce Custom CSS.
   display: inline-block;
   margin: 0 10px 5px 0;
 }
-
+.spf-field-image_select.wcsp_parent_child_display_type .spf--image{
+  pointer-events: none;
+} 
 .spf-field-image_select .spf--image p {
   text-align: center;
   margin-top: 5px;
   font-weight: 500;
+}
+.spf-field-image_select.wcsp_parent_child_display_type .spf--image p {
+  color: #a5a5a5;
+  font-size: 11px;
 }
 
 .spf-field-image_select .spf--image .spf--image-area {
@@ -1916,9 +1939,20 @@ Category Slider for WooCommerce Custom CSS.
   outline: 3px solid #3aa225;
   outline-offset: -3px;
 }
-
+.spf-field-image_select.wcsp_parent_child_display_type .spf--image-area img{
+  width: 110px;
+}
+.spf-field-image_select.wcsp_parent_child_display_type .spf--active .spf--image-area{
+  outline: 0px solid #d1d1d1;
+}
+.spf-field-image_select.wcsp_parent_child_display_type .spf--image-area p{
+  color: #a5a5a5;
+}
 .spf-field-image_select .spf--active .spf--image-area:before {
   opacity: 1;
+}
+.spf-field-image_select.wcsp_parent_child_display_type .spf--active .spf--image-area:before{
+  display: none;
 }
 
 .spf-field-image_select img {
@@ -4496,7 +4530,20 @@ Category Slider for WooCommerce Custom CSS.
   clip: rect(0, 0, 0, 0);
   clip-path: inset(100% 100%);
 }
-
+.wcsp-chosen-container-free .wcsp-chosen-drop{
+  position: absolute;
+  top: 100%;
+  z-index: 1010;
+  max-width: 390px;
+  width: 100%;
+  border: 1px solid #aaa;
+  border-top: 0;
+  background: #fff;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.15);
+}
+.chosen-container.wcsp-chosen-container-free{
+  width: 390px !important;
+}
 .chosen-container.chosen-with-drop .chosen-drop {
   clip: auto;
   clip-path: none;
@@ -4642,7 +4689,9 @@ Category Slider for WooCommerce Custom CSS.
   max-width: 390px;
   /* SP Style */
 }
-
+.chosen-container.wcsp-chosen-container-free .chosen-results li.active-result {
+  color: #a5a5a5; 
+}
 .chosen-container .chosen-results li.disabled-result {
   display: list-item;
   color: #ccc;
