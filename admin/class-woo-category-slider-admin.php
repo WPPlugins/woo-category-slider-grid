@@ -86,7 +86,13 @@ class Woo_Category_Slider_Admin {
 		/**
 		 * Get the original shortcode id
 		 */
-		$post_id = ( isset( $_GET['post'] ) ? absint( $_GET['post'] ) : absint( $_POST['post'] ) );
+		$post_id    = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : absint( $_POST['post'] );
+		$capability = apply_filters( 'sp_wcslider_ui_permission', 'manage_options' );
+		$show_ui    = current_user_can( $capability ) ? true : false;
+		if ( ! $show_ui && get_post_type( $post_id ) !== 'sp_wcslider' ) {
+			wp_die( esc_html__( 'No shortcode to duplicate has been supplied!', 'woo-category-slider' ) );
+		}
+
 		/**
 		 * And all the original shortcode data then.
 		 */
@@ -134,23 +140,17 @@ class Woo_Category_Slider_Admin {
 			}
 
 			/**
-			 * Duplicate all post meta just in two SQL queries
+			 * Duplicate all post meta.
 			 */
-			$post_meta_infos = $wpdb->get_results( "SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=$post_id" );
-			if ( count( $post_meta_infos ) !== 0 ) {
-				$sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) ";
-				foreach ( $post_meta_infos as $meta_info ) {
-					$meta_key = $meta_info->meta_key;
-					if ( '_wp_old_slug' === $meta_key ) {
-						continue;
-					}
-					$meta_value      = addslashes( $meta_info->meta_value );
-					$sql_query_sel[] = "SELECT $new_post_id, '$meta_key', '$meta_value'";
-				}
-				$sql_query .= implode( ' UNION ALL ', $sql_query_sel );
-				$wpdb->query( $sql_query );
-			}
+			$post_meta_infos = get_post_custom( $post_id );
 
+			// Duplicate all post meta.
+			foreach ( $post_meta_infos as $key => $values ) {
+				foreach ( $values as $value ) {
+					$value = wp_slash( maybe_unserialize( $value ) ); // Unserialize data to avoid conflicts.
+					add_post_meta( $new_post_id, $key, $value );
+				}
+			}
 			/**
 			 * Finally, redirect to the edit post screen for the new draft
 			 */
@@ -169,7 +169,9 @@ class Woo_Category_Slider_Admin {
 	 * @return array
 	 */
 	public function wcs_shortcode_duplicate_link( $actions, $post ) {
-		if ( current_user_can( 'edit_posts' ) && 'sp_wcslider' === $post->post_type ) {
+		$capability = apply_filters( 'sp_wcslider_ui_permission', 'manage_options' );
+		$show_ui    = current_user_can( $capability ) ? true : false;
+		if ( $show_ui && 'sp_wcslider' === $post->post_type ) {
 			$actions['duplicate'] = '<a href="' . wp_nonce_url( 'admin.php?action=wcs_shortcode_duplicate&post=' . $post->ID, basename( __FILE__ ), 'sp_wcs_duplicate_nonce' ) . '" rel="permalink">' . __( 'Duplicate', 'woo-category-slider' ) . '</a>';
 		}
 		return $actions;
@@ -303,9 +305,9 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function plugin_row_meta( $plugin_meta, $plugin_file ) {
 		if ( SP_WCS_BASENAME === $plugin_file ) {
-			$row_meta = [
+			$row_meta = array(
 				'live_demo' => '<a href="https://demo.shapedplugin.com/woocommerce-category-slider/" aria-label="' . esc_attr( __( 'Live Demo', 'woo-category-slider' ) ) . '" target="_blank">' . __( 'Live Demo', 'woo-category-slider' ) . '</a>',
-			];
+			);
 
 			$plugin_meta = array_merge( $plugin_meta, $row_meta );
 		}

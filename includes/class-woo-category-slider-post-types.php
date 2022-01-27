@@ -68,7 +68,8 @@ class Woo_Category_Slider_Post_Type {
 		if ( post_type_exists( 'sp_wcslider' ) ) {
 			return;
 		}
-
+		$capability = apply_filters( 'sp_wcslider_ui_permission', 'manage_options' );
+		$show_ui    = current_user_can( $capability ) ? true : false;
 		// Set the WordPress carousel post type labels.
 		$labels = apply_filters(
 			'woo_category_slider_post_type_labels',
@@ -115,7 +116,7 @@ class Woo_Category_Slider_Post_Type {
 				'public'              => false,
 				'has_archive'         => false,
 				'publicaly_queryable' => false,
-				'show_ui'             => true,
+				'show_ui'             => $show_ui,
 				'show_in_menu'        => true,
 				'menu_icon'           => $_menu_icon,
 				'hierarchical'        => false,
