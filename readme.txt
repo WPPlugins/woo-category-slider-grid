@@ -5,7 +5,7 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 WC requires at least: 4.5
 WC tested up to: 6.1.1
 License: GPLv2 or later
@@ -15,7 +15,7 @@ Display WooCommerce Categories aesthetically in a slider to your store and boost
 
 == Description ==
 
-[__Live Demo__](https://demo.shapedplugin.com/woocommerce-category-slider/) | [__Documentaion__](https://docs.shapedplugin.com/docs/woocommerce-category-slider/introduction/) | [__Upgrade to Pro!__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115)
+[__Live Demo__](https://demo.shapedplugin.com/woocommerce-category-slider/) | [__Documentation__](https://docs.shapedplugin.com/docs/woocommerce-category-slider/introduction/) | [__Upgrade to Pro!__](https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115)
 
 [youtube https://www.youtube.com/watch?v=X_Czmx3ndjU&list=PLoUb-7uG-5jMzpAUaCkor0Ldc4F_7gfjz]
 
@@ -154,6 +154,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.5 - Mar 08, 2022 =
+* New: Elementor Addons has been added.
+* Fix: An undefined variable warning ($review) when Review Notice has been dismissed.
+* Tested: WordPress 5.9 compatibility.
 
 = 1.4.4 - Jan 27, 2022 =
 * Tested: WordPress 5.9 compatibility.

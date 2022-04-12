@@ -104,6 +104,7 @@ class Woo_Category_Slider_Review {
 	 * @return void
 	 **/
 	public function dismiss_review_notice() {
+		$review = get_option( 'sp_woo_category_slider_review_notice_dismiss' );
 		if ( ! $review ) {
 			$review = array();
 		}

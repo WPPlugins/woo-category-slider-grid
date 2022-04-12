@@ -2,11 +2,11 @@ jQuery(document).ready(function ($) {
 
     $('.sp-wcsp-slider-area').each(function (index) {
 
-        var _this = $(this);
+        var _this = $(this),
+            sp_wcsp_id = $(this).attr('id');
 
-        if (_this.data('slider')) {
+        if (_this.data('slider') && !$('#' + sp_wcsp_id + ' .sp-wcsp-slider-section').hasClass('swiper-container-initialized')) {
             var wcspSliderData = _this.data('slider');
-            var sp_wcsp_id = $(this).attr('id');
 
             var wcspSlider = new Swiper('#' + sp_wcsp_id + ' .swiper-container', {
                 // Optional parameters
