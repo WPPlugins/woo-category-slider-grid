@@ -1,6 +1,5 @@
-jQuery(document).ready(function ($) {
-
-    $('.sp-wcsp-slider-area').each(function (index) {
+jQuery(document).ready(function($) {
+    $('.sp-wcsp-slider-area').each(function(index) {
 
         var _this = $(this),
             sp_wcsp_id = $(this).attr('id');
@@ -21,7 +20,7 @@ jQuery(document).ready(function ($) {
                 allowTouchMove: wcspSliderData.touch_swipe,
                 mousewheel: wcspSliderData.mouse_wheel,
                 allowTouchMove: wcspSliderData.mouse_draggable,
-                navigation: wcspSliderData.navigation == 'show' ? ({
+                navigation: wcspSliderData.navigation == 'show' || wcspSliderData.navigation == 'hide_mobile' ? ({
                     nextEl: '#' + sp_wcsp_id + ' .sp-wcsp-button-next',
                     prevEl: '#' + sp_wcsp_id + ' .sp-wcsp-button-prev',
                 }) : false,
@@ -87,15 +86,15 @@ jQuery(document).ready(function ($) {
             })
 
             if (wcspSliderData.pause_on_hover == true && wcspSliderData.auto_play == true) {
-                $('#' + sp_wcsp_id + ' .swiper-container').hover(function () {
+                $('#' + sp_wcsp_id + ' .swiper-container').hover(function() {
                     wcspSlider.autoplay.stop();
-                }, function () {
+                }, function() {
                     wcspSlider.autoplay.start();
                 });
             }
-            
-            $(document).on( 'click scroll', function() {
-                if(wcspSliderData.auto_play == true) {
+
+            $(document).on('click scroll', function() {
+                if (wcspSliderData.auto_play == true) {
                     wcspSlider.autoplay.start();
                 }
             });

@@ -1,4 +1,14 @@
 <?php
+/**
+ * The plugin elementor widget.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      1.4.4
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
 
 /**
  * Elementor woo category slider free shortcode Widget.
@@ -82,7 +92,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 	 *
 	 * @return void
 	 */
-	protected function _register_controls() {
+	protected function register_controls() {
 		$this->start_controls_section(
 			'content_section',
 			array(

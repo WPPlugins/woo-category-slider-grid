@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -201,6 +200,7 @@ class Woo_Category_Slider_Admin {
 		if ( 'sp_wcslider' === $the_current_post_type ) {
 			wp_enqueue_style( 'font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), SP_WCS_VERSION, 'all' );
 		}
+		wp_enqueue_style( 'wcsp-fontello', SP_WCS_URL . 'admin/css/fontello.min.css', array(), SP_WCS_VERSION, 'all' );
 		wp_enqueue_style( SP_WCS_PLUGIN_NAME . '-admin', SP_WCS_URL . 'admin/css/woo-category-slider-admin' . $this->suffix . '.css', array(), SP_WCS_VERSION, 'all' );
 
 	}

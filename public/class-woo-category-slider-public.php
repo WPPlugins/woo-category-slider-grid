@@ -64,7 +64,6 @@ class Woo_Category_Slider_Public {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
-
 		/**
 		 * This function is provided for demonstration purposes only.
 		 *
@@ -94,7 +93,6 @@ class Woo_Category_Slider_Public {
 	 * @since    1.3.0
 	 */
 	public function admin_enqueue_styles() {
-
 		/**
 		 * This function is provided for demonstration purposes only.
 		 *

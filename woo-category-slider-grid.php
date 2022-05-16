@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.5
+ * Version:           1.4.6
  * Author:            ShapedPlugin
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -69,7 +69,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.5';
+	protected $version = '1.4.6';
 
 	/**
 	 * Holds class object
@@ -119,26 +119,13 @@ class Woo_Category_Slider {
 	 * @since 1.0
 	 */
 	public function define_constants() {
-		$this->define( 'SP_WCS_VERSION', $this->version );
-		$this->define( 'SP_WCS_PLUGIN_NAME', $this->plugin_name );
-		$this->define( 'SP_WCS_PATH', plugin_dir_path( __FILE__ ) );
-		$this->define( 'SP_WCS_URL', plugin_dir_url( __FILE__ ) );
-		$this->define( 'SP_WCS_BASENAME', plugin_basename( __FILE__ ) );
-		$this->define( 'SP_WCS_INCLUDES', SP_WCS_PATH . '/includes' );
+		define( 'SP_WCS_VERSION', $this->version );
+		define( 'SP_WCS_PLUGIN_NAME', $this->plugin_name );
+		define( 'SP_WCS_PATH', plugin_dir_path( __FILE__ ) );
+		define( 'SP_WCS_URL', plugin_dir_url( __FILE__ ) );
+		define( 'SP_WCS_BASENAME', plugin_basename( __FILE__ ) );
+		define( 'SP_WCS_INCLUDES', SP_WCS_PATH . '/includes' );
 	}
-
-	/**
-	 * Define constant if not already set.
-	 *
-	 * @param  string      $name Constant name.
-	 * @param  string|bool $value Constant Value.
-	 */
-	private function define( $name, $value ) {
-		if ( ! defined( $name ) ) {
-			define( $name, $value );
-		}
-	}
-
 
 	/**
 	 * Load the required dependencies for this plugin.
@@ -174,6 +161,11 @@ class Woo_Category_Slider {
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once SP_WCS_PATH . 'admin/class-woo-category-slider-admin.php';
+
+		/**
+		* The class responsible for defining all actions that occur in the admin area.
+		*/
+		require_once SP_WCS_PATH . 'admin/class-category-slider-gutenberg-block.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
@@ -256,6 +248,10 @@ class Woo_Category_Slider {
 
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'woo_gallery_slider_admin_notice' );
 		$this->loader->add_action( 'wp_ajax_dismiss_woo_gallery_slider_notice', $plugin_admin, 'dismiss_woo_gallery_slider_notice' );
+		if ( version_compare( $GLOBALS['wp_version'], '5.3', '>=' ) ) {
+			// Gutenberg block.
+			new Woo_Category_Slider_Gutenberg_Block();
+		}
 
 		// Elementor shortcode addons.
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';

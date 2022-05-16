@@ -5,7 +5,7 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 WC requires at least: 4.5
 WC tested up to: 6.1.1
 License: GPLv2 or later
@@ -154,6 +154,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.6 - Apr 12, 2022 =
+* New: Gutenberg Block to insert Category Slider shortcode to preview.
+* Fix: JS warning issue when carousel navigation hide in mobile option.
+* Fix: Deprecated warning for Elementor Addons.
 
 = 1.4.5 - Mar 08, 2022 =
 * New: Elementor Addons has been added.
