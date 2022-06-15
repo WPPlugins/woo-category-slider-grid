@@ -20,6 +20,7 @@
   margin: 0;
   overflow: hidden;
   text-align: center;
+  font-size: 0;
 }
 
 .sp-wcsp-cat-item .sp-wcsp-cat-thumbnail img {
@@ -29,6 +30,7 @@
   -ms-transition: all .3s;
   -o-transition: all .3s;
   transition: all .3s;
+  max-width: 100%;
 }
 
 .sp-wcsp-cat-item .sp-wcsp-cat-details .sp-wcsp-cat-name a {

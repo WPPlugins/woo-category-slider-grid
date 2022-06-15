@@ -3,11 +3,11 @@ Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 WC requires at least: 4.5
-WC tested up to: 6.1.1
+WC tested up to: 6.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.7 - May 16, 2022 =
+* Tested: WordPress 6.0 compatibility.
+* Fix: Deprecated warnings of Gutenberg block and Elementor addon.
+* Fix: Extra space at bottom of the image of Category Slider with theme Twenty Twenty-Two.
 
 = 1.4.6 - Apr 12, 2022 =
 * New: Gutenberg Block to insert Category Slider shortcode to preview.

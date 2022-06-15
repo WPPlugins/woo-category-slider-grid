@@ -68,6 +68,7 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 		$this->on_plugins_loaded();
 		add_action( 'wp_enqueue_scripts', array( $this, 'woo_category_slider_free_addons_enqueue_scripts' ) );
 		add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'woo_category_slider_free_addons_icon' ) );
+
 	}
 
 	/**
@@ -114,6 +115,7 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 		}
 		wp_enqueue_script( 'sp-wcs-swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
 		wp_enqueue_script( 'sp-wcs-preloader', SP_WCS_URL . 'public/js/preloader' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
+		wp_enqueue_script( SP_WCS_PLUGIN_NAME . '-admin-js', SP_WCS_URL . 'admin/js/woo-category-slider-admin.min.js', array( 'jquery' ), SP_WCS_VERSION, true );
 	}
 
 	/**
@@ -146,7 +148,7 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 	 */
 	public function init() {
 		// Add Plugin actions.
-		add_action( 'elementor/widgets/widgets_registered', array( $this, 'init_widgets' ) );
+		add_action( 'elementor/widgets/register', array( $this, 'init_widgets' ) );
 	}
 
 	/**
@@ -161,7 +163,7 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 	public function init_widgets() {
 		// Register widget.
 		require_once SP_WCS_PATH . 'admin/ElementAddons/Sp_Category_Shortcode_Widget.php';
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Sp_Category_Shortcode_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new Sp_Category_Shortcode_Widget() );
 	}
 
 }

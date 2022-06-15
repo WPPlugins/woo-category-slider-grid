@@ -25,7 +25,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget name.
 	 */
 	public function get_name() {
-		return 'sp_woo_category_slider_free_shortcode';
+		return 'sp_woo_category_slider_pro_shortcode';
 	}
 
 	/**
@@ -102,7 +102,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
-			'sp_woo_category_slider_free_shortcode',
+			'sp_woo_category_slider_pro_shortcode',
 			array(
 				'label'       => __( 'Woo Category Slider Shortcode(s)', 'woo-category-slider' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
@@ -125,7 +125,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 	protected function render() {
 
 		$settings          = $this->get_settings_for_display();
-		$sp_wcsp_shortcode = $settings['sp_woo_category_slider_free_shortcode'];
+		$sp_wcsp_shortcode = $settings['sp_woo_category_slider_pro_shortcode'];
 
 		if ( '' === $sp_wcsp_shortcode ) {
 			echo '<div style="text-align: center; margin-top: 0; padding: 10px" class="elementor-add-section-drag-title">Select a shortcode</div>';
