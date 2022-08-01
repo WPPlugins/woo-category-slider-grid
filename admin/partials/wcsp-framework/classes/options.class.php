@@ -414,7 +414,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 					$import_data = json_decode( stripslashes( trim( $transient['spf_import_data'] ) ), true );
 					$request     = ( is_array( $import_data ) ) ? $import_data : array();
 
-					$this->notice = esc_html__( 'Success. Imported backup options.', 'woo-category-slider' );
+					$this->notice = esc_html__( 'Success. Imported backup options.', 'woo-category-slider-grid' );
 
 				} elseif ( ! empty( $transient['reset'] ) ) {
 
@@ -424,7 +424,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 						}
 					}
 
-					$this->notice = esc_html__( 'Default options restored.', 'woo-category-slider' );
+					$this->notice = esc_html__( 'Default options restored.', 'woo-category-slider-grid' );
 
 				} elseif ( ! empty( $transient['reset_section'] ) && ! empty( $section_id ) ) {
 
@@ -437,7 +437,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 						}
 					}
 
-					$this->notice = esc_html__( 'Default options restored for only this section.', 'woo-category-slider' );
+					$this->notice = esc_html__( 'Default options restored for only this section.', 'woo-category-slider-grid' );
 
 				} else {
 
@@ -492,7 +492,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 				do_action( "spf_{$this->unique}_save_after", $request, $this );
 
 				if ( empty( $this->notice ) ) {
-					$this->notice = esc_html__( 'Settings saved.', 'woo-category-slider' );
+					$this->notice = esc_html__( 'Settings saved.', 'woo-category-slider-grid' );
 				}
 			}
 
@@ -696,9 +696,9 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 			echo '<div class="spf-header-right">';
 			if ( $show_buttons ) {
 				echo '<div class="spf-buttons">';
-				echo '<input type="submit" name="' . esc_attr( $this->unique ) . '[_nonce][save]" class="button button-primary spf-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save Settings', 'woo-category-slider' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider' ) . '">';
-				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Tab', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all the settings of this tab?', 'woo-category-slider' ) . '">' : '';
-				echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider' ) . '">' : '';
+				echo '<input type="submit" name="' . esc_attr( $this->unique ) . '[_nonce][save]" class="button button-primary spf-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save Settings', 'woo-category-slider-grid' ) . '" data-save="' . esc_html__( 'Saving...', 'woo-category-slider-grid' ) . '">';
+				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Tab', 'woo-category-slider-grid' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all the settings of this tab?', 'woo-category-slider-grid' ) . '">' : '';
+				echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button button-secondary spf-warning-primary spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'woo-category-slider-grid' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'woo-category-slider-grid' ) . '">' : '';
 				echo '</div>';
 			}
 			echo '</div>';
@@ -789,7 +789,7 @@ if ( ! class_exists( 'SP_WCS_Options' ) ) {
 					}
 				} else {
 
-					echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider' ) . '</div>';
+					echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider-grid' ) . '</div>';
 
 				}
 

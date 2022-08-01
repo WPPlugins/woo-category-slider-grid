@@ -122,8 +122,8 @@ if ( ! class_exists( 'WPL_Woo_Category_Slider' ) ) {
 		 * Load TextDomain for plugin.
 		 */
 		public function load_text_domain() {
-			load_textdomain( 'woo-category-slider', WP_LANG_DIR . '/woo-category-slider-grid/languages/woo-category-slider-' . apply_filters( 'plugin_locale', get_locale(), 'woo-category-slider' ) . '.mo' );
-			load_plugin_textdomain( 'woo-category-slider', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+			load_textdomain( 'woo-category-slider-grid', WP_LANG_DIR . '/woo-category-slider-grid/languages/woo-category-slider-grid-' . apply_filters( 'plugin_locale', get_locale(), 'woo-category-slider-grid' ) . '.mo' );
+			load_plugin_textdomain( 'woo-category-slider-grid', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
 		}
 
 		/**

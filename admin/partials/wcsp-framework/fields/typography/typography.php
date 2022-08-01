@@ -120,7 +120,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Font Family.
 			if ( ! empty( $args['font_family'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Family', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Family', 'woo-category-slider-grid' ) . '</div>';
 				echo '<select disabled class="spf--font-family"><option value="open_sans">Open Sans</option></select>';
 				echo '</div>';
 			}
@@ -132,9 +132,9 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				//
 				// Font Style Select.
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Style', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Style', 'woo-category-slider-grid' ) . '</div>';
 				echo '<select disabled class="spf--font-style-select" data-placeholder="Default">';
-				echo '<option value="">' . ( ! $this->chosen ? esc_html__( 'Default', 'woo-category-slider' ) : '' ) . '</option>'; // phpcs:ignore
+				echo '<option value="">' . ( ! $this->chosen ? esc_html__( 'Default', 'woo-category-slider-grid' ) : '' ) . '</option>'; // phpcs:ignore
 				if ( ! empty( $this->value['font-weight'] ) || ! empty( $this->value['font-style'] ) ) {
 					echo '<option value="' . esc_attr( strtolower( $this->value['font-weight'] . $this->value['font-style'] ) ) . '" selected></option>';
 				}
@@ -146,8 +146,8 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				// Extra Font Style Select.
 				if ( ! empty( $args['extra_styles'] ) ) {
 					echo '<div class="spf--block-extra-styles hidden">';
-					echo ( ! $this->chosen ) ? '<div class="spf--title">' . esc_html__( 'Load Extra Styles', 'woo-category-slider' ) . '</div>' : '';
-					$placeholder = ( $this->chosen ) ? esc_html__( 'Load Extra Styles', 'woo-category-slider' ) : esc_html__( 'Default', 'woo-category-slider' );
+					echo ( ! $this->chosen ) ? '<div class="spf--title">' . esc_html__( 'Load Extra Styles', 'woo-category-slider-grid' ) . '</div>' : '';
+					$placeholder = ( $this->chosen ) ? esc_html__( 'Load Extra Styles', 'woo-category-slider-grid' ) : esc_html__( 'Default', 'woo-category-slider-grid' );
 					echo $this->create_select( $this->value['extra-styles'], 'extra-styles', $placeholder, true ); // phpcs:ignore
 					echo '</div>';
 				}
@@ -160,9 +160,9 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Subset.
 			if ( ! empty( $args['subset'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Subset', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Subset', 'woo-category-slider-grid' ) . '</div>';
 				$subset = ( is_array( $this->value['subset'] ) ) ? $this->value['subset'] : array_filter( (array) $this->value['subset'] );
-				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'woo-category-slider' ), $args['multi_subset'] ); // phpcs:ignore
+				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'woo-category-slider-grid' ), $args['multi_subset'] ); // phpcs:ignore
 				echo '</div>';
 			}
 
@@ -170,18 +170,18 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Text Align.
 			if ( ! empty( $args['text_align'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Text Align', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Text Align', 'woo-category-slider-grid' ) . '</div>';
 				echo $this->create_select( // phpcs:ignore
 					array(
-						'inherit' => esc_html__( 'Inherit', 'woo-category-slider' ),
-						'left'    => esc_html__( 'Left', 'woo-category-slider' ),
-						'center'  => esc_html__( 'Center', 'woo-category-slider' ),
-						'right'   => esc_html__( 'Right', 'woo-category-slider' ),
-						'justify' => esc_html__( 'Justify', 'woo-category-slider' ),
-						'initial' => esc_html__( 'Initial', 'woo-category-slider' ),
+						'inherit' => esc_html__( 'Inherit', 'woo-category-slider-grid' ),
+						'left'    => esc_html__( 'Left', 'woo-category-slider-grid' ),
+						'center'  => esc_html__( 'Center', 'woo-category-slider-grid' ),
+						'right'   => esc_html__( 'Right', 'woo-category-slider-grid' ),
+						'justify' => esc_html__( 'Justify', 'woo-category-slider-grid' ),
+						'initial' => esc_html__( 'Initial', 'woo-category-slider-grid' ),
 					),
 					'text-align',
-					esc_html__( 'Default', 'woo-category-slider' )
+					esc_html__( 'Default', 'woo-category-slider-grid' )
 				);
 				echo '</div>';
 			}
@@ -190,15 +190,15 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Font Variant.
 			if ( ! empty( $args['font_variant'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Variant', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Variant', 'woo-category-slider-grid' ) . '</div>';
 				echo $this->create_select( // phpcs:ignore
 					array(
-						'normal'         => esc_html__( 'Normal', 'woo-category-slider' ),
-						'small-caps'     => esc_html__( 'Small Caps', 'woo-category-slider' ),
-						'all-small-caps' => esc_html__( 'All Small Caps', 'woo-category-slider' ),
+						'normal'         => esc_html__( 'Normal', 'woo-category-slider-grid' ),
+						'small-caps'     => esc_html__( 'Small Caps', 'woo-category-slider-grid' ),
+						'all-small-caps' => esc_html__( 'All Small Caps', 'woo-category-slider-grid' ),
 					),
 					'font-variant',
-					esc_html__( 'Default', 'woo-category-slider' )
+					esc_html__( 'Default', 'woo-category-slider-grid' )
 				);
 				echo '</div>';
 			}
@@ -207,16 +207,16 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Text Transform.
 			if ( ! empty( $args['text_transform'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Text Transform', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Text Transform', 'woo-category-slider-grid' ) . '</div>';
 				echo $this->create_select( // phpcs:ignore
 					array(
-						'none'       => esc_html__( 'None', 'woo-category-slider' ),
-						'capitalize' => esc_html__( 'Capitalize', 'woo-category-slider' ),
-						'uppercase'  => esc_html__( 'Uppercase', 'woo-category-slider' ),
-						'lowercase'  => esc_html__( 'Lowercase', 'woo-category-slider' ),
+						'none'       => esc_html__( 'None', 'woo-category-slider-grid' ),
+						'capitalize' => esc_html__( 'Capitalize', 'woo-category-slider-grid' ),
+						'uppercase'  => esc_html__( 'Uppercase', 'woo-category-slider-grid' ),
+						'lowercase'  => esc_html__( 'Lowercase', 'woo-category-slider-grid' ),
 					),
 					'text-transform',
-					esc_html__( 'Default', 'woo-category-slider' )
+					esc_html__( 'Default', 'woo-category-slider-grid' )
 				);
 				echo '</div>';
 			}
@@ -225,20 +225,20 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Text Decoration.
 			if ( ! empty( $args['text_decoration'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Text Decoration', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Text Decoration', 'woo-category-slider-grid' ) . '</div>';
 				echo $this->create_select( // phpcs:ignore
 					array(
-						'none'               => esc_html__( 'None', 'woo-category-slider' ),
-						'underline'          => esc_html__( 'Solid', 'woo-category-slider' ),
-						'underline double'   => esc_html__( 'Double', 'woo-category-slider' ),
-						'underline dotted'   => esc_html__( 'Dotted', 'woo-category-slider' ),
-						'underline dashed'   => esc_html__( 'Dashed', 'woo-category-slider' ),
-						'underline wavy'     => esc_html__( 'Wavy', 'woo-category-slider' ),
-						'underline overline' => esc_html__( 'Overline', 'woo-category-slider' ),
-						'line-through'       => esc_html__( 'Line-through', 'woo-category-slider' ),
+						'none'               => esc_html__( 'None', 'woo-category-slider-grid' ),
+						'underline'          => esc_html__( 'Solid', 'woo-category-slider-grid' ),
+						'underline double'   => esc_html__( 'Double', 'woo-category-slider-grid' ),
+						'underline dotted'   => esc_html__( 'Dotted', 'woo-category-slider-grid' ),
+						'underline dashed'   => esc_html__( 'Dashed', 'woo-category-slider-grid' ),
+						'underline wavy'     => esc_html__( 'Wavy', 'woo-category-slider-grid' ),
+						'underline overline' => esc_html__( 'Overline', 'woo-category-slider-grid' ),
+						'line-through'       => esc_html__( 'Line-through', 'woo-category-slider-grid' ),
 					),
 					'text-decoration',
-					esc_html__( 'Default', 'woo-category-slider' )
+					esc_html__( 'Default', 'woo-category-slider-grid' )
 				);
 				echo '</div>';
 			}
@@ -251,7 +251,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Font Size.
 			if ( ! empty( $args['font_size'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Size', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Size', 'woo-category-slider-grid' ) . '</div>';
 				echo '<div class="spf--blocks">';
 				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[font-size]' ) ) . '" class="spf--font-size spf--input spf-number" value="' . esc_attr( $this->value['font-size'] ) . '" /></div>';
 				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
@@ -263,7 +263,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Line Height.
 			if ( ! empty( $args['line_height'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Line Height', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Line Height', 'woo-category-slider-grid' ) . '</div>';
 				echo '<div class="spf--blocks">';
 				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[line-height]' ) ) . '" class="spf--line-height spf--input spf-number" value="' . esc_attr( $this->value['line-height'] ) . '" /></div>';
 				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
@@ -275,7 +275,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Letter Spacing.
 			if ( ! empty( $args['letter_spacing'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Letter Spacing', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Letter Spacing', 'woo-category-slider-grid' ) . '</div>';
 				echo '<div class="spf--blocks">';
 				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[letter-spacing]' ) ) . '" class="spf--letter-spacing spf--input spf-number" value="' . esc_attr( $this->value['letter-spacing'] ) . '" /></div>';
 				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
@@ -287,7 +287,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Word Spacing.
 			if ( ! empty( $args['word_spacing'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Word Spacing', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Word Spacing', 'woo-category-slider-grid' ) . '</div>';
 				echo '<div class="spf--blocks">';
 				echo '<div class="spf--block"><input disabled type="text" name="' . esc_attr( $this->field_name( '[word-spacing]' ) ) . '" class="spf--word-spacing spf--input spf-number" value="' . esc_attr( $this->value['word-spacing'] ) . '" /></div>';
 				echo '<div class="spf--block spf--unit">' . esc_html( $args['unit'] ) . '</div>';
@@ -303,7 +303,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				echo '<div class="spf--blocks spf--blocks-color">';
 				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['color'] ) . '"' : '';
 				echo '<div class="spf--block spf--block-font-color">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Color', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Color', 'woo-category-slider-grid' ) . '</div>';
 				echo '<div class="spf-field-color">';
 				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['color'] ) . '"' . $default_color_attr . ' />'; // phpcs:ignore
 				echo '</div>';
@@ -314,7 +314,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 				if ( ! empty( $args['hover-color'] ) ) {
 					$default_hover_color_attr = ( ! empty( $default_value['hover-color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['hover-color'] ) . '"' : '';
 					echo '<div class="spf--block spf--block-font-color">';
-					echo '<div class="spf--title">' . esc_html__( 'Font Hover Color', 'woo-category-slider' ) . '</div>';
+					echo '<div class="spf--title">' . esc_html__( 'Font Hover Color', 'woo-category-slider-grid' ) . '</div>';
 					echo '<div class="spf-field-color">';
 					echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover-color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['hover-color'] ) . '"' . $default_hover_color_attr . ' />'; // phpcs:ignore
 					echo '</div>';
@@ -327,7 +327,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			// Custom style.
 			if ( ! empty( $args['custom_style'] ) ) {
 				echo '<div class="spf--block spf--block-custom-style">';
-				echo '<div class="spf--title">' . esc_html__( 'Custom Style', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Custom Style', 'woo-category-slider-grid' ) . '</div>';
 				echo '<textarea name="' . esc_attr( $this->field_name( '[custom-style]' ) ) . '" class="spf--custom-style">' . wp_kses_post( $this->value['custom-style'] ) . '</textarea>';
 				echo '</div>';
 			}

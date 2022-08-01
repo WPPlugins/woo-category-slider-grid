@@ -99,7 +99,7 @@ if ( ! class_exists( 'SP_WCS_Field_select' ) ) {
 					echo '</select>';
 
 				} else {
-					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'woo-category-slider' );
+					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'woo-category-slider-grid' );
 				}
 			}
 

@@ -43,8 +43,8 @@ if ( ! class_exists( 'SP_WCS_Field_switcher' ) ) {
 		public function render() {
 
 			$active     = ( ! empty( $this->value ) ) ? ' spf--active' : '';
-			$text_on    = ( ! empty( $this->field['text_on'] ) ) ? $this->field['text_on'] : esc_html__( 'On', 'woo-category-slider' );
-			$text_off   = ( ! empty( $this->field['text_off'] ) ) ? $this->field['text_off'] : esc_html__( 'Off', 'woo-category-slider' );
+			$text_on    = ( ! empty( $this->field['text_on'] ) ) ? $this->field['text_on'] : esc_html__( 'On', 'woo-category-slider-grid' );
+			$text_off   = ( ! empty( $this->field['text_off'] ) ) ? $this->field['text_off'] : esc_html__( 'Off', 'woo-category-slider-grid' );
 			$text_width = ( ! empty( $this->field['text_width'] ) ) ? ' style="width: ' . $this->field['text_width'] . 'px;"' : '';
 
 			echo wp_kses_post( $this->field_before() );

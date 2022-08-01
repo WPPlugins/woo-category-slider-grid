@@ -61,7 +61,7 @@ class WPL_WCS_Front_Scripts {
 		* Translators: If there are characters in your language that are not supported
 		* by Roboto, translate this to 'off'. Do not translate into your own language.
 		*/
-		if ( 'off' !== _x( 'on', 'Roboto font: on or off', 'woo-category-slider' ) ) {
+		if ( 'off' !== _x( 'on', 'Roboto font: on or off', 'woo-category-slider-grid' ) ) {
 			$fonts[] = 'Roboto:400,500';
 		}
 

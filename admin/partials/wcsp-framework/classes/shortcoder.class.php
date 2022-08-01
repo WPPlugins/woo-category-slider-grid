@@ -272,7 +272,7 @@ if ( ! class_exists( 'SP_WCS_Shortcoder' ) ) {
 					$repeatable_fields = ( 'repeater' === $view && ! empty( $section['fields'] ) ) ? $section['fields'] : array();
 					$repeatable_fields = ( 'group' === $view && ! empty( $section['group_fields'] ) ) ? $section['group_fields'] : $repeatable_fields;
 					if ( ! empty( $repeatable_fields ) ) {
-						$button_title    = ( ! empty( $section['button_title'] ) ) ? ' ' . $section['button_title'] : esc_html__( 'Add one more', 'woo-category-slider' );
+						$button_title    = ( ! empty( $section['button_title'] ) ) ? ' ' . $section['button_title'] : esc_html__( 'Add one more', 'woo-category-slider-grid' );
 						$inner_shortcode = ( ! empty( $section['group_shortcode'] ) ) ? $section['group_shortcode'] : $shortcode;
 						echo '<div class="spf--repeatable">';
 							echo '<div class="spf--repeat-shortcode">';
@@ -293,7 +293,7 @@ if ( ! class_exists( 'SP_WCS_Shortcoder' ) ) {
 					}
 				}
 			} else {
-				echo '<div class="spf-field spf-text-error">' . esc_html__( 'Security check', 'woo-category-slider' ) . '</div>';
+				echo '<div class="spf-field spf-text-error">' . esc_html__( 'Security check', 'woo-category-slider-grid' ) . '</div>';
 			}
 			wp_send_json_success(
 				array(

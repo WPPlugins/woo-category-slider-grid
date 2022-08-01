@@ -27,7 +27,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Woo Category Slider Deprecated', 'woo-category-slider' );
+		return __( 'Woo Category Slider Deprecated', 'woo-category-slider-grid' );
 	}
 
 	/**
@@ -86,7 +86,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			array(
-				'label' => __( 'Content', 'woo-category-slider' ),
+				'label' => __( 'Content', 'woo-category-slider-grid' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -94,7 +94,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 		$this->add_control(
 			'sp_woo_category_slider_free_shortcode',
 			array(
-				'label'       => __( 'Woo Category Slider Shortcode(s)', 'woo-category-slider' ),
+				'label'       => __( 'Woo Category Slider Shortcode(s)', 'woo-category-slider-grid' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
 				'label_block' => true,
 				'default'     => '',
@@ -108,7 +108,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 				'type'            => \Elementor\Controls_Manager::DEPRECATED_NOTICE,
 				'widget'          => 'Woo Category Slider Deprecated',
 				'since'           => '1.4.6',
-				'last'            => '1.5.0',
+				'last'            => '2.2.0',
 				'plugin'          => 'Category Slider for WooCommerce',
 				'replacement'     => 'Woo Category Slider',
 				'content_classes' => 'sp-woo-category-slider-deprecated',

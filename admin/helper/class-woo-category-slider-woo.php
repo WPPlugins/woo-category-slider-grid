@@ -102,7 +102,7 @@ class SP_WCS_WOO {
 	 */
 	public function show_activation_notice() {
 		echo '<div class="updated notice is-dismissible"><p>';
-		echo esc_html_e( 'Plugin <strong>activated.</strong>', 'woo-category-slider' );
+		echo esc_html_e( 'Plugin <strong>activated.</strong>', 'woo-category-slider-grid' );
 		echo '</p></div>';
 	}
 

@@ -327,7 +327,7 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 					}
 				} else {
 
-					echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider' ) . '</div>';
+					echo '<div class="spf-no-option spf-text-muted">' . esc_html__( 'No option provided by developer.', 'woo-category-slider-grid' ) . '</div>';
 
 				}
 
@@ -347,8 +347,8 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 				echo '<div class=" spf-metabox-restore">';
 				echo '<label>';
 				echo '<input type="checkbox" name="' . esc_attr( $this->unique ) . '[_restore]" />';
-				echo '<span class="button spf-button-restore">' . esc_html__( 'Restore', 'woo-category-slider' ) . '</span>';
-				echo '<span class="button spf-button-cancel">' . sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore ', 'woo-category-slider' ), esc_html__( 'Cancel', 'woo-category-slider' ) ) . '</span>';
+				echo '<span class="button spf-button-restore">' . esc_html__( 'Restore', 'woo-category-slider-grid' ) . '</span>';
+				echo '<span class="button spf-button-cancel">' . sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore ', 'woo-category-slider-grid' ), esc_html__( 'Cancel', 'woo-category-slider-grid' ) ) . '</span>';
 				echo '</label>';
 				echo '</div>';
 

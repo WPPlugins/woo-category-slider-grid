@@ -51,11 +51,11 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 					'left_icon'          => '<i class="fa fa-long-arrow-left"></i>',
 					'bottom_icon'        => '<i class="fa fa-long-arrow-down"></i>',
 					'all_icon'           => '<i class="fa fa-arrows"></i>',
-					'top_placeholder'    => esc_html__( 'top', 'woo-category-slider' ),
-					'right_placeholder'  => esc_html__( 'right', 'woo-category-slider' ),
-					'bottom_placeholder' => esc_html__( 'bottom', 'woo-category-slider' ),
-					'left_placeholder'   => esc_html__( 'left', 'woo-category-slider' ),
-					'all_placeholder'    => esc_html__( 'all', 'woo-category-slider' ),
+					'top_placeholder'    => esc_html__( 'top', 'woo-category-slider-grid' ),
+					'right_placeholder'  => esc_html__( 'right', 'woo-category-slider-grid' ),
+					'bottom_placeholder' => esc_html__( 'bottom', 'woo-category-slider-grid' ),
+					'left_placeholder'   => esc_html__( 'left', 'woo-category-slider-grid' ),
+					'all_placeholder'    => esc_html__( 'all', 'woo-category-slider-grid' ),
 					'top'                => true,
 					'left'               => true,
 					'bottom'             => true,
@@ -81,15 +81,15 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 			);
 
 			$border_props = array(
-				'solid'  => esc_html__( 'Solid', 'woo-category-slider' ),
-				'dashed' => esc_html__( 'Dashed', 'woo-category-slider' ),
-				'dotted' => esc_html__( 'Dotted', 'woo-category-slider' ),
-				'double' => esc_html__( 'Double', 'woo-category-slider' ),
-				'inset'  => esc_html__( 'Inset', 'woo-category-slider' ),
-				'outset' => esc_html__( 'Outset', 'woo-category-slider' ),
-				'groove' => esc_html__( 'Groove', 'woo-category-slider' ),
-				'ridge'  => esc_html__( 'ridge', 'woo-category-slider' ),
-				'none'   => esc_html__( 'None', 'woo-category-slider' ),
+				'solid'  => esc_html__( 'Solid', 'woo-category-slider-grid' ),
+				'dashed' => esc_html__( 'Dashed', 'woo-category-slider-grid' ),
+				'dotted' => esc_html__( 'Dotted', 'woo-category-slider-grid' ),
+				'double' => esc_html__( 'Double', 'woo-category-slider-grid' ),
+				'inset'  => esc_html__( 'Inset', 'woo-category-slider-grid' ),
+				'outset' => esc_html__( 'Outset', 'woo-category-slider-grid' ),
+				'groove' => esc_html__( 'Groove', 'woo-category-slider-grid' ),
+				'ridge'  => esc_html__( 'ridge', 'woo-category-slider-grid' ),
+				'none'   => esc_html__( 'None', 'woo-category-slider-grid' ),
 			);
 
 			$default_value = ( ! empty( $this->field['default'] ) ) ? wp_parse_args( $this->field['default'], $default_value ) : $default_value;

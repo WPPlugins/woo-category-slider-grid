@@ -19,7 +19,7 @@ class Woo_Category_Slider_Help {
 	 * Add SubMenu Page
 	 */
 	public function help_page() {
-		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'Category Slider for WooCommerce Help', 'woo-category-slider' ), __( 'Help', 'woo-category-slider' ), 'manage_options', 'wcsp_help', array( $this, 'help_page_callback' ) );
+		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'Category Slider for WooCommerce Help', 'woo-category-slider-grid' ), __( 'Help', 'woo-category-slider-grid' ), 'manage_options', 'wcsp_help', array( $this, 'help_page_callback' ) );
 	}
 
 	/**

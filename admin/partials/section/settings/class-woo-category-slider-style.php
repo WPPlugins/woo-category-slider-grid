@@ -34,13 +34,13 @@ class SP_WCS_Style {
 			$prefix,
 			array(
 				'id'     => 'custom_css_section',
-				'title'  => __( 'Custom CSS', 'woo-category-slider' ),
+				'title'  => __( 'Custom CSS', 'woo-category-slider-grid' ),
 				'icon'   => 'fa fa-css3',
 				'fields' => array(
 					array(
 						'id'       => 'wcsp_custom_css',
 						'type'     => 'code_editor',
-						'title'    => __( 'Custom CSS', 'woo-category-slider' ),
+						'title'    => __( 'Custom CSS', 'woo-category-slider-grid' ),
 						'settings' => array(
 							'icon'  => 'fa fa-sliders',
 							'theme' => 'mbo',

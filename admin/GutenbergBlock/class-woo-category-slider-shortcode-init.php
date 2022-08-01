@@ -172,7 +172,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 			}
 
 			if ( is_null( $attributes['shortcode'] ) || '' === $attributes['shortcode'] ) {
-				return __( '<i></i>', 'woo-category-slider' );
+				return __( '<i></i>', 'woo-category-slider-grid' );
 			}
 
 			if ( ! $attributes['is_admin'] ) {

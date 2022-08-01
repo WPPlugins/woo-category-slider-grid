@@ -32,27 +32,27 @@ class SP_WCS_Typography {
 		SP_WCS::createSection(
 			$prefix,
 			array(
-				'title'           => __( 'Typography', 'woo-category-slider' ),
+				'title'           => __( 'Typography', 'woo-category-slider-grid' ),
 				'icon'            => 'fa fa-font',
 				'enqueue_webfont' => true,
 				'fields'          => array(
 					array(
 						'type'    => 'notice',
 						'style'   => 'normal',
-						'content' => __( 'To unlock the following typography(900+ Google Fonts) options, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade to Pro!</b></a>', 'woo-category-slider' ),
+						'content' => __( 'To unlock the following typography(900+ Google Fonts) options, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade to Pro!</b></a>', 'woo-category-slider-grid' ),
 					),
 					array(
 						'id'       => 'wpsp_section_title_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Slider Section Title Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the slider section title.', 'woo-category-slider' ),
+						'title'    => __( 'Load Slider Section Title Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the slider section title.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wpsp_section_title_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Slider Section Title Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set slider section title font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Slider Section Title Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set slider section title font properties.', 'woo-category-slider-grid' ),
 						'default'      => array(
 							'color'          => '#444444',
 							'font-family'    => 'Open Sans',
@@ -71,15 +71,15 @@ class SP_WCS_Typography {
 					array(
 						'id'       => 'wcsp_cat_name_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Category Name Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the category name.', 'woo-category-slider' ),
+						'title'    => __( 'Load Category Name Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the category name.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wcsp_cat_name_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Category Name Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set category name font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Category Name Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set category name font properties.', 'woo-category-slider-grid' ),
 						'hover-color'  => true,
 						'default'      => array(
 							'color'          => '#444444',
@@ -99,15 +99,15 @@ class SP_WCS_Typography {
 					array(
 						'id'       => 'wcsp_product_count_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Product Count Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the product count.', 'woo-category-slider' ),
+						'title'    => __( 'Load Product Count Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the product count.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wcsp_product_count_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Product Count Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set product count font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Product Count Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set product count font properties.', 'woo-category-slider-grid' ),
 						'default'      => array(
 							'color'          => '#777777',
 							'font-family'    => 'Open Sans',
@@ -125,15 +125,15 @@ class SP_WCS_Typography {
 					array(
 						'id'       => 'wcsp_child_cat_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Child Category Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the child category.', 'woo-category-slider' ),
+						'title'    => __( 'Load Child Category Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the child category.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wcsp_child_cat_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Child Category Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set child category font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Child Category Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set child category font properties.', 'woo-category-slider-grid' ),
 						'hover-color'  => true,
 						'default'      => array(
 							'color'          => '#636363',
@@ -153,15 +153,15 @@ class SP_WCS_Typography {
 					array(
 						'id'       => 'wcsp_custom_text_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Custom Text Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the custom text.', 'woo-category-slider' ),
+						'title'    => __( 'Load Custom Text Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the custom text.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wcsp_custom_text_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Custom Text Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set custom text font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Custom Text Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set custom text font properties.', 'woo-category-slider-grid' ),
 						'default'      => array(
 							'color'          => '#535353',
 							'font-family'    => 'Lato',
@@ -179,15 +179,15 @@ class SP_WCS_Typography {
 					array(
 						'id'       => 'wcsp_description_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Description Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the description.', 'woo-category-slider' ),
+						'title'    => __( 'Load Description Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the description.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wcsp_description_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Description Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set description font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Description Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set description font properties.', 'woo-category-slider-grid' ),
 						'default'      => array(
 							'color'          => '#444444',
 							'font-family'    => 'Open Sans',
@@ -205,15 +205,15 @@ class SP_WCS_Typography {
 					array(
 						'id'       => 'wcsp_shop_now_font_load',
 						'type'     => 'switcherf',
-						'title'    => __( 'Load Shop Now Button Font', 'woo-category-slider' ),
-						'subtitle' => __( 'On/Off google font for the shop now button.', 'woo-category-slider' ),
+						'title'    => __( 'Load Shop Now Button Font', 'woo-category-slider-grid' ),
+						'subtitle' => __( 'On/Off google font for the shop now button.', 'woo-category-slider-grid' ),
 						'default'  => false,
 					),
 					array(
 						'id'           => 'wcsp_shop_now_typography',
 						'type'         => 'typography',
-						'title'        => __( 'Shop Now Button Font', 'woo-category-slider' ),
-						'subtitle'     => __( 'Set shop now button font properties.', 'woo-category-slider' ),
+						'title'        => __( 'Shop Now Button Font', 'woo-category-slider-grid' ),
+						'subtitle'     => __( 'Set shop now button font properties.', 'woo-category-slider-grid' ),
 						'hover-color'  => true,
 						'default'      => array(
 							'color'          => '#ffffff',

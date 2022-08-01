@@ -25,7 +25,7 @@ if ( ! function_exists( 'spf_validate_email' ) ) {
 	function spf_validate_email( $value ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_EMAIL ) ) {
-			return esc_html__( 'Please write a valid email address!', 'woo-category-slider' );
+			return esc_html__( 'Please write a valid email address!', 'woo-category-slider-grid' );
 		}
 
 	}
@@ -41,7 +41,7 @@ if ( ! function_exists( 'spf_validate_numeric' ) ) {
 	function spf_validate_numeric( $value ) {
 
 		if ( ! is_numeric( $value ) ) {
-			return esc_html__( 'Please write a numeric data!', 'woo-category-slider' );
+			return esc_html__( 'Please write a numeric data!', 'woo-category-slider-grid' );
 		}
 
 	}
@@ -58,7 +58,7 @@ if ( ! function_exists( 'spf_validate_required' ) ) {
 	 */
 	function spf_validate_required( $value ) {
 		if ( empty( $value ) ) {
-			return esc_html__( 'Error! This field is required!', 'woo-category-slider' );
+			return esc_html__( 'Error! This field is required!', 'woo-category-slider-grid' );
 		}
 
 	}
@@ -75,7 +75,7 @@ if ( ! function_exists( 'spf_validate_url' ) ) {
 	 */
 	function spf_validate_url( $value ) {
 		if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
-			return esc_html__( 'Please write a valid url!', 'woo-category-slider' );
+			return esc_html__( 'Please write a valid url!', 'woo-category-slider-grid' );
 		}
 
 	}
@@ -95,7 +95,7 @@ if ( ! function_exists( 'spf_customize_validate_email' ) ) {
 	function spf_customize_validate_email( $validity, $value, $wp_customize ) {
 
 		if ( ! sanitize_email( $value ) ) {
-			$validity->add( 'required', esc_html__( 'Please write a valid email address!', 'woo-category-slider' ) );
+			$validity->add( 'required', esc_html__( 'Please write a valid email address!', 'woo-category-slider-grid' ) );
 		}
 
 		return $validity;
@@ -118,7 +118,7 @@ if ( ! function_exists( 'spf_customize_validate_numeric' ) ) {
 	function spf_customize_validate_numeric( $validity, $value, $wp_customize ) {
 
 		if ( ! is_numeric( $value ) ) {
-			$validity->add( 'required', esc_html__( 'Please write a numeric data!', 'woo-category-slider' ) );
+			$validity->add( 'required', esc_html__( 'Please write a numeric data!', 'woo-category-slider-grid' ) );
 		}
 
 		return $validity;
@@ -140,7 +140,7 @@ if ( ! function_exists( 'spf_customize_validate_required' ) ) {
 	function spf_customize_validate_required( $validity, $value, $wp_customize ) {
 
 		if ( empty( $value ) ) {
-			$validity->add( 'required', esc_html__( 'Error! This field is required!', 'woo-category-slider' ) );
+			$validity->add( 'required', esc_html__( 'Error! This field is required!', 'woo-category-slider-grid' ) );
 		}
 
 		return $validity;
@@ -162,7 +162,7 @@ if ( ! function_exists( 'spf_customize_validate_url' ) ) {
 	function spf_customize_validate_url( $validity, $value, $wp_customize ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
-			$validity->add( 'required', esc_html__( 'Please write a valid url!', 'woo-category-slider' ) );
+			$validity->add( 'required', esc_html__( 'Please write a valid url!', 'woo-category-slider-grid' ) );
 		}
 
 		return $validity;

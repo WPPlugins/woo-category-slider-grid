@@ -535,9 +535,9 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 					array(
 						'color_palette' => apply_filters( 'spf_color_palette', array() ),
 						'i18n'          => array(
-							'confirm'             => esc_html__( 'Are you sure?', 'woo-category-slider' ),
-							'reset_notification'  => esc_html__( 'Restoring options.', 'woo-category-slider' ),
-							'import_notification' => esc_html__( 'Importing options.', 'woo-category-slider' ),
+							'confirm'             => esc_html__( 'Are you sure?', 'woo-category-slider-grid' ),
+							'reset_notification'  => esc_html__( 'Restoring options.', 'woo-category-slider-grid' ),
+							'import_notification' => esc_html__( 'Importing options.', 'woo-category-slider-grid' ),
 						),
 					)
 				);
@@ -585,7 +585,7 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 
 				$field = array();
 				/* translators: %s: field content */
-				$field['content'] = sprintf( esc_html__( 'Ooops! This field type (%s) can not be used here, yet.', 'woo-category-slider' ), '<strong>' . $field_type . '</strong>' );
+				$field['content'] = sprintf( esc_html__( 'Ooops! This field type (%s) can not be used here, yet.', 'woo-category-slider-grid' ), '<strong>' . $field_type . '</strong>' );
 				$field['type']    = 'notice';
 				$field['style']   = 'danger';
 
@@ -630,10 +630,10 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 					$instance = new $classname( $field, $value, $unique, $where, $parent );
 					$instance->render();
 				} else {
-					echo '<p>' . esc_html__( 'This field class is not available!', 'woo-category-slider' ) . '</p>';
+					echo '<p>' . esc_html__( 'This field class is not available!', 'woo-category-slider-grid' ) . '</p>';
 				}
 			} else {
-				echo '<p>' . esc_html__( 'This type is not found!', 'woo-category-slider' ) . '</p>';
+				echo '<p>' . esc_html__( 'This type is not found!', 'woo-category-slider-grid' ) . '</p>';
 			}
 
 			echo ( ! empty( $field['title'] ) ) ? '</div>' : '';

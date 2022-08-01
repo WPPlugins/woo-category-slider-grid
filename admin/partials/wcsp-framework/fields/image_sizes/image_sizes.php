@@ -80,8 +80,8 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 			$sizes = array_merge(
 				$sizes,
 				array(
-					'full'   => __( 'Original uploaded image', 'woo-category-slider' ),
-					'custom' => __( 'Set custom size', 'woo-category-slider' ),
+					'full'   => __( 'Original uploaded image', 'woo-category-slider-grid' ),
+					'custom' => __( 'Set custom size', 'woo-category-slider-grid' ),
 				)
 			);
 
@@ -128,7 +128,7 @@ if ( ! class_exists( 'SP_WCS_Field_image_sizes' ) ) {
 
 				} else {
 
-					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No image sizes found.', 'woo-category-slider' );
+					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No image sizes found.', 'woo-category-slider-grid' );
 
 				}
 			}

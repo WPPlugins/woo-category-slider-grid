@@ -110,7 +110,7 @@ if ( ! function_exists( 'spf_get_icons' ) ) {
 				}
 			} else {
 
-						echo '<div class="spf-text-error">' . esc_html__( 'No data provided by developer', 'woo-category-slider' ) . '</div>';
+						echo '<div class="spf-text-error">' . esc_html__( 'No data provided by developer', 'woo-category-slider-grid' ) . '</div>';
 
 			}
 
@@ -126,7 +126,7 @@ if ( ! function_exists( 'spf_get_icons' ) ) {
 			wp_send_json_error(
 				array(
 					'success' => false,
-					'error'   => esc_html__( 'Error while saving.', 'woo-category-slider' ),
+					'error'   => esc_html__( 'Error while saving.', 'woo-category-slider-grid' ),
 					'debug'   => $_REQUEST,
 				)
 			);
@@ -192,7 +192,7 @@ if ( ! function_exists( 'spf_import_ajax' ) ) {
 		wp_send_json_error(
 			array(
 				'success' => false,
-				'error'   => esc_html__( 'Error while saving.', 'woo-category-slider' ),
+				'error'   => esc_html__( 'Error while saving.', 'woo-category-slider-grid' ),
 				'debug'   => $_REQUEST,
 			)
 		);
@@ -220,7 +220,7 @@ if ( ! function_exists( 'spf_reset_ajax' ) ) {
 		wp_send_json_error(
 			array(
 				'success' => false,
-				'error'   => esc_html__( 'Error while saving.', 'woo-category-slider' ),
+				'error'   => esc_html__( 'Error while saving.', 'woo-category-slider-grid' ),
 				'debug'   => $_REQUEST,
 			)
 		);
@@ -246,11 +246,11 @@ if ( ! function_exists( 'spf_set_icons' ) ) {
 					<div class="spf-modal-overlay"></div>
 					<div class="spf-modal-inner">
 					<div class="spf-modal-title">
-						<?php esc_html_e( 'Add Icon', 'woo-category-slider' ); ?>
+						<?php esc_html_e( 'Add Icon', 'woo-category-slider-grid' ); ?>
 						<div class="spf-modal-close spf-icon-close"></div>
 					</div>
 					<div class="spf-modal-header spf-text-center">
-						<input type="text" placeholder="<?php esc_html_e( 'Search a Icon...', 'woo-category-slider' ); ?>" class="spf-icon-search" />
+						<input type="text" placeholder="<?php esc_html_e( 'Search a Icon...', 'woo-category-slider-grid' ); ?>" class="spf-icon-search" />
 					</div>
 					<div class="spf-modal-content">
 						<div class="spf-modal-loading"><div class="spf-loading"></div></div>

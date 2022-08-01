@@ -163,7 +163,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 			if ( ! $data ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'Nothing to import.', 'woo-category-slider' ),
+						'message' => __( 'Nothing to import.', 'woo-category-slider-grid' ),
 					),
 					400
 				);

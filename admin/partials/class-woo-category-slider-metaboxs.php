@@ -28,7 +28,7 @@ class SP_WCS_Metaboxs {
 		SP_WCS::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'Live Preview', 'woo-category-slider' ),
+				'title'        => __( 'Live Preview', 'woo-category-slider-grid' ),
 				'post_type'    => 'sp_wcslider',
 				'show_restore' => false,
 				'context'      => 'normal',
@@ -61,7 +61,7 @@ class SP_WCS_Metaboxs {
 		SP_WCS::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'Category Slider for WooCommerce', 'woo-category-slider' ),
+				'title'        => __( 'Category Slider for WooCommerce', 'woo-category-slider-grid' ),
 				'post_type'    => 'sp_wcslider',
 				'show_restore' => false,
 				'context'      => 'normal',
@@ -106,7 +106,7 @@ class SP_WCS_Metaboxs {
 		SP_WCS::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'Shortcode Section', 'woo-category-slider' ),
+				'title'        => __( 'Shortcode Section', 'woo-category-slider-grid' ),
 				'post_type'    => 'sp_wcslider',
 				'show_restore' => false,
 				'theme'        => 'light',

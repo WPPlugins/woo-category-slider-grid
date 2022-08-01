@@ -18,7 +18,7 @@ class Woo_Category_Slider_Premium {
 	 * Add SubMenu Page
 	 */
 	public function premium_page() {
-		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'Category Slider for WooCommerce Premium', 'woo-category-slider' ), __( 'Premium', 'woo-category-slider' ), 'manage_options', 'wcsp_premium', array( $this, 'premium_page_callback' ) );
+		add_submenu_page( 'edit.php?post_type=sp_wcslider', __( 'Category Slider for WooCommerce Premium', 'woo-category-slider-grid' ), __( 'Premium', 'woo-category-slider-grid' ), 'manage_options', 'wcsp_premium', array( $this, 'premium_page_callback' ) );
 	}
 	/**
 	 * Happy users.
@@ -34,10 +34,10 @@ class Woo_Category_Slider_Premium {
 				'sslverify' => false,
 			);
 
-			$raw = wp_remote_retrieve_body( wp_remote_get( 'http://wptally.com/api/' . $username, $params ) );
+			$raw = wp_remote_retrieve_body( wp_remote_get( 'https://wptally.com/api/' . $username, $params ) );
 			$raw = json_decode( $raw, true );
 
-			if ( array_key_exists( 'error', $raw ) ) {
+			if ( is_array( $raw ) && array_key_exists( 'error', $raw ) ) {
 				$data = array(
 					'error' => $raw['error'],
 				);
@@ -46,7 +46,7 @@ class Woo_Category_Slider_Premium {
 			}
 		} else {
 			$data = array(
-				'error' => __( 'No data found!', 'woo-category-slider' ),
+				'error' => __( 'No data found!', 'woo-category-slider-grid' ),
 			);
 		}
 
@@ -68,7 +68,7 @@ class Woo_Category_Slider_Premium {
 				<div class="row">
 					<div class="sp-wcsp-col-xl-6">
 						<div class="sp-wcsp-banner-content">
-							<h2 class="sp-wcsp-font-30 main-color sp-wcsp-font-weight-500"><?php esc_html_e( 'Upgrade To WooCommerce Category Slider Pro', 'woo-category-slider' ); ?></h2>
+							<h2 class="sp-wcsp-font-30 main-color sp-wcsp-font-weight-500"><?php esc_html_e( 'Upgrade To WooCommerce Category Slider Pro', 'woo-category-slider-grid' ); ?></h2>
 							<p class="sp-wcsp-mt-25 text-color-2 line-height-20 sp-wcsp-font-weight-400">
 							<?php
 							esc_html_e(
@@ -101,11 +101,14 @@ class Woo_Category_Slider_Premium {
 					<div class="count-item">
 						<h3 class="sp-wcsp-font-24">
 						<?php
-						$plugin_data  = $this->happy_users();
-						$plugin_names = array_values( $plugin_data['plugins'] );
-
-						$active_installations = array_column( $plugin_names, 'installs', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/woo-category-slider-grid'] ) . '+';
+						$plugin_data = $this->happy_users();
+						if ( isset( $plugin_data['plugins'] ) ) {
+							$plugin_names         = array_values( $plugin_data['plugins'] );
+							$active_installations = array_column( $plugin_names, 'installs', 'url' );
+							echo esc_attr( $active_installations['http://wordpress.org/plugins/woo-category-slider-grid'] ) . '+';
+						} else {
+							echo '8000+';
+						}
 						?>
 						</h3>
 						<span class="sp-wcsp-font-weight-400">Active Installations</span>
@@ -113,8 +116,12 @@ class Woo_Category_Slider_Premium {
 					<div class="count-item">
 						<h3 class="sp-wcsp-font-24">
 						<?php
-						$active_installations = array_column( $plugin_names, 'downloads', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/woo-category-slider-grid'] );
+						if ( isset( $plugin_data['plugins'] ) ) {
+							$plugin_downloads = array_column( $plugin_names, 'downloads', 'url' );
+							echo esc_attr( $plugin_downloads['http://wordpress.org/plugins/woo-category-slider-grid'] );
+						} else {
+							echo '92000';
+						}
 						?>
 						</h3>
 						<span class="sp-wcsp-font-weight-400">all time downloads</span>
@@ -122,8 +129,12 @@ class Woo_Category_Slider_Premium {
 					<div class="count-item">
 						<h3 class="sp-wcsp-font-24">
 						<?php
-						$active_installations = array_column( $plugin_names, 'rating', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/woo-category-slider-grid'] ) . '/5';
+						if ( isset( $plugin_data['plugins'] ) ) {
+							$plugin_rating = array_column( $plugin_names, 'rating', 'url' );
+							echo esc_attr( $plugin_rating['http://wordpress.org/plugins/woo-category-slider-grid'] ) . '/5';
+						} else {
+							echo '4.9/5';
+						}
 						?>
 						</h3>
 						<span class="sp-wcsp-font-weight-400">user reviews</span>
@@ -320,10 +331,14 @@ class Woo_Category_Slider_Premium {
 							<h2 class="sp-wcsp-font-28">Join 
 							<?php
 							$install = 0;
-							foreach ( $plugin_names as &$plugin_name ) {
-								$install += $plugin_name['installs'];
+							if ( isset( $plugin_data['plugins'] ) ) {
+								foreach ( $plugin_names as &$plugin_name ) {
+									$install += $plugin_name['installs'];
+								}
+								echo esc_attr( $install + '15000' ) . '+';
+							} else {
+								echo '243000+';
 							}
-							echo esc_attr( $install + '15000' ) . '+';
 							?>
 							Happy Users in 160+ Countries </h2>
 							<p class="sp-wcsp-font-16 sp-wcsp-mt-25 sp-wcsp-line-height-22">98% of customers are happy with <b>ShapedPlugin's</b> products and support. <br>

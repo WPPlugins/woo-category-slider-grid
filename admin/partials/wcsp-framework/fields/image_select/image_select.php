@@ -70,7 +70,7 @@ if ( ! class_exists( 'SP_WCS_Field_image_select' ) ) {
 					$active        = ( in_array( $key, $value, true ) ) ? ' spf--active' : '';
 					$checked       = ( in_array( $key, $value, true ) ) ? ' checked' : '';
 					$pro_only      = isset( $option['pro_only'] ) ? ' disabled' : '';
-					$pro_only_text = isset( $option['pro_only'] ) ? '<strong class="wcs-pro-only">' . esc_html__( 'PRO', 'woo-category-slider' ) . '</strong>' : '';
+					$pro_only_text = isset( $option['pro_only'] ) ? '<strong class="wcs-pro-only">' . esc_html__( 'PRO', 'woo-category-slider-grid' ) . '</strong>' : '';
 					echo '<div class="spf--sibling spf--image' . esc_attr( $active ) . '">';
 					echo '<div class="spf--image-area">';
 					echo '<img src="' . esc_url( $option['image'] ) . '" alt="img-' . esc_attr( $num++ ) . '" />';

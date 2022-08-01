@@ -37,7 +37,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Woo Category Slider', 'woo-category-slider' );
+		return __( 'Woo Category Slider', 'woo-category-slider-grid' );
 	}
 
 	/**
@@ -96,7 +96,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			array(
-				'label' => __( 'Content', 'woo-category-slider' ),
+				'label' => __( 'Content', 'woo-category-slider-grid' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
 			)
 		);
@@ -104,7 +104,7 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'sp_woo_category_slider_pro_shortcode',
 			array(
-				'label'       => __( 'Woo Category Slider Shortcode(s)', 'woo-category-slider' ),
+				'label'       => __( 'Woo Category Slider Shortcode(s)', 'woo-category-slider-grid' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
 				'label_block' => true,
 				'default'     => '',

@@ -5,9 +5,9 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 WC requires at least: 4.5
-WC tested up to: 6.5.1
+WC tested up to: 6.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.8 - Jun 15, 2022 =
+* Updated: The language (.pot) file name.
+* Fix: The premium page warnings.
+* Fix: CLS issue of carousel layout.
 
 = 1.4.7 - May 16, 2022 =
 * Tested: WordPress 6.0 compatibility.
