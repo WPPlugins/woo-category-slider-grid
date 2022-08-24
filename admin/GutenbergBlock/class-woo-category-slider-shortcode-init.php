@@ -103,7 +103,11 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 			/**
 			 * Register block editor js file enqueue for backend.
 			 */
-			wp_register_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
+			$wcsp_options   = get_option( 'sp_wcsp_settings', true );
+			$dequeue_swiper = isset( $wcsp_options['wcsp_swiper_js'] ) ? $wcsp_options['wcsp_swiper_js'] : '';
+			if ( $dequeue_swiper ) {
+				wp_register_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
+			}
 			wp_register_script( 'sp-wcs-swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
 
 			wp_localize_script(

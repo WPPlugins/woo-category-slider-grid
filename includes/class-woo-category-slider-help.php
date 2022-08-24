@@ -62,7 +62,7 @@ class Woo_Category_Slider_Help {
 		<section class="sp-wcsp-help upgrade">
 			<div class="upgrade-area">
 				<div class="upgrade-img">
-				<img src="<?php echo SP_WCS_URL . 'admin/css/images/wcs-icon.svg'; ?>" alt="">
+				<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/wcs-icon.svg'; ?>" alt="">
 				</div>
 				<h2>Upgrade To WooCommerce Category Slider Pro</h2>
 				<p>Display by filtering your WooCommerce products categories atheistically in strategic position 
@@ -73,59 +73,59 @@ to your shop or site and boost sales magically!.</p>
 					<div class="row">
 						<div class="col-lg-6">
 							<ul class="upgrade-list">
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Super fast, powerful, and slick.
 							</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								3+ Layout presets (Slider, Grid, and Block).</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Multiple category Slider or Grid display on the same page.</li>
-<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Filter & display the list of categories you want.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Parent and First level child selection option.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt=""> Display specific categories with the child.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt=""> Exclude the categories which you don't want to display.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">Filter & display the list of categories you want.</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">Parent and First level child selection option.</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt=""> Display specific categories with the child.</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt=""> Exclude the categories which you don't want to display.</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Display child categories beside, below parent.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">Show child categories only.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">Show child categories only.</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Child categories product count.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt=""> Hide category without thumbnail.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt=""> Display category content (Category name, child, thumbnail, icon, counter, custom text, description, shop now button, etc.)</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt=""> Hide category without thumbnail.</li>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt=""> Display category content (Category name, child, thumbnail, icon, counter, custom text, description, shop now button, etc.)</li>
 							</ul>
 						</div>
 						<div class="col-lg-6">
 							<ul class="upgrade-list">								
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								5 Category content positions.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								900+ Google Fonts (typography, colors).</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								915+ Category flat icons library.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 
 								20+ Slider controls including ticker slider.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 
 								Multiple rows in the slider.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 
 								RTL & multilingual ready.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 
 								Multisite supported.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Show/hide every element.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Thumbnail custom size, 3 shapes, grayscale, zoom, box-shadow, padding, margin, etc.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Advanced settings and custom CSS options.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Page builders compatible.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Frequently updated and secured codebase.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt="">
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt="">
 								Exclusive top-notch support.</li>
-								<li><img src="<?php echo SP_WCS_URL . 'admin/css/images/checkmark.svg'; ?>" alt=""><span>
+								<li><img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/checkmark.svg'; ?>" alt=""><span>
 Not Happy? 100% No Questions Asked <a href="https://shapedplugin.com/refund-policy/" target="_blank">Refund Policy!</a></span></li>
 							</ul>
 						</div>
@@ -136,7 +136,7 @@ Not Happy? 100% No Questions Asked <a href="https://shapedplugin.com/refund-poli
 				<div class="upgrade-pro">
 					<div class="pro-content">
 						<div class="pro-icon">
-							<img src="<?php echo SP_WCS_URL . 'admin/css/images/wcs-pro.svg'; ?>" alt="">
+							<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/wcs-pro.svg'; ?>" alt="">
 						</div>
 						<div class="pro-text">
 							<h2>WooCommerce Category Slider Pro</h2>
@@ -161,7 +161,7 @@ Not Happy? 100% No Questions Asked <a href="https://shapedplugin.com/refund-poli
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/Eeva-Lamminen.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/Eeva-Lamminen.jpeg'; ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Eeva Lamminen</h3>
@@ -180,7 +180,7 @@ Not Happy? 100% No Questions Asked <a href="https://shapedplugin.com/refund-poli
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/Silperman.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/Silperman.jpeg'; ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Silperman</h3>

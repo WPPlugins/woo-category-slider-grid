@@ -11,10 +11,6 @@
 
 /**
  * The admin preview.
- *
- * @package    Woo_Category_Slider
- * @subpackage Woo_Category_Slider/admin
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Woo_Category_Slider_Preview {
 	/**

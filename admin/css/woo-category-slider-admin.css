@@ -13,7 +13,7 @@ img {
 .sp_wcsp_shortcode_generator .spf-wrapper {
     min-height: 200px;
     z-index: 999;
-    background-image: url(../img/preloader.gif);
+    background-image: url(../img/spinner.svg);
     background-repeat: no-repeat;
     background-color: #fff;
     background-position: center;

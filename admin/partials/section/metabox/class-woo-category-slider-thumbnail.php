@@ -94,6 +94,26 @@ class SP_WCS_Thumbnail {
 					),
 
 					array(
+						'id'         => 'wcsp_thumbnail_2x_size',
+						'class'      => 'pro_only_field',
+						'type'       => 'switcher',
+						'title'      => __( 'Load 2x Resolution Image in Retina Display' ),
+						'subtitle'   => __(
+							'You should upload 2x sized images to show in retina display.
+						',
+							'woo-category-slider-grid'
+						),
+						'text_on'    => __( 'ENABLED', 'woo-category-slider-grid' ),
+						'text_off'   => __( 'DISABLED', 'woo-category-slider-grid' ),
+						'text_width' => 96,
+						'default'    => false,
+						'dependency' => array(
+							'wcsp_thumbnail|wcsp_thumbnail_size',
+							'==|==',
+							'true|custom',
+						),
+					),
+					array(
 						'id'          => 'wcsp_cat_thumbnail_shape',
 
 						'class'       => 'wcsp_cat_content_position thumbnail_shape',

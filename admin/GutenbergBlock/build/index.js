@@ -207,6 +207,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+const {
+  serverSideRender: ServerSideRender
+} = wp;
 const el = _wordpress_element__WEBPACK_IMPORTED_MODULE_5__.createElement;
 /**
  * Register: Woo Category Slider Gutenberg Block.
@@ -325,7 +328,7 @@ const el = _wordpress_element__WEBPACK_IMPORTED_MODULE_5__.createElement;
       attributes: attributes,
       shortCodeList: shortCodeList,
       shortcodeUpdate: shortcodeUpdate
-    })))), (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_5__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ServerSideRender, {
+    })))), (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_5__.createElement)(ServerSideRender, {
       block: "woo-category-slider/shortcode",
       attributes: attributes
     }));

@@ -109,7 +109,6 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 		// Js file.
 
 		$wcsp_options = get_option( 'sp_wcsp_settings', true );
-
 		if ( $wcsp_options['wcsp_swiper_js'] ) {
 			wp_enqueue_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
 		}

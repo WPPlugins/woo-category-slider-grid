@@ -1,7 +1,4 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 /**
  * Custom import export by ShapedPlugin.
  *
@@ -11,6 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package Woo_category_Slider.
  * @subpackage Woo_Category_Slider/includes.
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 	/**
 	 * Custom import export.
@@ -21,7 +23,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 		 * Export
 		 *
 		 * @param  mixed $shortcode_ids Export woo-category-slider shortcode ids.
-		 * @return array
+		 * @return object
 		 */
 		public function export( $shortcode_ids ) {
 			$export = array();
@@ -97,7 +99,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 		 *
 		 * @param  mixed $shortcodes Import sliders shortcode array.
 		 * @throws \Exception Get error messages.
-		 * @return string
+		 * @return object
 		 */
 		public function import( $shortcodes ) {
 			$errors = array();

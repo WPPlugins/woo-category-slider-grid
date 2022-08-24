@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The file that defines the woo category slider post type.
  *
@@ -92,7 +91,6 @@ class Woo_Category_Slider_Post_Type {
 			)
 		);
 		// Base 64 encoded SVG image.
-
 		$_menu_icon = 'data:image/svg+xml;base64,' . base64_encode(
 			'<?xml version="1.0" encoding="utf-8"?>
 		<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 144 144" enable-background="new 0 0 144 144" xml:space="preserve">

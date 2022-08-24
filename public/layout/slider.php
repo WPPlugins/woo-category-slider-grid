@@ -20,7 +20,7 @@ if ( ( 'show' === $navigation || 'hide_mobile' === $navigation ) && 'slider' ===
 }
 
 // Slider Wrapper Starts.
-$output   .= '<div id="sp-wcsp-wrapper-' . $post_id . '" class="' . $wrapper_class . '">';
+$output .= '<div id="sp-wcsp-wrapper-' . $post_id . '" class="' . $wrapper_class . '">';
 
 
 $cat_count = 0;

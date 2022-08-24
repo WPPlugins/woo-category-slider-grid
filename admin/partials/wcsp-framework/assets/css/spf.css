@@ -5056,7 +5056,7 @@ Category Slider for WooCommerce Custom CSS.
 .wcsp-after-copy-text {
   top: 0px;
   opacity: 0;
-  z-index: 9999999;
+  z-index: 9999;
   position: fixed;
   width: 250px;
   left: 50%;

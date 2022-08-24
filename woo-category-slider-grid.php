@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.8
+ * Version:           1.4.9
  * Author:            ShapedPlugin
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -19,7 +19,7 @@
  * Requires at least: 5.0
  * Requires PHP: 5.6
  * WC requires at least: 4.5
- * WC tested up to: 6.5.1
+ * WC tested up to: 6.7.0
  */
 
 // If this file is called directly, abort.
@@ -35,11 +35,6 @@ if ( ! defined( 'WPINC' ) ) {
  *
  * Also maintains the unique identifier of this plugin as well as the current
  * version of the plugin.
- *
- * @since      1.0.0
- * @package    Woo_Category_Slider
- * @subpackage Woo_Category_Slider/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Woo_Category_Slider {
 
@@ -69,7 +64,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.8';
+	protected $version = '1.4.9';
 
 	/**
 	 * Holds class object
@@ -179,7 +174,6 @@ class Woo_Category_Slider {
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-premium.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-help.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-widget.php';
-		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-mcebutton.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-import-export.php';
 		require_once SP_WCS_PATH . 'admin/partials/wcsp-framework/classes/setup.class.php';
 		require_once SP_WCS_PATH . 'admin/partials/notices/review.php';

@@ -18,11 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Fired during plugin updates.
  *
  * This class defines all code necessary to run during the plugin's updates.
- *
- * @since      1.2.1
- * @package    Woo_Category_Slider
- * @subpackage Woo_Category_Slider/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Woo_Category_Slider_Updates {
 

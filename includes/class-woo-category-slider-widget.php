@@ -37,7 +37,7 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 	 * @param array $instance widget instance value.
 	 */
 	public function widget( $args, $instance ) {
-		extract( $args );
+		extract( $args ); //phpcs:ignore
 
 		$title        = apply_filters( 'widget_title', esc_attr( $instance['title'] ) );
 		$shortcode_id = isset( $instance['shortcode_id'] ) ? absint( $instance['shortcode_id'] ) : 0;
@@ -117,8 +117,9 @@ class Woo_Category_Slider_Widget extends WP_Widget {
 	private function shortcodes_list() {
 		$shortcodes = get_posts(
 			array(
-				'post_type'   => 'sp_wcslider',
-				'post_status' => 'publish',
+				'post_type'      => 'sp_wcslider',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1000,
 			)
 		);
 

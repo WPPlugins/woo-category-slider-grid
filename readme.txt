@@ -3,11 +3,11 @@ Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 6.0
+Tested up to: 6.0.1
 Requires PHP: 5.6
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 WC requires at least: 4.5
-WC tested up to: 6.6.0
+WC tested up to: 6.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,12 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.9 - Aug 01, 2022 =
+* Improved: SVG preloading icon has been added as a pre-loader image.
+* Fix: Deprecated warning of Gutenberg Block.
+* Fix: Dequeue option of Advanced Settings does not work along with the Elementor plugin
+* Removed: The TinyMCE button from the classic editor.
 
 = 1.4.8 - Jun 15, 2022 =
 * Updated: The language (.pot) file name.

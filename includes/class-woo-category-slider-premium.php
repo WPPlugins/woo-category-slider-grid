@@ -9,9 +9,9 @@
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
 
- /**
-  * Woo_Category_Slider_Premium class
-  */
+/**
+ * Woo_Category_Slider_Premium class
+ */
 class Woo_Category_Slider_Premium {
 
 	/**
@@ -86,7 +86,7 @@ class Woo_Category_Slider_Premium {
 					</div>
 					<div class="sp-wcsp-col-xl-6">
 						<div class="sp-wcsp-banner-img">
-							<img src="<?php echo SP_WCS_URL . 'admin/css/images/boost-sales-wcs.svg'; ?>" alt="">
+							<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/boost-sales-wcs.svg'; ?>" alt="">
 						</div>
 					</div>
 				</div>
@@ -152,7 +152,7 @@ class Woo_Category_Slider_Premium {
 					<h4 class="sp-wcsp-font-16 sp-wcsp-mt-10 sp-wcsp-font-weight-400">Learn why WooCommerce Category Slider Pro is the best Category Showcase plugin.</h4>
 				</div>
 				<div class="video-area text-center">
-					<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/learn-how-to-boost-sales.svg'; ?>" alt="">
+					<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/learn-how-to-boost-sales.svg'; ?>" alt="">
 					<div class="video-button">
 						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/qk_uEaYdIFo">
 							<span><i class="fa fa-play"></i></span>
@@ -174,7 +174,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/1.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/1.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Mobile Responsive & SEO Friendly</h3>
@@ -185,7 +185,7 @@ class Woo_Category_Slider_Premium {
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo SP_WCS_URL . 'admin/css/images/premium/wcs-icon.svg'; ?>
+								<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/wcs-icon.svg'; ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -198,7 +198,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo SP_WCS_URL . 'admin/css/images/premium/custom.svg'; ?>
+								<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/custom.svg'; ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -208,7 +208,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/easy.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/easy.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Easily Find Offered Categories</h3>
@@ -219,7 +219,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/specific.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/specific.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Display Specific Categories with Child</h3>
@@ -228,7 +228,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/child-cat.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/child-cat.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Display Child Categories</h3>
@@ -239,7 +239,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/slider-grid.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/slider-grid.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Create Unlimited Category Showcases</h3>
@@ -248,7 +248,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/layout.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/layout.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">3+ Layouts (Slider, Grid, and Block)</h3>
@@ -259,7 +259,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/typography.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/typography.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">950+ Google Fonts(Typography & Colors)</h3>
@@ -268,7 +268,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/slider-control.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/slider-control.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">20+ Slider Controls</h3>
@@ -279,7 +279,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/multisite.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/multisite.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">RTL, Multisite, and Multilingual Supported</h3>
@@ -289,7 +289,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/flat-icon.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/flat-icon.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">915+ Category Flat Icons</h3>
@@ -300,7 +300,7 @@ class Woo_Category_Slider_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/page-bilder.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/page-bilder.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Page Builders & Countless Theme Compatibility</h3>
@@ -309,7 +309,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/premium/support.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/premium/support.svg'; ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-wcsp-font-18 sp-wcsp-font-weight-600">Fast Support and Regular Updates</h3>
@@ -363,7 +363,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/Eeva-Lamminen.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/Eeva-Lamminen.jpeg'; ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Eeva Lamminen</h3>
@@ -382,7 +382,7 @@ class Woo_Category_Slider_Premium {
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_WCS_URL . 'admin/css/images/Silperman.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_WCS_URL ) . 'admin/css/images/Silperman.jpeg'; ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Silperman</h3>

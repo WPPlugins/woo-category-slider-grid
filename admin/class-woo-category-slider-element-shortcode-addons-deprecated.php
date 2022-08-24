@@ -1,11 +1,14 @@
 <?php
-
 /**
  * Elementor shortcode block.
  *
  * @since      1.4.4
  * @package     Woo_Category_Slider
  * @subpackage  Woo_Category_Slider/admin
+ */
+
+/**
+ * Woo_Category_Slider_Free_Element_Shortcode_Addons_Deprecated
  */
 class Woo_Category_Slider_Free_Element_Shortcode_Addons_Deprecated {
 	/**
