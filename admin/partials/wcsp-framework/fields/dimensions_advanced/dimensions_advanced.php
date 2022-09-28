@@ -143,7 +143,7 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 					echo '<option value="' . esc_attr( $style_prop ) . '"' . esc_attr( $selected ) . '>' . esc_html( $style_prop ) . '</option>';
 				}
 				echo '</select>';
-				echo $args['unit'] ? '<span style=" background-color: #d4d4d4;padding: 2px 4px;font-size: 8px;border-radius: 2px;height: 11px;line-height: 30px;opacity: .7;margin-left: 5px">PRO</span>' : '';
+				echo $args['unit'] ? '<span style=" background-color: #d4d4d4;padding: 2px 5px;font-size: 8px;border-radius: 2px;height: 11px;line-height: 13px;opacity: .7;margin-left: 5px;margin-top: 7px;">PRO</span>' : '';
 				echo '</div>';
 			}
 

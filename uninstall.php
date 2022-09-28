@@ -61,8 +61,8 @@ function sp_wcsp_delete_plugin_data() {
 
 // Load WCS file.
 require plugin_dir_path( __FILE__ ) . '/woo-category-slider-grid.php';
-$wcsp_options = get_option( 'sp_wcsp_settings' );
-$wcsp_plugin_data = $wcsp_options['wcsp_delete_all_data'];
+$wcsp_options     = get_option( 'sp_wcsp_settings' );
+$wcsp_plugin_data = isset( $wcsp_options['wcsp_delete_all_data'] ) ? $wcsp_options['wcsp_delete_all_data'] : false;
 
 if ( $wcsp_plugin_data ) {
 	sp_wcsp_delete_plugin_data();

@@ -186,11 +186,9 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 			$post_id        = $attributes['shortcode'];
 			$shortcode_meta = get_post_meta( $attributes['shortcode'], 'sp_wcsp_shortcode_options', true );
 			$wcsp_options   = get_option( 'sp_wcsp_settings', true );
+			$dynamic_style  = '';
 			include SP_WCS_PATH . '/public/dynamic-style.php';
-
-			$dynamic_style   = '';
 			$wcsp_custom_css = $wcsp_options['wcsp_custom_css'];
-
 			if ( ! empty( $wcsp_custom_css ) ) {
 				$dynamic_style .= $wcsp_custom_css;
 			}

@@ -424,184 +424,6 @@
   };
 
   //
-  // Field: accordion
-  //
-  $.fn.spf_field_accordion = function () {
-    return this.each(function () {
-
-      var $titles = $(this).find('.spf-accordion-title');
-
-      $titles.on('click', function () {
-
-        var $title = $(this),
-          $icon = $title.find('.spf-accordion-icon'),
-          $content = $title.next();
-
-        if ($icon.hasClass('fa-angle-right')) {
-          $icon.removeClass('fa-angle-right').addClass('fa-angle-down');
-        } else {
-          $icon.removeClass('fa-angle-down').addClass('fa-angle-right');
-        }
-
-        if (!$content.data('opened')) {
-
-          $content.spf_reload_script();
-          $content.data('opened', true);
-
-        }
-
-        $content.toggleClass('spf-accordion-open');
-
-      });
-
-    });
-  };
-
-  //
-  // Field: backup
-  //
-  $.fn.spf_field_backup = function () {
-    return this.each(function () {
-
-      if (window.wp.customize === undefined) { return; }
-
-      var base = this,
-        $this = $(this),
-        $body = $('body'),
-        $import = $this.find('.spf-import'),
-        $reset = $this.find('.spf-reset');
-
-      base.notification = function (message_text) {
-
-        if (wp.customize.notifications && wp.customize.OverlayNotification) {
-
-          // clear if there is any saved data.
-          if (!wp.customize.state('saved').get()) {
-            wp.customize.state('changesetStatus').set('trash');
-            wp.customize.each(function (setting) { setting._dirty = false; });
-            wp.customize.state('saved').set(true);
-          }
-
-          // then show a notification overlay
-          wp.customize.notifications.add(new wp.customize.OverlayNotification('spf_field_backup_notification', {
-            type: 'info',
-            message: message_text,
-            loading: true
-          }));
-
-        }
-
-      };
-
-      $reset.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (SP_WCS.vars.is_confirm) {
-
-          base.notification(window.spf_vars.i18n.reset_notification);
-
-          window.wp.ajax.post('spf-reset', {
-            unique: $reset.data('unique'),
-            nonce: $reset.data('nonce')
-          })
-            .done(function (response) {
-              window.location.reload(true);
-            })
-            .fail(function (response) {
-              alert(response.error);
-              wp.customize.notifications.remove('spf_field_backup_notification');
-            });
-
-        }
-
-      });
-
-      $import.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (SP_WCS.vars.is_confirm) {
-
-          base.notification(window.spf_vars.i18n.import_notification);
-
-          window.wp.ajax.post('spf-import', {
-            unique: $import.data('unique'),
-            nonce: $import.data('nonce'),
-            import_data: $this.find('.spf-import-data').val()
-          }).done(function (response) {
-            window.location.reload(true);
-          }).fail(function (response) {
-            alert(response.error);
-            wp.customize.notifications.remove('spf_field_backup_notification');
-          });
-
-        }
-
-      });
-
-    });
-  };
-
-  //
-  // Field: background
-  //
-  $.fn.spf_field_background = function () {
-    return this.each(function () {
-      $(this).find('.spf--media').spf_reload_script();
-
-      //
-      //
-      // Preview
-      var $this = $(this);
-      var $preview_block = $this.find('.spf--block-preview');
-
-      if ($preview_block.length) {
-
-        var $preview = $this.find('.spf--preview');
-
-        // Set preview styles on change
-        $this.on('change', SP_WCS.helper.debounce(function (event) {
-
-          $preview_block.removeClass('hidden');
-
-          var $this = $(this),
-            background_color = $this.find('.spf-fieldset .spf--block:nth-child(1n) label input').val(),
-            background_grd_color = $this.find('.spf-fieldset .spf--block:nth-child(2n) label input').val(),
-            background_grd_direction = $this.find('.spf-fieldset .spf--gradient select').val(),
-            background_image = $this.find('.spf--media input').val(),
-            background_position = $this.find('.spf-fieldset .spf--block:nth-child(7n) select').val(),
-            background_repeat = $this.find('.spf-fieldset .spf--block:nth-child(8n) select').val(),
-            background_attachment = $this.find('.spf-fieldset .spf--block:nth-child(9n) select').val(),
-            background_size = $this.find('.spf-fieldset .spf--block:nth-child(10n) select').val();
-
-          var properties = {};
-
-          if (background_color) { properties.backgroundColor = background_color; }
-          if (background_grd_direction) { properties.backgroundImage = 'linear-gradient(' + background_grd_direction + ', ' + background_color + ', ' + background_grd_color + ')' }
-          if (background_image) {
-            if (background_image) { properties.backgroundImage = 'url(' + background_image + ')' }
-            if (background_repeat) { properties.backgroundRepeat = background_repeat; }
-            if (background_position) { properties.backgroundPosition = background_position; }
-            if (background_attachment) { properties.backgroundAttachment = background_attachment; }
-            if (background_size) { properties.backgroundSize = background_size; }
-          }
-          $preview.removeAttr('style');
-          $preview.css(properties);
-
-        }, 100));
-
-        if (!$preview_block.hasClass('hidden')) {
-          $this.trigger('change');
-        }
-
-      }
-
-
-    });
-  };
-
-  //
   // Field: code_editor
   //
   $.fn.spf_field_code_editor = function () {
@@ -658,777 +480,6 @@
   };
 
   //
-  // Field: date
-  //
-  $.fn.spf_field_date = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $inputs = $this.find('input'),
-        settings = $this.find('.spf-date-settings').data('settings'),
-        wrapper = '<div class="spf-datepicker-wrapper"></div>',
-        $datepicker;
-
-      var defaults = {
-        showAnim: '',
-        beforeShow: function (input, inst) {
-          $(inst.dpDiv).addClass('spf-datepicker-wrapper');
-        },
-        onClose: function (input, inst) {
-          $(inst.dpDiv).removeClass('spf-datepicker-wrapper');
-        },
-      };
-
-      settings = $.extend({}, settings, defaults);
-
-      if ($inputs.length === 2) {
-
-        settings = $.extend({}, settings, {
-          onSelect: function (selectedDate) {
-
-            var $this = $(this),
-              $from = $inputs.first(),
-              option = ($inputs.first().attr('id') === $(this).attr('id')) ? 'minDate' : 'maxDate',
-              date = $.datepicker.parseDate(settings.dateFormat, selectedDate);
-
-            $inputs.not(this).datepicker('option', option, date);
-
-          }
-        });
-
-      }
-
-      $inputs.each(function () {
-
-        var $input = $(this);
-
-        if ($input.hasClass('hasDatepicker')) {
-          $input.removeAttr('id').removeClass('hasDatepicker');
-        }
-
-        $input.datepicker(settings);
-
-      });
-
-    });
-  };
-
-  //
-  // Field: fieldset
-  //
-  $.fn.spf_field_fieldset = function () {
-    return this.each(function () {
-      $(this).find('.spf-fieldset-content').spf_reload_script();
-    });
-  };
-
-  //
-  // Field: gallery
-  //
-  $.fn.spf_field_gallery = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $edit = $this.find('.spf-edit-gallery'),
-        $clear = $this.find('.spf-clear-gallery'),
-        $list = $this.find('ul.sp-gallery-images'),
-        $input = $this.find('input'),
-        $img = $this.find('img'),
-        wp_media_frame;
-
-      $this.on('click', '.spf-button, .spf-edit-gallery', function (e) {
-
-        var $el = $(this),
-          ids = $input.val(),
-          what = ($el.hasClass('spf-edit-gallery')) ? 'edit' : 'add',
-          state = (what === 'add' && !ids.length) ? 'gallery' : 'gallery-edit';
-
-        e.preventDefault();
-
-        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) { return; }
-
-        // Open media with state
-        if (state === 'gallery') {
-
-          wp_media_frame = window.wp.media({
-            library: {
-              type: 'image'
-            },
-            frame: 'post',
-            state: 'gallery',
-            multiple: true
-          });
-
-          wp_media_frame.open();
-
-        } else {
-
-          wp_media_frame = window.wp.media.gallery.edit('[gallery ids="' + ids + '"]');
-
-          if (what === 'add') {
-            wp_media_frame.setState('gallery-library');
-          }
-
-        }
-
-        // Media Update
-        wp_media_frame.on('update', function (selection) {
-
-          $list.empty();
-
-          var selectedIds = selection.models.map(function (attachment) {
-
-            var item = attachment.toJSON();
-            var thumb = (typeof item.sizes.thumbnail !== 'undefined') ? item.sizes.thumbnail.url : item.url;
-
-            $list.append('<li><img src="' + thumb + '"></li>');
-
-            return item.id;
-
-          });
-
-          $input.val(selectedIds.join(',')).trigger('change');
-          $clear.removeClass('hidden');
-          $edit.removeClass('hidden');
-
-        });
-
-      });
-
-      $clear.on('click', function (e) {
-        e.preventDefault();
-        $list.empty();
-        $input.val('').trigger('change');
-        $clear.addClass('hidden');
-        $edit.addClass('hidden');
-      });
-
-    });
-
-  };
-
-  //
-  // Field: group
-  //
-  $.fn.spf_field_group = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $fieldset = $this.children('.spf-fieldset'),
-        $group = $fieldset.length ? $fieldset : $this,
-        $wrapper = $group.children('.spf-cloneable-wrapper'),
-        $hidden = $group.children('.spf-cloneable-hidden'),
-        $max = $group.children('.spf-cloneable-max'),
-        $min = $group.children('.spf-cloneable-min'),
-        field_id = $wrapper.data('field-id'),
-        unique_id = $wrapper.data('unique-id'),
-        is_number = Boolean(Number($wrapper.data('title-number'))),
-        max = parseInt($wrapper.data('max')),
-        min = parseInt($wrapper.data('min'));
-
-      // clear accordion arrows if multi-instance
-      if ($wrapper.hasClass('ui-accordion')) {
-        $wrapper.find('.ui-accordion-header-icon').remove();
-      }
-
-      var update_title_numbers = function ($selector) {
-        $selector.find('.spf-cloneable-title-number').each(function (index) {
-          $(this).html(($(this).closest('.spf-cloneable-item').index() + 1) + '.');
-        });
-      };
-
-      $wrapper.accordion({
-        header: '> .spf-cloneable-item > .spf-cloneable-title',
-        collapsible: true,
-        active: false,
-        animate: false,
-        heightStyle: 'content',
-        icons: {
-          'header': 'spf-cloneable-header-icon fa fa-angle-right',
-          'activeHeader': 'spf-cloneable-header-icon fa fa-angle-down'
-        },
-        activate: function (event, ui) {
-
-          var $panel = ui.newPanel;
-          var $header = ui.newHeader;
-
-          if ($panel.length && !$panel.data('opened')) {
-
-            var $fields = $panel.children();
-            var $first = $fields.first().find(':input').first();
-            var $title = $header.find('.spf-cloneable-value');
-
-            $first.on('keyup', function (event) {
-              $title.text($first.val());
-            });
-
-            $panel.spf_reload_script();
-            $panel.data('opened', true);
-            $panel.data('retry', false);
-
-          } else if ($panel.data('retry')) {
-
-            $panel.spf_reload_script_retry();
-            $panel.data('retry', false);
-
-          }
-
-        }
-      });
-
-      $wrapper.sortable({
-        axis: 'y',
-        handle: '.spf-cloneable-title,.spf-cloneable-sort',
-        helper: 'original',
-        cursor: 'move',
-        placeholder: 'widget-placeholder',
-        start: function (event, ui) {
-
-          $wrapper.accordion({ active: false });
-          $wrapper.sortable('refreshPositions');
-          ui.item.children('.spf-cloneable-content').data('retry', true);
-
-        },
-        update: function (event, ui) {
-
-          SP_WCS.helper.name_nested_replace($wrapper.children('.spf-cloneable-item'), field_id);
-          $wrapper.spf_customizer_refresh();
-
-          if (is_number) {
-            update_title_numbers($wrapper);
-          }
-
-        },
-      });
-
-      $group.children('.spf-cloneable-add').on('click', function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.spf-cloneable-item').length;
-
-        $min.hide();
-
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
-
-        var new_field_id = unique_id + field_id + '[' + count + ']';
-
-        var $cloned_item = $hidden.spf_clone(true);
-
-        $cloned_item.removeClass('spf-cloneable-hidden');
-
-        $cloned_item.find(':input').each(function () {
-          this.name = new_field_id + this.name.replace((this.name.startsWith('_nonce') ? '_nonce' : unique_id), '');
-        });
-
-        $cloned_item.find('.spf-data-wrapper').each(function () {
-          $(this).attr('data-unique-id', new_field_id);
-        });
-
-        $wrapper.append($cloned_item);
-        $wrapper.accordion('refresh');
-        $wrapper.accordion({ active: count });
-        $wrapper.spf_customizer_refresh();
-        $wrapper.spf_customizer_listen({ closest: true });
-
-        if (is_number) {
-          update_title_numbers($wrapper);
-        }
-
-      });
-
-      var event_clone = function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.spf-cloneable-item').length;
-
-        $min.hide();
-
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
-
-        var $this = $(this),
-          $parent = $this.parent().parent(),
-          $cloned_helper = $parent.children('.spf-cloneable-helper').spf_clone(true),
-          $cloned_title = $parent.children('.spf-cloneable-title').spf_clone(),
-          $cloned_content = $parent.children('.spf-cloneable-content').spf_clone(),
-          cloned_regex = new RegExp('(' + SP_WCS.helper.preg_quote(field_id) + ')\\[(\\d+)\\]', 'g');
-
-        $cloned_content.find('.spf-data-wrapper').each(function () {
-          var $this = $(this);
-          $this.attr('data-unique-id', $this.attr('data-unique-id').replace(cloned_regex, field_id + '[' + ($parent.index() + 1) + ']'));
-        });
-
-        var $cloned = $('<div class="spf-cloneable-item" />');
-
-        $cloned.append($cloned_helper);
-        $cloned.append($cloned_title);
-        $cloned.append($cloned_content);
-
-        $wrapper.children().eq($parent.index()).after($cloned);
-
-        SP_WCS.helper.name_nested_replace($wrapper.children('.spf-cloneable-item'), field_id);
-
-        $wrapper.accordion('refresh');
-        $wrapper.spf_customizer_refresh();
-        $wrapper.spf_customizer_listen({ closest: true });
-
-        if (is_number) {
-          update_title_numbers($wrapper);
-        }
-
-      };
-
-      $wrapper.children('.spf-cloneable-item').children('.spf-cloneable-helper').on('click', '.spf-cloneable-clone', event_clone);
-      $group.children('.spf-cloneable-hidden').children('.spf-cloneable-helper').on('click', '.spf-cloneable-clone', event_clone);
-
-      var event_remove = function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.spf-cloneable-item').length;
-
-        $max.hide();
-        $min.hide();
-
-        if (min && (count - 1) < min) {
-          $min.show();
-          return;
-        }
-
-        $(this).closest('.spf-cloneable-item').remove();
-
-        SP_WCS.helper.name_nested_replace($wrapper.children('.spf-cloneable-item'), field_id);
-
-        $wrapper.spf_customizer_refresh();
-
-        if (is_number) {
-          update_title_numbers($wrapper);
-        }
-
-      };
-
-      $wrapper.children('.spf-cloneable-item').children('.spf-cloneable-helper').on('click', '.spf-cloneable-remove', event_remove);
-      $group.children('.spf-cloneable-hidden').children('.spf-cloneable-helper').on('click', '.spf-cloneable-remove', event_remove);
-
-    });
-  };
-
-  //
-  // Field: icon
-  //
-  $.fn.spf_field_icon = function () {
-    return this.each(function () {
-
-      var $this = $(this);
-
-      $this.on('click', '.spf-icon-add', function (e) {
-
-        e.preventDefault();
-
-        var $button = $(this);
-        var $modal = $('#spf-modal-icon');
-
-        $modal.show();
-
-        SP_WCS.vars.$icon_target = $this;
-
-        if (!SP_WCS.vars.icon_modal_loaded) {
-
-          $modal.find('.spf-modal-loading').show();
-
-          window.wp.ajax.post('spf-get-icons', { nonce: $button.data('nonce') }).done(function (response) {
-
-            $modal.find('.spf-modal-loading').hide();
-
-            SP_WCS.vars.icon_modal_loaded = true;
-
-            var $load = $modal.find('.spf-modal-load').html(response.content);
-
-            $load.on('click', 'a', function (e) {
-
-              e.preventDefault();
-
-              var icon = $(this).data('spf-icon');
-
-              SP_WCS.vars.$icon_target.find('i').removeAttr('class').addClass(icon);
-              SP_WCS.vars.$icon_target.find('input').val(icon).trigger('change');
-              SP_WCS.vars.$icon_target.find('.spf-icon-preview').removeClass('hidden');
-              SP_WCS.vars.$icon_target.find('.spf-icon-remove').removeClass('hidden');
-
-              $modal.hide();
-
-            });
-
-            $modal.on('change keyup', '.spf-icon-search', function () {
-
-              var value = $(this).val(),
-                $icons = $load.find('a');
-
-              $icons.each(function () {
-
-                var $elem = $(this);
-
-                if ($elem.data('spf-icon').search(new RegExp(value, 'i')) < 0) {
-                  $elem.hide();
-                } else {
-                  $elem.show();
-                }
-
-              });
-
-            });
-
-            $modal.on('click', '.spf-modal-close, .spf-modal-overlay', function () {
-
-              $modal.hide();
-
-            });
-
-          });
-
-        }
-
-      });
-
-      $this.on('click', '.spf-icon-remove', function (e) {
-
-        e.preventDefault();
-
-        $this.find('.spf-icon-preview').addClass('hidden');
-        $this.find('input').val('').trigger('change');
-        $(this).addClass('hidden');
-
-      });
-
-    });
-  };
-
-  //
-  // Field: media
-  //
-  $.fn.spf_field_media = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $upload_button = $this.find('.spf--button'),
-        $remove_button = $this.find('.spf--remove'),
-        $library = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
-        wp_media_frame;
-
-      $upload_button.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) {
-          return;
-        }
-
-        if (wp_media_frame) {
-          wp_media_frame.open();
-          return;
-        }
-
-        wp_media_frame = window.wp.media({
-          library: {
-            type: $library
-          }
-        });
-
-        wp_media_frame.on('select', function () {
-
-          var thumbnail;
-          var attributes = wp_media_frame.state().get('selection').first().attributes;
-          var preview_size = $upload_button.data('preview-size') || 'thumbnail';
-
-          $this.find('.spf--url').val(attributes.url);
-          $this.find('.spf--id').val(attributes.id);
-          $this.find('.spf--width').val(attributes.width);
-          $this.find('.spf--height').val(attributes.height);
-          $this.find('.spf--alt').val(attributes.alt);
-          $this.find('.spf--title').val(attributes.title);
-          $this.find('.spf--description').val(attributes.description);
-
-          if (typeof attributes.sizes !== 'undefined' && typeof attributes.sizes.thumbnail !== 'undefined' && preview_size === 'thumbnail') {
-            thumbnail = attributes.sizes.thumbnail.url;
-          } else if (typeof attributes.sizes !== 'undefined' && typeof attributes.sizes.full !== 'undefined') {
-            thumbnail = attributes.sizes.full.url;
-          } else {
-            thumbnail = attributes.icon;
-          }
-
-          $remove_button.removeClass('hidden');
-          $this.find('.spf--preview').removeClass('hidden');
-          $this.find('.spf--src').attr('src', thumbnail);
-          $this.find('.spf--thumbnail').val(thumbnail).trigger('change');
-
-        });
-
-        wp_media_frame.open();
-
-      });
-
-      $remove_button.on('click', function (e) {
-        e.preventDefault();
-        $remove_button.addClass('hidden');
-        $this.find('.spf--preview').addClass('hidden');
-        $this.find('input').val('');
-        $this.find('.spf--thumbnail').trigger('change');
-      });
-
-    });
-
-  };
-
-  //
-  // Field: repeater
-  //
-  $.fn.spf_field_repeater = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $fieldset = $this.children('.spf-fieldset'),
-        $repeater = $fieldset.length ? $fieldset : $this,
-        $wrapper = $repeater.children('.spf-repeater-wrapper'),
-        $hidden = $repeater.children('.spf-repeater-hidden'),
-        $max = $repeater.children('.spf-repeater-max'),
-        $min = $repeater.children('.spf-repeater-min'),
-        field_id = $wrapper.data('field-id'),
-        unique_id = $wrapper.data('unique-id'),
-        max = parseInt($wrapper.data('max')),
-        min = parseInt($wrapper.data('min'));
-
-
-      $wrapper.children('.spf-repeater-item').children('.spf-repeater-content').spf_reload_script();
-
-      $wrapper.sortable({
-        axis: 'y',
-        handle: '.spf-repeater-sort',
-        helper: 'original',
-        cursor: 'move',
-        placeholder: 'widget-placeholder',
-        update: function (event, ui) {
-
-          SP_WCS.helper.name_nested_replace($wrapper.children('.spf-repeater-item'), field_id);
-          $wrapper.spf_customizer_refresh();
-          ui.item.spf_reload_script_retry();
-
-        }
-      });
-
-      $repeater.children('.spf-repeater-add').on('click', function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.spf-repeater-item').length;
-
-        $min.hide();
-
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
-
-        var new_field_id = unique_id + field_id + '[' + count + ']';
-
-        var $cloned_item = $hidden.spf_clone(true);
-
-        $cloned_item.removeClass('spf-repeater-hidden');
-
-        $cloned_item.find(':input').each(function () {
-          this.name = new_field_id + this.name.replace((this.name.startsWith('_nonce') ? '_nonce' : unique_id), '');
-        });
-
-        $cloned_item.find('.spf-data-wrapper').each(function () {
-          $(this).attr('data-unique-id', new_field_id);
-        });
-
-        $wrapper.append($cloned_item);
-        $cloned_item.children('.spf-repeater-content').spf_reload_script();
-        $wrapper.spf_customizer_refresh();
-        $wrapper.spf_customizer_listen({ closest: true });
-
-      });
-
-      var event_clone = function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.spf-repeater-item').length;
-
-        $min.hide();
-
-        if (max && (count + 1) > max) {
-          $max.show();
-          return;
-        }
-
-        var $this = $(this),
-          $parent = $this.parent().parent().parent(),
-          $cloned_content = $parent.children('.spf-repeater-content').spf_clone(),
-          $cloned_helper = $parent.children('.spf-repeater-helper').spf_clone(true),
-          cloned_regex = new RegExp('(' + SP_WCS.helper.preg_quote(field_id) + ')\\[(\\d+)\\]', 'g');
-
-        $cloned_content.find('.spf-data-wrapper').each(function () {
-          var $this = $(this);
-          $this.attr('data-unique-id', $this.attr('data-unique-id').replace(cloned_regex, field_id + '[' + ($parent.index() + 1) + ']'));
-        });
-
-        var $cloned = $('<div class="spf-repeater-item" />');
-
-        $cloned.append($cloned_content);
-        $cloned.append($cloned_helper);
-
-        $wrapper.children().eq($parent.index()).after($cloned);
-
-        $cloned.children('.spf-repeater-content').spf_reload_script();
-
-        SP_WCS.helper.name_nested_replace($wrapper.children('.spf-repeater-item'), field_id);
-
-        $wrapper.spf_customizer_refresh();
-        $wrapper.spf_customizer_listen({ closest: true });
-
-      };
-
-      $wrapper.children('.spf-repeater-item').children('.spf-repeater-helper').on('click', '.spf-repeater-clone', event_clone);
-      $repeater.children('.spf-repeater-hidden').children('.spf-repeater-helper').on('click', '.spf-repeater-clone', event_clone);
-
-      var event_remove = function (e) {
-
-        e.preventDefault();
-
-        var count = $wrapper.children('.spf-repeater-item').length;
-
-        $max.hide();
-        $min.hide();
-
-        if (min && (count - 1) < min) {
-          $min.show();
-          return;
-        }
-
-        $(this).closest('.spf-repeater-item').remove();
-
-        SP_WCS.helper.name_nested_replace($wrapper.children('.spf-repeater-item'), field_id);
-
-        $wrapper.spf_customizer_refresh();
-
-      };
-
-      $wrapper.children('.spf-repeater-item').children('.spf-repeater-helper').on('click', '.spf-repeater-remove', event_remove);
-      $repeater.children('.spf-repeater-hidden').children('.spf-repeater-helper').on('click', '.spf-repeater-remove', event_remove);
-
-    });
-  };
-
-  //
-  // Field: slider
-  //
-  $.fn.spf_field_slider = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $input = $this.find('input'),
-        $slider = $this.find('.spf-slider-ui'),
-        data = $input.data(),
-        value = $input.val() || 0;
-
-      if ($slider.hasClass('ui-slider')) {
-        $slider.empty();
-      }
-
-      $slider.slider({
-        range: 'min',
-        value: value,
-        min: data.min,
-        max: data.max,
-        step: data.step,
-        slide: function (e, o) {
-          $input.val(o.value).trigger('change');
-        }
-      });
-
-      $input.keyup(function () {
-        $slider.slider('value', $input.val());
-      });
-
-    });
-  };
-
-  //
-  // Field: sortable
-  //
-  $.fn.spf_field_sortable = function () {
-    return this.each(function () {
-
-      var $sortable = $(this).find('.spf--sortable');
-
-      $sortable.sortable({
-        axis: 'y',
-        helper: 'original',
-        cursor: 'move',
-        placeholder: 'widget-placeholder',
-        update: function (event, ui) {
-          $sortable.spf_customizer_refresh();
-        }
-      });
-
-      $sortable.find('.spf--sortable-content').spf_reload_script();
-
-    });
-  };
-
-  //
-  // Field: sorter
-  //
-  $.fn.spf_field_sorter = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $enabled = $this.find('.spf-enabled'),
-        $has_disabled = $this.find('.spf-disabled'),
-        $disabled = ($has_disabled.length) ? $has_disabled : false;
-
-      $enabled.sortable({
-        connectWith: $disabled,
-        placeholder: 'ui-sortable-placeholder',
-        update: function (event, ui) {
-
-          var $el = ui.item.find('input');
-
-          if (ui.item.parent().hasClass('spf-enabled')) {
-            $el.attr('name', $el.attr('name').replace('disabled', 'enabled'));
-          } else {
-            $el.attr('name', $el.attr('name').replace('enabled', 'disabled'));
-          }
-
-          $this.spf_customizer_refresh();
-
-        }
-      });
-
-      if ($disabled) {
-
-        $disabled.sortable({
-          connectWith: $enabled,
-          placeholder: 'ui-sortable-placeholder',
-          update: function (event, ui) {
-            $this.spf_customizer_refresh();
-          }
-        });
-
-      }
-
-    });
-  };
-
-  //
   // Field: spinner
   //
   $.fn.spf_field_spinner = function () {
@@ -1476,35 +527,6 @@
         }
 
         $input.val(value).trigger('change');
-
-      });
-
-    });
-  };
-
-  //
-  // Field: tabbed
-  //
-  $.fn.spf_field_tabbed = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $links = $this.find('.spf-tabbed-nav a'),
-        $sections = $this.find('.spf-tabbed-section');
-
-      $sections.eq(0).spf_reload_script();
-
-      $links.on('click', function (e) {
-
-        e.preventDefault();
-
-        var $link = $(this),
-          index = $link.index(),
-          $section = $sections.eq(index);
-
-        $link.addClass('spf-tabbed-active').siblings().removeClass('spf-tabbed-active');
-        $section.spf_reload_script();
-        $section.removeClass('hidden').siblings().addClass('hidden');
 
       });
 
@@ -1926,63 +948,6 @@
       base.init();
 
     });
-  };
-
-  //
-  // Field: upload
-  //
-  $.fn.spf_field_upload = function () {
-    return this.each(function () {
-
-      var $this = $(this),
-        $input = $this.find('input'),
-        $upload_button = $this.find('.spf--button'),
-        $remove_button = $this.find('.spf--remove'),
-        $library = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
-        wp_media_frame;
-
-      $input.on('change', function (e) {
-        if ($input.val()) {
-          $remove_button.removeClass('hidden');
-        } else {
-          $remove_button.addClass('hidden');
-        }
-      });
-
-      $upload_button.on('click', function (e) {
-
-        e.preventDefault();
-
-        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) {
-          return;
-        }
-
-        if (wp_media_frame) {
-          wp_media_frame.open();
-          return;
-        }
-
-        wp_media_frame = window.wp.media({
-          library: {
-            type: $library
-          },
-        });
-
-        wp_media_frame.on('select', function () {
-          $input.val(wp_media_frame.state().get('selection').first().attributes.url).trigger('change');
-        });
-
-        wp_media_frame.open();
-
-      });
-
-      $remove_button.on('click', function (e) {
-        e.preventDefault();
-        $input.val('').trigger('change');
-      });
-
-    });
-
   };
 
   //
@@ -2457,98 +1422,6 @@
     });
   };
 
-  //
-  // Field: wp_editor
-  //
-  $.fn.spf_field_wp_editor = function () {
-    return this.each(function () {
-
-      if (typeof window.wp.editor === 'undefined' || typeof window.tinyMCEPreInit === 'undefined' || typeof window.tinyMCEPreInit.mceInit.spf_wp_editor === 'undefined') {
-        return;
-      }
-
-      var $this = $(this),
-        $editor = $this.find('.spf-wp-editor'),
-        $textarea = $this.find('textarea');
-
-      // If there is wp-editor remove it for avoid dupliated wp-editor conflicts.
-      var $has_wp_editor = $this.find('.wp-editor-wrap').length || $this.find('.mce-container').length;
-
-      if ($has_wp_editor) {
-        $editor.empty();
-        $editor.append($textarea);
-        $textarea.css('display', '');
-      }
-
-      // Generate a unique id
-      var uid = SP_WCS.helper.uid('spf-editor-');
-
-      $textarea.attr('id', uid);
-
-      // Get default editor settings
-      var default_editor_settings = {
-        tinymce: window.tinyMCEPreInit.mceInit.spf_wp_editor,
-        quicktags: window.tinyMCEPreInit.qtInit.spf_wp_editor
-      };
-
-      // Get default editor settings
-      var field_editor_settings = $editor.data('editor-settings');
-
-      // Add on change event handle
-      var editor_on_change = function (editor) {
-        editor.on('change', SP_WCS.helper.debounce(function () {
-          editor.save();
-          $textarea.trigger('change');
-        }, 250));
-      };
-
-      // Extend editor selector and on change event handler
-      default_editor_settings.tinymce = $.extend({}, default_editor_settings.tinymce, { selector: '#' + uid, setup: editor_on_change });
-
-      // Override editor tinymce settings
-      if (field_editor_settings.tinymce === false) {
-        default_editor_settings.tinymce = false;
-        $editor.addClass('spf-no-tinymce');
-      }
-
-      // Override editor quicktags settings
-      if (field_editor_settings.quicktags === false) {
-        default_editor_settings.quicktags = false;
-        $editor.addClass('spf-no-quicktags');
-      }
-
-      // Wait until :visible
-      var interval = setInterval(function () {
-        if ($this.is(':visible')) {
-          window.wp.editor.initialize(uid, default_editor_settings);
-          clearInterval(interval);
-        }
-      });
-
-      // Add Media buttons
-      if (field_editor_settings.media_buttons && window.spf_media_buttons) {
-
-        var $editor_buttons = $editor.find('.wp-media-buttons');
-
-        if ($editor_buttons.length) {
-
-          $editor_buttons.find('.spf-shortcode-button').data('editor-id', uid);
-
-        } else {
-
-          var $media_buttons = $(window.spf_media_buttons);
-
-          $media_buttons.find('.spf-shortcode-button').data('editor-id', uid);
-
-          $editor.prepend($media_buttons);
-
-        }
-
-      }
-
-    });
-
-  };
 
   //
   // Siblings
@@ -2936,10 +1809,6 @@
 
       var $this = $(this);
 
-      if ($this.data('inited')) {
-        $this.children('.spf-field-wp_editor').spf_field_wp_editor();
-      }
-
     });
   };
 
@@ -2960,43 +1829,19 @@
       if (!$this.data('inited')) {
 
         // Field plugins
-        $this.children('.spf-field-accordion').spf_field_accordion();
-        $this.children('.spf-field-backup').spf_field_backup();
-        $this.children('.spf-field-background_adv').spf_field_background();
-        $this.children('.spf-field-background').spf_field_background();
         $this.children('.spf-field-code_editor').spf_field_code_editor();
-        $this.children('.spf-field-date').spf_field_date();
-        $this.children('.spf-field-fieldset').spf_field_fieldset();
-        $this.children('.spf-field-gallery').spf_field_gallery();
-        $this.children('.spf-field-group').spf_field_group();
-        $this.children('.spf-field-icon').spf_field_icon();
-        $this.children('.spf-field-media').spf_field_media();
-        $this.children('.spf-field-repeater').spf_field_repeater();
-        $this.children('.spf-field-slider').spf_field_slider();
-        $this.children('.spf-field-sortable').spf_field_sortable();
-        $this.children('.spf-field-sorter').spf_field_sorter();
         $this.children('.spf-field-spinner').spf_field_spinner();
         $this.children('.spf-field-switcher').spf_field_switcher();
-        $this.children('.spf-field-tabbed').spf_field_tabbed();
         $this.children('.spf-field-typography').spf_field_typography();
-        $this.children('.spf-field-upload').spf_field_upload();
-        $this.children('.spf-field-wp_editor').spf_field_wp_editor();
 
         // Field colors
         $this.children('.spf-field-gradient_color').find('.spf-color').spf_color();
         $this.children('.spf-field-border').find('.spf-color').spf_color();
-        $this.children('.spf-field-box_shadow').find('.spf-color').spf_color();
-        $this.children('.spf-field-dimensions_advanced').find('.spf-color').spf_color();
-        $this.children('.spf-field-background_adv').find('.spf-color').spf_color();
-        $this.children('.spf-field-background').find('.spf-color').spf_color();
+		$this.children('.spf-field-color_group').find('.spf-color').spf_color();
         $this.children('.spf-field-color').find('.spf-color').spf_color();
-        $this.children('.spf-field-color_group').find('.spf-color').spf_color();
-        $this.children('.spf-field-link_color').find('.spf-color').spf_color();
         $this.children('.spf-field-typography').find('.spf-color').spf_color();
 
         // Field allows only number
-        $this.children('.spf-field-dimensions').find('.spf-number').spf_number();
-        $this.children('.spf-field-slider').find('.spf-number').spf_number();
         $this.children('.spf-field-spacing').find('.spf-number').spf_number();
         $this.children('.spf-field-column').find('.spf-number').spf_number();
         $this.children('.spf-field-dimensions_advanced').find('.spf-number').spf_number();
@@ -3014,8 +1859,6 @@
         $this.children('.spf-field-button_set').find('.spf-siblings').spf_siblings();
         $this.children('.spf-field-button_setf').find('.spf-siblings').spf_siblings();
         $this.children('.spf-field-image_select').find('.spf-siblings').spf_siblings();
-        $this.children('.spf-field-carousel_type').find('.spf-siblings').spf_siblings();
-        $this.children('.spf-field-palette').find('.spf-siblings').spf_siblings();
 
         // Help Tooptip
         $this.children('.spf-field').find('.spf-help').spf_help();
@@ -3109,7 +1952,15 @@
     sel.removeAllRanges();
     sel.addRange(r);
   }
-
+  // Check the string is a valid JSON string.
+  function isValidJSONString(str) {
+    try {
+      JSON.parse(str);
+    } catch (e) {
+      return false;
+    }
+    return true;
+  }
   // Woo-Category-Slider export.
   var $export_type = $('.wcsp_what_export').find('input:checked').val();
   $('.wcsp_what_export').on('change', function () {
@@ -3136,10 +1987,14 @@
     $.post(ajaxurl, data, function (resp) {
       if (resp) {
         // Convert JSON Array to string.
-        var json = JSON.stringify(resp);
+        if (isValidJSONString(resp)) {
+          var json = JSON.stringify(JSON.parse(resp));
+        } else {
+          var json = JSON.stringify(resp);
+        }
+
         // Convert JSON string to BLOB.
-        json = [json];
-        var blob = new Blob(json);
+        var blob = new Blob([json], { type: 'application/json' });
         var link = document.createElement('a');
         var wcsp_time = $.now();
         link.href = window.URL.createObjectURL(blob);
@@ -3190,63 +2045,63 @@
     }
   });
 
-   // Live Preview script.
-   var preview_box = $('#sp-wcs-preview-box');
-   var preview_display = $('#sp_wcsp_live_preview').hide();
-   $(document).on('click', '#sp-wcsp-show-preview:contains(Hide)', function (e) {
-     e.preventDefault();
-     var _this = $(this);
-     _this.html('<i class="fa fa-eye" aria-hidden="true"></i> Show Preview');
-     preview_box.html('');
-     preview_display.hide();
-   });
-   $(document).on('click', '#sp-wcsp-show-preview:not(:contains(Hide))', function (e) {
-     e.preventDefault();
-     var _data = $('form#post').serialize();
-     var _this = $(this);
-     var data = {
-       action: 'sp_wcsp_preview_meta_box',
-       data: _data,
-       ajax_nonce: $('#spf_metabox_nonce').val()
-     };
-     $.ajax({
-       type: "POST",
-       url: ajaxurl,
-       data: data,
-       error: function (response) {
-         console.log(response)
-       },
-       success: function (response) {
-         preview_display.show();
-         preview_box.html(response);
-          _this.html('<i class="fa fa-eye-slash" aria-hidden="true"></i> Hide Preview');
-          $(document).on('keyup change', '.post-type-sp_wcslider', function (e) {
-            e.preventDefault();
-            _this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
-          });
-          $("html, body").animate({ scrollTop: preview_display.offset().top - 50 }, "slow");
-       }
-     })
-   });
+  // Live Preview script.
+  var preview_box = $('#sp-wcs-preview-box');
+  var preview_display = $('#sp_wcsp_live_preview').hide();
+  $(document).on('click', '#sp-wcsp-show-preview:contains(Hide)', function (e) {
+    e.preventDefault();
+    var _this = $(this);
+    _this.html('<i class="fa fa-eye" aria-hidden="true"></i> Show Preview');
+    preview_box.html('');
+    preview_display.hide();
+  });
+  $(document).on('click', '#sp-wcsp-show-preview:not(:contains(Hide))', function (e) {
+    e.preventDefault();
+    var _data = $('form#post').serialize();
+    var _this = $(this);
+    var data = {
+      action: 'sp_wcsp_preview_meta_box',
+      data: _data,
+      ajax_nonce: $('#spf_metabox_nonce').val()
+    };
+    $.ajax({
+      type: "POST",
+      url: ajaxurl,
+      data: data,
+      error: function (response) {
+        console.log(response)
+      },
+      success: function (response) {
+        preview_display.show();
+        preview_box.html(response);
+        _this.html('<i class="fa fa-eye-slash" aria-hidden="true"></i> Hide Preview');
+        $(document).on('keyup change', '.post-type-sp_wcslider', function (e) {
+          e.preventDefault();
+          _this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
+        });
+        $("html, body").animate({ scrollTop: preview_display.offset().top - 50 }, "slow");
+      }
+    })
+  });
 
-   $(document).on('keyup change', '.sp_wcslider_page_wcsp_settings #spf-form', function (e)  { 
+  $(document).on('keyup change', '.sp_wcslider_page_wcsp_settings #spf-form', function (e) {
     e.preventDefault();
     var $button = $(this).find('.spf-save');
-    $button.css({"background-color": "#00C263", "pointer-events": "initial"}).val('Save Settings');
+    $button.css({ "background-color": "#00C263", "pointer-events": "initial" }).val('Save Settings');
   });
- $('.sp_wcslider_page_wcsp_settings .spf-save').click(function(e) {
+  $('.sp_wcslider_page_wcsp_settings .spf-save').click(function (e) {
     e.preventDefault();
-    $(this).css({"background-color": "#C5C5C6","pointer-events": "none"}).val('Changes Saved');
-})
+    $(this).css({ "background-color": "#C5C5C6", "pointer-events": "none" }).val('Changes Saved');
+  })
 
-// Parent and child custom script.
-$(document).on('click', function() {
-  $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideUp(0);
-});
+  // Parent and child custom script.
+  $(document).on('click', function () {
+    $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideUp(0);
+  });
 
-$('.wcsp-chosen-container-free').on('click',function(event) {
-  event.stopPropagation();
-  $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideDown(0);
-});
+  $('.wcsp-chosen-container-free').on('click', function (event) {
+    event.stopPropagation();
+    $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideDown(0);
+  });
 
 })(jQuery, window, document);

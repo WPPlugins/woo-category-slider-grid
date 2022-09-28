@@ -65,12 +65,8 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		 * @var array
 		 */
 		public static $args = array(
-			'options'           => array(),
-			'customize_options' => array(),
-			'metaboxes'         => array(),
-			'shortcoders'       => array(),
-			'taxonomy_options'  => array(),
-			'widgets'           => array(),
+			'options'   => array(),
+			'metaboxes' => array(),
 		);
 
 		/**
@@ -132,22 +128,6 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 				}
 			}
 
-			// setup customize options.
-			$params = array();
-			if ( ! empty( self::$args['customize_options'] ) ) {
-				foreach ( self::$args['customize_options'] as $key => $value ) {
-					if ( ! empty( self::$args['sections'][ $key ] ) && ! isset( self::$inited[ $key ] ) ) {
-
-						$params['args']       = $value;
-						$params['sections']   = self::$args['sections'][ $key ];
-						self::$inited[ $key ] = true;
-
-						SP_WCS_Customize_Options::instance( $key, $params );
-
-					}
-				}
-			}
-
 			// setup metaboxes.
 			$params = array();
 			if ( ! empty( self::$args['metaboxes'] ) ) {
@@ -160,70 +140,6 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 
 						SP_WCS_Metabox::instance( $key, $params );
 
-					}
-				}
-			}
-
-			// setup profile options.
-			$params = array();
-			if ( ! empty( self::$args['profile_options'] ) ) {
-				foreach ( self::$args['profile_options'] as $key => $value ) {
-					if ( ! empty( self::$args['sections'][ $key ] ) && ! isset( self::$inited[ $key ] ) ) {
-						$params['args']       = $value;
-						$params['sections']   = self::$args['sections'][ $key ];
-						self::$inited[ $key ] = true;
-						SP_WCS_Profile_Options::instance( $key, $params );
-					}
-				}
-			}
-
-			// setup shortcoders.
-			$params = array();
-			if ( ! empty( self::$args['shortcoders'] ) ) {
-
-				foreach ( self::$args['shortcoders'] as $key => $value ) {
-					if ( ! empty( self::$args['sections'][ $key ] ) && ! isset( self::$inited[ $key ] ) ) {
-
-						$params['args']       = $value;
-						$params['sections']   = self::$args['sections'][ $key ];
-						self::$inited[ $key ] = true;
-
-						SP_WCS_Shortcoder::instance( $key, $params );
-
-					}
-				}
-
-				// Once editor setup for gutenberg and media buttons.
-				if ( ! empty( self::$shortcode_instances ) ) {
-					SP_WCS_Shortcoder::once_editor_setup();
-				}
-			}
-
-			// setup taxonomy options.
-			$params = array();
-			if ( ! empty( self::$args['taxonomy_options'] ) ) {
-				foreach ( self::$args['taxonomy_options'] as $key => $value ) {
-					if ( ! empty( self::$args['sections'][ $key ] ) && ! isset( self::$inited[ $key ] ) ) {
-
-						$params['args']       = $value;
-						$params['sections']   = self::$args['sections'][ $key ];
-						self::$inited[ $key ] = true;
-
-						SP_WCS_Taxonomy_Options::instance( $key, $params );
-
-					}
-				}
-			}
-
-			// create widgets.
-			if ( ! empty( self::$args['widgets'] ) && class_exists( 'WP_Widget_Factory' ) ) {
-
-				$wp_widget_factory = new WP_Widget_Factory();
-
-				foreach ( self::$args['widgets'] as $key => $value ) {
-					if ( ! isset( self::$inited[ $key ] ) ) {
-						self::$inited[ $key ] = true;
-						$wp_widget_factory->register( SP_WCS_Widget::instance( $key, $value ) );
 					}
 				}
 			}
@@ -244,17 +160,6 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		}
 
 		/**
-		 * Create customize options.
-		 *
-		 * @param  int   $id ID.
-		 * @param  array $args customize option.
-		 * @return void
-		 */
-		public static function createCustomizeOptions( $id, $args = array() ) {
-			self::$args['customize_options'][ $id ] = $args;
-		}
-
-		/**
 		 * Create metabox options.
 		 *
 		 * @param  mixed $id ID.
@@ -263,51 +168,6 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		 */
 		public static function createMetabox( $id, $args = array() ) {
 			self::$args['metaboxes'][ $id ] = $args;
-		}
-
-		/**
-		 * Create Shortcode.
-		 *
-		 * @param  mixed $id ID.
-		 * @param  mixed $args Args.
-		 * @return void
-		 */
-		public static function createShortcoder( $id, $args = array() ) {
-			self::$args['shortcoders'][ $id ] = $args;
-		}
-
-		/**
-		 * Create taxonomy options.
-		 *
-		 * @param  mixed $id ID.
-		 * @param  mixed $args Args.
-		 * @return void
-		 */
-		public static function createTaxonomyOptions( $id, $args = array() ) {
-			self::$args['taxonomy_options'][ $id ] = $args;
-		}
-
-		/**
-		 * Create profile options.
-		 *
-		 * @param  mixed $id ID.
-		 * @param  mixed $args Args.
-		 * @return void
-		 */
-		public static function createProfileOptions( $id, $args = array() ) {
-			self::$args['profile_options'][ $id ] = $args;
-		}
-
-		/**
-		 * Create widget.
-		 *
-		 * @param  mixed $id ID.
-		 * @param  mixed $args Args.
-		 * @return void
-		 */
-		public static function createWidget( $id, $args = array() ) {
-			self::$args['widgets'][ $id ] = $args;
-			self::set_used_fields( $args );
 		}
 
 		/**
@@ -415,7 +275,7 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		 * @return string
 		 */
 		public static function include_plugin_url( $file ) {
-			return self::$url . '/' . ltrim( $file, '/' );
+			return esc_url( SP_WCS_URL . '/admin/partials/wcsp-framework' ) . '/' . ltrim( $file, '/' );
 		}
 
 		/**
@@ -427,7 +287,6 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 
 			// includes helpers.
 			self::include_plugin_file( 'functions/actions.php' );
-			self::include_plugin_file( 'functions/deprecated.php' );
 			self::include_plugin_file( 'functions/helpers.php' );
 			self::include_plugin_file( 'functions/sanitize.php' );
 			self::include_plugin_file( 'functions/validate.php' );
@@ -439,13 +298,7 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 
 			// includes premium version classes.
 			if ( self::$premium ) {
-				self::include_plugin_file( 'classes/customize-options.class.php' );
 				self::include_plugin_file( 'classes/metabox.class.php' );
-				self::include_plugin_file( 'classes/profile-options.class.php' );
-				self::include_plugin_file( 'classes/shortcoder.class.php' );
-				self::include_plugin_file( 'classes/taxonomy-options.class.php' );
-
-				self::include_plugin_file( 'classes/widgets.class.php' );
 			}
 
 		}

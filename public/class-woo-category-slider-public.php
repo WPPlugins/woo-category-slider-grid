@@ -84,6 +84,27 @@ class Woo_Category_Slider_Public {
 			wp_register_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), $this->version, 'all' );
 		}
 		wp_register_style( $this->plugin_name, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
+		$wcsp_options = get_option( 'sp_wcsp_settings' );
+		$custom_css   = isset( $wcsp_options['wcsp_custom_css'] ) ? trim( html_entity_decode( $wcsp_options['wcsp_custom_css'] ) ) : '';
+
+		$wcs_posts     = new WP_Query(
+			array(
+				'post_type'      => 'sp_wcslider',
+				'posts_per_page' => 500,
+				'fields'         => 'ids',
+			)
+		);
+		$slider_ids    = $wcs_posts->posts;
+		$dynamic_style = '';
+		foreach ( $slider_ids as $post_id ) {
+			$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
+			include SP_WCS_PATH . '/public/dynamic-style.php';
+		}
+		if ( ! empty( $custom_css ) ) {
+			$dynamic_style .= $custom_css;
+		}
+		$dynamic_style = Woo_Category_Slider_Shortcode::minify_output( $dynamic_style );
+		wp_add_inline_style( $this->plugin_name, $dynamic_style );
 
 	}
 	/**

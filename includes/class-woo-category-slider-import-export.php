@@ -116,7 +116,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 						true
 					);
 					if ( is_wp_error( $new_shortcode_id ) ) {
-						throw new Exception( $new_shortcode_id->get_error_message() );
+						throw new \Exception( $new_shortcode_id->get_error_message() );
 					}
 
 					if ( isset( $shortcode['meta'] ) && is_array( $shortcode['meta'] ) ) {
@@ -128,7 +128,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 							);
 						}
 					}
-				} catch ( Exception $e ) {
+				} catch ( \Exception $e ) {
 					array_push( $errors[ $index ], $e->getMessage() );
 
 					// If there was a failure somewhere, clean up.
@@ -145,7 +145,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 			}
 
 			$errors = reset( $errors );
-			return isset( $errors[0] ) ? new WP_Error( 'import_woo_category_slider_error', $errors[0] ) : '';
+			return isset( $errors[0] ) ? new \WP_Error( 'import_woo_category_slider_error', $errors[0] ) : '';
 		}
 
 		/**

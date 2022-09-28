@@ -56,6 +56,21 @@ class Woo_Category_Slider_Shortcode {
 	}
 
 	/**
+	 * Minify output.
+	 *
+	 * @param  string $html output.
+	 * @return statement
+	 */
+	public static function minify_output( $html ) {
+		$html = preg_replace( '/<!--(?!s*(?:[if [^]]+]|!|>))(?:(?!-->).)*-->/s', '', $html );
+		$html = str_replace( array( "\r\n", "\r", "\n", "\t" ), '', $html );
+		while ( stristr( $html, '  ' ) ) {
+			$html = str_replace( '  ', ' ', $html );
+		}
+		return $html;
+	}
+
+	/**
 	 * Full html show.
 	 *
 	 * @param array $post_id Shortcode ID.
@@ -107,13 +122,8 @@ class Woo_Category_Slider_Shortcode {
 
 		// Navigation.
 		$navigation = isset( $shortcode_meta['wcsp_navigation'] ) ? $shortcode_meta['wcsp_navigation'] : '';
-		$nav_colors = isset( $shortcode_meta['wcsp_nav_colors'] ) ? $shortcode_meta['wcsp_nav_colors'] : '';
-		$nav_border = isset( $shortcode_meta['wcsp_nav_border'] ) ? $shortcode_meta['wcsp_nav_border'] : '';
-
 		// Pagination.
-		$pagination               = isset( $shortcode_meta['wcsp_pagination'] ) ? $shortcode_meta['wcsp_pagination'] : '';
-		$pagination_colors        = isset( $shortcode_meta['wcsp_pagination_colors'] ) ? $shortcode_meta['wcsp_pagination_colors'] : '';
-		$pagination_number_colors = isset( $shortcode_meta['wcsp_pagination_number_colors'] ) ? $shortcode_meta['wcsp_pagination_number_colors'] : '';
+		$pagination = isset( $shortcode_meta['wcsp_pagination'] ) ? $shortcode_meta['wcsp_pagination'] : '';
 
 		// Miscellaneous.
 		$touch_swipe            = isset( $shortcode_meta['wcsp_touch_swipe'] ) ? $shortcode_meta['wcsp_touch_swipe'] : false;
@@ -138,8 +148,6 @@ class Woo_Category_Slider_Shortcode {
 		$cat_description            = isset( $shortcode_meta['wcsp_cat_description'] ) ? $shortcode_meta['wcsp_cat_description'] : '';
 		$cat_shop_now_button        = isset( $shortcode_meta['wcsp_cat_shop_now_button'] ) ? $shortcode_meta['wcsp_cat_shop_now_button'] : '';
 		$cat_shop_now_button_text   = isset( $shortcode_meta['wcsp_cat_shop_now_button_text'] ) ? $shortcode_meta['wcsp_cat_shop_now_button_text'] : '';
-		$cat_shop_button_color      = isset( $shortcode_meta['wcsp_cat_shop_button_color'] ) ? $shortcode_meta['wcsp_cat_shop_button_color'] : '';
-		$cat_shop_button_border     = isset( $shortcode_meta['wcsp_cat_shop_button_border'] ) ? $shortcode_meta['wcsp_cat_shop_button_border'] : '';
 		$cat_link_target            = isset( $shortcode_meta['wcsp_cat_link_target'] ) ? $shortcode_meta['wcsp_cat_link_target'] : '';
 
 		//
@@ -153,7 +161,6 @@ class Woo_Category_Slider_Shortcode {
 		$thumb_crop         = isset( $thumb_width_height['style'] ) ? true : false;
 		$border_box_shadow  = isset( $shortcode_meta['wcsp_cat_border_box_shadow'] ) ? $shortcode_meta['wcsp_cat_border_box_shadow'] : '';
 		$thumb_border       = isset( $shortcode_meta['wcsp_cat_thumb_border'] ) ? $shortcode_meta['wcsp_cat_thumb_border'] : '';
-		$thumb_margin       = isset( $shortcode_meta['wcsp_thumb_margin'] ) ? $shortcode_meta['wcsp_thumb_margin'] : '';
 
 		wp_enqueue_style( 'sp-wcs-font-awesome' );
 		wp_enqueue_style( 'woo-category-slider-grid' );
@@ -245,12 +252,8 @@ class Woo_Category_Slider_Shortcode {
 				$item_class      .= ' swiper-slide';
 				break;
 		}
-
-		// Dynamic CSS.
-		require SP_WCS_PATH . '/public/dynamic-style.php';
+		
 		ob_start();
-		$output .= $dynamic_style;
-
 		$nav_top_right = '';
 		if ( 'show' === $navigation && 'slider' === $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
 			$nav_top_right = 'nav-top-right';
@@ -273,7 +276,7 @@ class Woo_Category_Slider_Shortcode {
 
 		require SP_WCS_PATH . 'public/layout/slider.php';
 		wp_reset_postdata();
-		echo $output;
+		echo $output; // phpcs:ignore
 	}
 
 	/**

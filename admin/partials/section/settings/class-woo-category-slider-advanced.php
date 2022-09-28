@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Advanced settings section in settings page.
  *

@@ -7,9 +7,22 @@ img {
     background-size: 20px auto;
 }
 
+#adminmenu #menu-posts-sp_wcslider li:nth-child(6) a,
+#adminmenu #menu-posts-sp_wcslider li:nth-child(6) a:hover {
+    color:#11b916;
+    font-weight: 700;
+}
+#adminmenu #menu-posts-sp_wcslider li a .sp-go-pro-icon {
+    background-image: url(../img/rocket.svg);
+    width: 20px;
+    height: 20px;
+    display: block;
+    float: left;
+    margin-right: 1px;
+    margin-left: -2px;
+}
 
 /* Admin Preloader */
-
 .sp_wcsp_shortcode_generator .spf-wrapper {
     min-height: 200px;
     z-index: 999;
@@ -25,7 +38,6 @@ img {
 
 
 /* Admin review notice*/
-
 #sp-woocatslider-review-notice {
     padding: 15px 15px 15px 0;
     background-color: #fff;

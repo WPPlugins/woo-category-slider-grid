@@ -54,6 +54,11 @@ class Woo_Category_Slider_Preview {
 		$shortcode_meta = $setting['sp_wcsp_shortcode_options'];
 		$title          = $setting['post_title'];
 
+		echo '<style>';
+		$dynamic_style = '';
+		include SP_WCS_PATH . '/public/dynamic-style.php';
+		echo $dynamic_style;
+		echo '</style>';
 		Woo_Category_Slider_Shortcode::sp_wcsp_html_show( $post_id, $shortcode_meta, $title );
 		?>
 		<script src="<?php echo esc_url( SP_WCS_URL . 'public/js/swiper-config.js' ); ?>" ></script>

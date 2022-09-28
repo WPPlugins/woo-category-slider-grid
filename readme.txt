@@ -5,9 +5,9 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 6.0.1
 Requires PHP: 5.6
-Stable tag: 1.4.9
+Stable tag: 1.4.10
 WC requires at least: 4.5
-WC tested up to: 6.7.0
+WC tested up to: 6.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,13 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.10 - Aug 24, 2022 =
+* Improved: The dynamic CSS has been minified.
+* Fix: The export option does not work properly along with the WP Debugging plugin.
+* Fix: Deprecated JS warning on Category Slider page
+* Removed: Unused codes from the plugin.
+* Tested: Compatibility tested with WooCommerce 6.8.2 version.
 
 = 1.4.9 - Aug 01, 2022 =
 * Improved: SVG preloading icon has been added as a pre-loader image.

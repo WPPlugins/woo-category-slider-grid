@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Style settings section in settings page.
  *
