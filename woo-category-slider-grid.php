@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.10
+ * Version:           1.4.11
  * Author:            ShapedPlugin
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -19,7 +19,7 @@
  * Requires at least: 5.0
  * Requires PHP: 5.6
  * WC requires at least: 4.5
- * WC tested up to: 6.8.2
+ * WC tested up to: 7.1.0
  */
 
 // If this file is called directly, abort.
@@ -64,7 +64,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.10';
+	protected $version = '1.4.11';
 
 	/**
 	 * Holds class object
@@ -222,8 +222,8 @@ class Woo_Category_Slider {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 		$this->loader->add_action( 'init', $plugin_cpt, 'register_post_type' );
-		$this->loader->add_action( 'admin_menu', $plugin_premium, 'premium_page', 100 );
-		$this->loader->add_action( 'admin_menu', $plugin_help, 'help_page', 100 );
+		$this->loader->add_action( 'admin_menu', $plugin_premium, 'premium_page', 90 );
+		$this->loader->add_action( 'admin_menu', $plugin_help, 'help_page', 80 );
 		$this->loader->add_action( 'manage_sp_wcslider_posts_custom_column', $plugin_admin, 'add_shortcode_form', 10, 2 );
 		$this->loader->add_filter( 'manage_sp_wcslider_posts_columns', $plugin_admin, 'add_shortcode_column' );
 		$this->loader->add_filter( 'plugin_action_links', $plugin_admin, 'add_plugin_action_links', 10, 2 );

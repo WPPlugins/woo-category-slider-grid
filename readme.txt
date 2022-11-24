@@ -3,11 +3,11 @@ Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 6.0.1
+Tested up to: 6.1.1
 Requires PHP: 5.6
-Stable tag: 1.4.10
+Stable tag: 1.4.11
 WC requires at least: 4.5
-WC tested up to: 6.8.2
+WC tested up to: 7.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,10 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.11 - Sept 28, 2022 =
+* Fix: The alter tag missing in the preloader tag.
+* Tested: Compatibility tested with WooCommerce 6.9.4 version.
 
 = 1.4.10 - Aug 24, 2022 =
 * Improved: The dynamic CSS has been minified.

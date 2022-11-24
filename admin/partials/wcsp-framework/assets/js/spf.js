@@ -1896,11 +1896,11 @@
   });
   $("select option:contains((Pro))").attr('disabled', true).css('opacity', '0.8');
   $("label:contains((Pro))").css({ 'pointer-events': 'none' }).css('opacity', '0.8');
-  $('#spf-section-sp_wcsp_shortcode_banner_options_1 .wcsp-scode-wrap .wcsp-scode-content .selectable').click(function (e) {
+	$('#spf-section-sp_wcsp_shortcode_banner_options_1 .wcsp-scode-wrap .wcsp-scode-content .selectable').on('click', function (e) {
     e.preventDefault();
     wcsp_copyToClipboard($(this));
     wcsp_SelectText($(this));
-    $(this).focus().select();
+	$(this).trigger('focus').trigger('select');
     jQuery(".wcsp-after-copy-text").animate({
       opacity: 1,
       top: 36
@@ -1917,12 +1917,12 @@
   // $("._wcsp_output input[type='text']").click(function () {
   //   $(this).select();
   // });
-  $('.post-type-sp_wcslider .column-shortcode input').click(function (e) {
+	$('.post-type-sp_wcslider .column-shortcode input').on('click', function (e) {
     e.preventDefault();
     /* Get the text field */
     var copyText = $(this);
     /* Select the text field */
-    copyText.select();
+		copyText.trigger('select');
     document.execCommand("copy");
     jQuery(".wcsp-after-copy-text").animate({
       opacity: 1,
@@ -1940,7 +1940,7 @@
   function wcsp_copyToClipboard(element) {
     var $temp = $("<input>");
     $("body").append($temp);
-    $temp.val($(element).text()).select();
+    $temp.val($(element).text()).trigger('select');
     document.execCommand("copy");
     $temp.remove();
   }
@@ -1967,7 +1967,7 @@
     $export_type = $(this).find('input:checked').val();
   });
 
-  $('.wcsp_export .spf--button').click(function (event) {
+	$('.wcsp_export .spf--button').on('click', function (event) {
     event.preventDefault();
     var $shortcode_ids = $('.wcsp_post_ids select').val();
     var $ex_nonce = $('#spf_options_nonce').val();
@@ -2010,7 +2010,7 @@
   });
 
   // Category Slider import.
-  $('.wcsp_import button.import').click(function (event) {
+	$('.wcsp_import button.import').on('click',function (event) {
     event.preventDefault();
     var wcsp_shortcodes = $('#import').prop('files')[0];
     if ($('#import').val() != '') {
@@ -2089,7 +2089,7 @@
     var $button = $(this).find('.spf-save');
     $button.css({ "background-color": "#00C263", "pointer-events": "initial" }).val('Save Settings');
   });
-  $('.sp_wcslider_page_wcsp_settings .spf-save').click(function (e) {
+	$('.sp_wcslider_page_wcsp_settings .spf-save').on('click', function (e) {
     e.preventDefault();
     $(this).css({ "background-color": "#C5C5C6", "pointer-events": "none" }).val('Changes Saved');
   })
