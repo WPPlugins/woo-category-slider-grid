@@ -275,6 +275,16 @@ class SP_WCS_Slider {
 						'default'    => false,
 					),
 					array(
+						'id'         => 'free_mode',
+						'type'       => 'switcher',
+						'title'      => __( 'Free Mode', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'Enable/Disable free mode.', 'woo-category-slider-grid' ),
+						'text_on'    => __( 'Enabled', 'woo-category-slider-grid' ),
+						'text_off'   => __( 'Disabled', 'woo-category-slider-grid' ),
+						'text_width' => 94,
+						'default'    => false,
+					),
+					array(
 						'id'         => 'wcsp_auto_height',
 						'type'       => 'switcher',
 						'title'      => __( 'Auto Height', 'woo-category-slider-grid' ),

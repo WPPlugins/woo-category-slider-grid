@@ -55,6 +55,7 @@ class WPL_WCS_Admin_Scripts {
 	 */
 	public function admin_scripts() {
 		wp_enqueue_style( 'wpl-wcs-admin', WPL_WCS_URL . 'admin/assets/css/admin.css', array(), WPL_WCS_VERSION );
+		add_thickbox(); // for recommendation plugins notice modal.
 	}
 
 }

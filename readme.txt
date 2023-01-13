@@ -5,7 +5,7 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 6.1.1
 Requires PHP: 5.6
-Stable tag: 1.4.11
+Stable tag: 1.4.12
 WC requires at least: 4.5
 WC tested up to: 7.1.0
 License: GPLv2 or later
@@ -154,6 +154,10 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.12 - Nov 24, 2022 =
+* New: The Free mode feature.
+* Fix: Carousel style issue in Gutenberg edit view along with WP Carousel Pro plugin.
 
 = 1.4.11 - Sept 28, 2022 =
 * Fix: The alter tag missing in the preloader tag.

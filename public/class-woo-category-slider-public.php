@@ -104,7 +104,9 @@ class Woo_Category_Slider_Public {
 			$dynamic_style .= $custom_css;
 		}
 		$dynamic_style = Woo_Category_Slider_Shortcode::minify_output( $dynamic_style );
-		wp_add_inline_style( $this->plugin_name, $dynamic_style );
+		wp_enqueue_style( 'sp-wcs-font-awesome' );
+		wp_enqueue_style( 'woo-category-slider-grid' );
+		wp_add_inline_style( 'woo-category-slider-grid', $dynamic_style );
 
 	}
 	/**

@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.11
+ * Version:           1.4.12
  * Author:            ShapedPlugin
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -64,7 +64,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.11';
+	protected $version = '1.4.12';
 
 	/**
 	 * Holds class object
@@ -240,8 +240,6 @@ class Woo_Category_Slider {
 		}
 		$this->loader->add_action( 'wp_ajax_dismiss_woo_notice', $plugin_admin, 'dismiss_woo_notice' );
 
-		$this->loader->add_action( 'admin_notices', $plugin_admin, 'woo_gallery_slider_admin_notice' );
-		$this->loader->add_action( 'wp_ajax_dismiss_woo_gallery_slider_notice', $plugin_admin, 'dismiss_woo_gallery_slider_notice' );
 		if ( version_compare( $GLOBALS['wp_version'], '5.3', '>=' ) ) {
 			// Gutenberg block.
 			new Woo_Category_Slider_Gutenberg_Block();

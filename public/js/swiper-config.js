@@ -19,6 +19,8 @@ jQuery(document).ready(function ($) {
                 autoHeight: wcspSliderData.auto_height,
                 allowTouchMove: wcspSliderData.touch_swipe,
                 mousewheel: wcspSliderData.mouse_wheel,
+                freeMode: wcspSliderData.freeMode,
+                grabCursor: true,
                 allowTouchMove: wcspSliderData.mouse_draggable,
                 navigation: wcspSliderData.navigation == 'show' || wcspSliderData.navigation == 'hide_mobile' ? ({
                     nextEl: '#' + sp_wcsp_id + ' .sp-wcsp-button-next',

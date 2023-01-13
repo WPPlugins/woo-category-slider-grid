@@ -8,12 +8,21 @@ jQuery(document).ready(function ($) {
     $(".sp_wcsp_shortcode_generator .spf-wrapper .spf-nav-metabox li").css("opacity", 1);
 
 });
-// Gallery Slider plugin notice
-jQuery(document).on('click', '.post-type-sp_wcslider .woogs-notice .notice-dismiss', function () {
+// Product Slider plugin notice
+jQuery(document).on('click', '.post-type-sp_wcslider .wps-notice .notice-dismiss', function () {
     jQuery.ajax({
         url: ajaxurl,
         data: {
-            action: 'dismiss_woo_gallery_slider_notice'
+			action: 'dismiss_wps_notice'
         }
     })
+});
+// Smart Brand plugin notice
+jQuery(document).on('click', '.post-type-sp_wcslider .wsb-notice .notice-dismiss', function () {
+	jQuery.ajax({
+		url: ajaxurl,
+		data: {
+			action: 'dismiss_wsb_notice'
+		}
+	})
 });

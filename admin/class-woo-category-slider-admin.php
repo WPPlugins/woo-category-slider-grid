@@ -412,65 +412,6 @@ class Woo_Category_Slider_Admin {
 	}
 
 	/**
-	 * Gallery Slider for WooCommerce admin notice.
-	 *
-	 * @since 1.2.10
-	 */
-	public function woo_gallery_slider_admin_notice() {
-
-		if ( is_plugin_active( 'gallery-slider-for-woocommerce/woo-gallery-slider.php' ) ) {
-			return;
-		}
-		if ( get_option( 'sp-woogs-notice-dismissed' ) ) {
-			return;
-		}
-
-		$current_screen        = get_current_screen();
-		$the_current_post_type = $current_screen->post_type;
-
-		if ( current_user_can( 'install_plugins' ) && 'sp_wcslider' === $the_current_post_type ) {
-
-			$plugins     = array_keys( get_plugins() );
-			$slug        = 'gallery-slider-for-woocommerce';
-			$icon        = SP_WCS_URL . 'admin/img/woogs-logo.svg';
-			$button_text = esc_html__( 'Install', 'woo-category-slider-grid' );
-			$install_url = esc_url( wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=' . $slug ), 'install-plugin_' . $slug ) );
-
-			if ( in_array( 'gallery-slider-for-woocommerce/woo-gallery-slider.php', $plugins, true ) ) {
-				$button_text = esc_html__( 'Activate', 'woo-category-slider-grid' );
-				$install_url = esc_url( self_admin_url( 'plugins.php?action=activate&plugin=' . urlencode( 'gallery-slider-for-woocommerce/woo-gallery-slider.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . urlencode( wp_create_nonce( 'activate-plugin_gallery-slider-for-woocommerce/woo-gallery-slider.php' ) ) ) );
-			}
-
-			$popup_url = esc_url(
-				add_query_arg(
-					array(
-						'tab'       => 'plugin-information',
-						'plugin'    => $slug,
-						'TB_iframe' => 'true',
-						'width'     => '640',
-						'height'    => '500',
-					),
-					admin_url( 'plugin-install.php' )
-				)
-			);
-
-			echo sprintf( '<div class="woogs-notice notice is-dismissible"><img src="%1$s"/><div class="woogs-notice-text">To enable single <strong>Product Image Gallery Slider</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Gallery Slider for WooCommerce</strong></a> plugin <a href="%3$s" rel="noopener" class="woogs-activate-btn">%4$s</a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $button_text ) );
-		}
-
-	}
-
-	/**
-	 * Dismiss Gallery Slider notice message
-	 *
-	 * @since 1.2.10
-	 *
-	 * @return void
-	 */
-	public function dismiss_woo_gallery_slider_notice() {
-		update_option( 'sp-woogs-notice-dismissed', 1 );
-	}
-
-	/**
 	 * Redirect after active.
 	 *
 	 * @param string $plugin plugin base name.

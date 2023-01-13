@@ -127,21 +127,21 @@
 	display: flex !important;
 }
 
-.sp-wcsp-slider-section:not(.swiper-container-initialized) .swiper-wrapper {
+.sp-wcsp-slider-section:not(.swiper-container-initialized, .swiper-initialized) .swiper-wrapper {
 	display: flex;
 	box-sizing: border-box;
 	width: unset;
 }
 
-.sp-wcsp-slider-section:not(.swiper-container-initialized) .sp-wcsp-button {
+.sp-wcsp-slider-section:not(.swiper-container-initialized, .swiper-initialized) .sp-wcsp-button {
 	display: none;
 }
 
 @media screen and (min-width:1280px) {
-	.sp-wcsp-slider-section:not(.swiper-container-initialized) .swiper-wrapper {
+	.sp-wcsp-slider-section:not(.swiper-container-initialized, .swiper-initialized) .swiper-wrapper {
 		margin-left: -15px;
 	}
-	.sp-wcsp-slider-section:not(.swiper-container-initialized) .swiper-wrapper>.sp-wcsp-cat-item.swiper-slide {
+	.sp-wcsp-slider-section:not(.swiper-container-initialized, .swiper-initialized) .swiper-wrapper>.sp-wcsp-cat-item.swiper-slide {
 		width: 25%;
 		padding-left: 15px;
 		min-width: 25%;

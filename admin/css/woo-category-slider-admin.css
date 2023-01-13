@@ -93,11 +93,6 @@ img {
 #sp-woocatslider-review-notice .sp-woocatslider-notice-text .sp-woocatslider-review-actions a.button {
     color: #fff;
 }
-    width: 20px;
-    padding: 4px 0;
-    margin-top: 3px;
-    opacity: 1;
-} */
 
 div#sp_wcsp_shortcode_options {
     border-top-width: 0;
@@ -105,8 +100,8 @@ div#sp_wcsp_shortcode_options {
 
 
 /* Gallery Slider admin notice. */
-
-.woogs-notice {
+.wps-notice,
+.wsb-notice {
     padding-left: 10px;
     border-left-width: 1px;
     padding-top: 8px;
@@ -114,13 +109,14 @@ div#sp_wcsp_shortcode_options {
     margin-left: 0;
     overflow: hidden;
 }
-
-.woogs-notice img {
+.wps-notice img,
+.wsb-notice img {
     float: left;
     max-width: 48px;
+    margin-right: 12px;
 }
-
-.woogs-notice .woogs-activate-btn {
+.wps-notice .wps-activate-btn,
+.wsb-notice .wsb-activate-btn {
     background: #2171B1;
     color: #fff;
     padding: 9px 15px;
@@ -128,19 +124,59 @@ div#sp_wcsp_shortcode_options {
     line-height: 19px;
     text-decoration: none;
     margin-left: 15px;
+	display: inline-block;
 }
-
-.woogs-notice .woogs-notice-text {
-    float: left;
+.wps-notice .wps-notice-text,
+.wsb-notice .wsb-notice-text {
     line-height: 48px;
     font-size: 14px;
     margin-left: 12px;
 }
-
-.woogs-notice .notice-dismiss {
+.wps-notice .notice-dismiss,
+.wsb-notice .notice-dismiss {
     top: 14px;
 }
+.wsb-demo-button,
+.wps-demo-button {
+	color: #2171B1;
+	padding: 9px 15px;
+	border-radius: 2px;
+	line-height: 19px;
+	text-decoration: none;
+	margin-left: 15px;
+	border: 1px solid #2171B1;
+	transition-duration: 200ms;
+	transition-timing-function: linear;
+	display: inline-block;
+}
 
+.wsb-demo-button:hover,
+.wps-demo-button:hover {
+	background-color: #135e96;
+	color: #ffffff;
+	border-color: #135e96;
+}
+
+.wsb-demo-button svg,
+.wps-demo-button svg {
+	margin-left: 5px;
+	float: unset;
+	vertical-align: middle;
+	transition: .2s linear;
+}
+
+.wsb-demo-button:hover svg,
+.wps-demo-button:hover svg {
+	transform: translateX(5px);
+	fill: #fff;
+}
+@media screen and (max-width: 776px) {
+
+	.wsb-notice .wsb-notice-text,
+	.wps-notice .wps-notice-text {
+		line-height: 38px;
+	}
+}
 
 /* Live Preview show button */
 

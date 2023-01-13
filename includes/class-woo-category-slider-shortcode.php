@@ -129,6 +129,7 @@ class Woo_Category_Slider_Shortcode {
 		$touch_swipe            = isset( $shortcode_meta['wcsp_touch_swipe'] ) ? $shortcode_meta['wcsp_touch_swipe'] : false;
 		$slider_mouse_wheel     = isset( $shortcode_meta['wcsp_slider_mouse_wheel'] ) && $shortcode_meta['wcsp_slider_mouse_wheel'] ? 'true' : 'false';
 		$slider_mouse_draggable = isset( $shortcode_meta['wcsp_slider_mouse_draggable'] ) && $shortcode_meta['wcsp_slider_mouse_draggable'] ? 'true' : 'false';
+		$free_mode              = isset( $shortcode_meta['free_mode'] ) && $shortcode_meta['free_mode'] ? 'true' : 'false';
 		$auto_height            = isset( $shortcode_meta['wcsp_auto_height'] ) ? $shortcode_meta['wcsp_auto_height'] : true;
 
 		//
@@ -161,9 +162,6 @@ class Woo_Category_Slider_Shortcode {
 		$thumb_crop         = isset( $thumb_width_height['style'] ) ? true : false;
 		$border_box_shadow  = isset( $shortcode_meta['wcsp_cat_border_box_shadow'] ) ? $shortcode_meta['wcsp_cat_border_box_shadow'] : '';
 		$thumb_border       = isset( $shortcode_meta['wcsp_cat_thumb_border'] ) ? $shortcode_meta['wcsp_cat_thumb_border'] : '';
-
-		wp_enqueue_style( 'sp-wcs-font-awesome' );
-		wp_enqueue_style( 'woo-category-slider-grid' );
 
 		/**
 		 * Filter Category.
@@ -225,6 +223,7 @@ class Woo_Category_Slider_Shortcode {
 				"touch_swipe": ' . $touch_swipe . ',
 				"mouse_wheel": ' . $slider_mouse_wheel . ',
 				"mouse_draggable": ' . $slider_mouse_draggable . ',
+				"freeMode": ' . $free_mode . ',
 				"breakpoints": {
 					"desktop": ' . $desktop . ',
 					"laptop": ' . $laptop . ',
@@ -252,7 +251,7 @@ class Woo_Category_Slider_Shortcode {
 				$item_class      .= ' swiper-slide';
 				break;
 		}
-		
+
 		ob_start();
 		$nav_top_right = '';
 		if ( 'show' === $navigation && 'slider' === $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
