@@ -50,15 +50,12 @@ class Woo_Category_Slider_Preview {
 		$data = ! empty( $_POST['data'] ) ? wp_unslash( $_POST['data'] )  : ''; // phpcs:ignore
 		parse_str( $data, $setting );
 		// Shortcode id.
-		$post_id        = $setting['post_ID'];
+		$post_id        = esc_attr( $setting['post_ID'] );
 		$shortcode_meta = $setting['sp_wcsp_shortcode_options'];
 		$title          = $setting['post_title'];
+		$dynamic_style  = Woo_Category_Slider_Public::load_dynamic_style( $post_id, $shortcode_meta );
 
-		echo '<style>';
-		$dynamic_style = '';
-		include SP_WCS_PATH . '/public/dynamic-style.php';
-		echo $dynamic_style;
-		echo '</style>';
+		echo '<style id="sp_category_dynamic_css' . $post_id . '">' . wp_strip_all_tags( $dynamic_style['dynamic_css'] ) . '</style>';//phpcs:ignore
 		Woo_Category_Slider_Shortcode::sp_wcsp_html_show( $post_id, $shortcode_meta, $title );
 		?>
 		<script src="<?php echo esc_url( SP_WCS_URL . 'public/js/swiper-config.js' ); ?>" ></script>

@@ -140,7 +140,9 @@ class Sp_Category_Shortcode_Widget extends \Elementor\Widget_Base {
 			// Preset Layouts.
 			$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
 			$title          = get_the_title( $post_id );
-
+			// Load dynamic style.
+			$dynamic_style = Woo_Category_Slider_Public::load_dynamic_style( $post_id, $shortcode_meta );
+			echo '<style id="sp_category_dynamic_css' . esc_attr( $post_id ) . '">' . wp_strip_all_tags( $dynamic_style['dynamic_css'] ) . '</style>'; // phpcs:ignore
 			Woo_Category_Slider_Shortcode::sp_wcsp_html_show( $post_id, $shortcode_meta, $title );
 			?>
 			<script src="<?php echo esc_url( SP_WCS_URL . 'public/js/swiper-config.min.js' ); ?>" ></script>

@@ -13,7 +13,7 @@ jQuery(document).on('click', '.post-type-sp_wcslider .wps-notice .notice-dismiss
     jQuery.ajax({
         url: ajaxurl,
         data: {
-			action: 'dismiss_wps_notice'
+			action: 'dismiss_product_slider_notice'
         }
     })
 });
@@ -22,7 +22,7 @@ jQuery(document).on('click', '.post-type-sp_wcslider .wsb-notice .notice-dismiss
 	jQuery.ajax({
 		url: ajaxurl,
 		data: {
-			action: 'dismiss_wsb_notice'
+			action: 'dismiss_smart_brand_notice'
 		}
 	})
 });

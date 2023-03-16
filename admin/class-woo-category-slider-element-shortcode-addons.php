@@ -66,7 +66,8 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 	public function __construct() {
 		$this->suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? '' : '.min';
 		$this->on_plugins_loaded();
-		add_action( 'wp_enqueue_scripts', array( $this, 'woo_category_slider_free_addons_enqueue_scripts' ) );
+		add_action( 'elementor/preview/enqueue_scripts', array( $this, 'wcs_addons_enqueue_scripts' ) );
+		add_action( 'elementor/preview/enqueue_styles', array( $this, 'wcs_addons_enqueue_styles' ) );
 		add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'woo_category_slider_free_addons_icon' ) );
 
 	}
@@ -82,11 +83,11 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 	}
 
 	/**
-	 * Register the JavaScript for the elementor block area.
+	 * Enqueue the style for the elementor block area.
 	 *
 	 * @since   1.4.4
 	 */
-	public function woo_category_slider_free_addons_enqueue_scripts() {
+	public function wcs_addons_enqueue_styles() {
 		/**
 		 * This function is provided for demonstration purposes only.
 		 *
@@ -98,23 +99,32 @@ class Woo_Category_Slider_Free_Element_Shortcode_Addons {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
+		wp_enqueue_style( 'sp-wcs-swiper' );
+		wp_enqueue_style( 'sp-wcs-font-awesome' );
+		wp_enqueue_style( 'woo-category-slider-grid' );
+	}
 
-		// Css file.
-		$wcsp_options = get_option( 'sp_wcsp_settings', true );
-		if ( $wcsp_options['wcsp_fa_css'] ) {
-			wp_enqueue_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), SP_WCS_VERSION, 'all' );
-		}
-		wp_enqueue_style( 'woo-category-slider-grid', SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), SP_WCS_VERSION, 'all' );
-
-		// Js file.
-
-		$wcsp_options = get_option( 'sp_wcsp_settings', true );
-		if ( $wcsp_options['wcsp_swiper_js'] ) {
-			wp_enqueue_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-		}
-		wp_enqueue_script( 'sp-wcs-swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-		wp_enqueue_script( 'sp-wcs-preloader', SP_WCS_URL . 'public/js/preloader' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-		wp_enqueue_script( SP_WCS_PLUGIN_NAME . '-admin-js', SP_WCS_URL . 'admin/js/woo-category-slider-admin.min.js', array( 'jquery' ), SP_WCS_VERSION, true );
+	/**
+	 * Enqueue the JavaScript for the elementor block area.
+	 *
+	 * @since   1.4.4
+	 */
+	public function wcs_addons_enqueue_scripts() {
+		/**
+		 * This function is provided for demonstration purposes only.
+		 *
+		 * An instance of this class should be passed to the run() function
+		 * defined in Woo_Category_Slider_Loader as all of the hooks are defined
+		 * in that particular class.
+		 *
+		 * The Woo_Category_Slider_Loader will then create the relationship
+		 * between the defined hooks and the functions defined in this
+		 * class.
+		 */
+		wp_enqueue_script( 'sp-wcs-swiper-js' );
+		wp_enqueue_script( 'sp-wcs-preloader' );
+		wp_enqueue_script( 'sp-wcs-swiper-config' );
+		wp_enqueue_script( 'woo-category-slider-grid-admin-js' );
 	}
 
 	/**

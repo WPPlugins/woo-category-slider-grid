@@ -205,7 +205,6 @@ class Woo_Category_Slider_Shortcode {
 		$output      = '';
 		$data_slider = '';
 		if ( 'slider' === $layout_preset ) {
-			wp_enqueue_style( 'sp-wcs-swiper' );
 			wp_enqueue_script( 'sp-wcs-swiper-js' );
 			wp_enqueue_script( 'sp-wcs-swiper-config' );
 			$data_slider = 'data-slider=\'{
@@ -252,7 +251,6 @@ class Woo_Category_Slider_Shortcode {
 				break;
 		}
 
-		ob_start();
 		$nav_top_right = '';
 		if ( 'show' === $navigation && 'slider' === $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
 			$nav_top_right = 'nav-top-right';
@@ -286,13 +284,28 @@ class Woo_Category_Slider_Shortcode {
 	 */
 	public function sp_wcsp_shortcode_attr( $attributes ) {
 
-		if ( empty( $attributes['id'] ) ) {
+		if ( empty( $attributes['id'] ) || 'sp_wcslider' !== get_post_type( $attributes['id'] ) || 'trash' === get_post_status( $attributes['id'] ) ) {
 			return;
 		}
-		$post_id        = $attributes['id'];
+		$post_id        = esc_attr( intval( $attributes['id'] ) );
 		$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
 		$title          = get_the_title( $post_id );
 
+		ob_start();
+		// Stylesheet loading problem solving here. Shortcode id to push page id option for getting how many shortcode in the page.
+		$get_page_data      = Woo_Category_Slider_Public::get_page_data();
+		$found_generator_id = $get_page_data['generator_id'];
+		// This shortcode id not in page id option. Enqueue stylesheets in shortcode.
+		if ( ! is_array( $found_generator_id ) || ! $found_generator_id || ! in_array( $post_id, $found_generator_id ) ) {
+			wp_enqueue_style( 'sp-wcs-swiper' );
+			wp_enqueue_style( 'sp-wcs-font-awesome' );
+			wp_enqueue_style( 'woo-category-slider-grid' );
+			// Load dynamic style.
+			$dynamic_style = Woo_Category_Slider_Public::load_dynamic_style( $post_id, $shortcode_meta );
+			echo '<style id="sp_category_dynamic_css' . $post_id . '">' . wp_strip_all_tags( $dynamic_style['dynamic_css'] ) . '</style>'; // phpcs:ignore
+		}
+		// Update options if the existing shortcode id option not found.
+		Woo_Category_Slider_Public::wcs_db_options_update( $post_id, $get_page_data );
 		self::sp_wcsp_html_show( $post_id, $shortcode_meta, $title );
 		return ob_get_clean();
 	}

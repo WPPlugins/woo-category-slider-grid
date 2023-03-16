@@ -52,18 +52,9 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 			/**
 			* Register block editor css file enqueue for backend.
 			*/
-			$wcsp_options = get_option( 'sp_wcsp_settings', true );
-			// CSS Files.
-			if ( $wcsp_options['wcsp_swiper_css'] ) {
-				wp_enqueue_style( 'sp-wcs-swiper', SP_WCS_URL . 'public/css/swiper' . $this->suffix . '.css', array(), SP_WCS_VERSION, 'all' );
-			}
-			if ( $wcsp_options['wcsp_fa_css'] ) {
-				wp_enqueue_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), SP_WCS_VERSION, 'all' );
-			}
-			wp_enqueue_style( SP_WCS_PLUGIN_NAME, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), SP_WCS_VERSION, 'all' );
-			// Js File.
-			wp_enqueue_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-
+			wp_enqueue_style( 'sp-wcs-swiper' );
+			wp_enqueue_style( 'sp-wcs-font-awesome' );
+			wp_enqueue_style( 'woo-category-slider-grid' );
 		}
 
 		/**
@@ -103,15 +94,10 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 			/**
 			 * Register block editor js file enqueue for backend.
 			 */
-			$wcsp_options   = get_option( 'sp_wcsp_settings', true );
-			$dequeue_swiper = isset( $wcsp_options['wcsp_swiper_js'] ) ? $wcsp_options['wcsp_swiper_js'] : '';
-			if ( $dequeue_swiper ) {
-				wp_register_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-			}
-			wp_register_script( 'sp-wcs-swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
+			wp_register_script( 'sp-wcs-gb_swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
 
 			wp_localize_script(
-				'sp-wcs-swiper-config',
+				'sp-wcs-gb_swiper-config',
 				'sp_woo_category_slider_load_script',
 				array(
 					'ajax_url'      => admin_url( 'admin-ajax.php' ),
@@ -154,7 +140,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 					// Enqueue blocks.editor.build.js in the editor only.
 					'editor_script'   => array(
 						'sp-wcs-swiper-js',
-						'sp-wcs-swiper-config',
+						'sp-wcs-gb_swiper-config',
 					),
 					// Enqueue blocks.editor.build.css in the editor only.
 					'editor_style'    => array(),
@@ -169,7 +155,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 		 * @param string $attributes Shortcode.
 		 * @return string
 		 */
-		public function woo_category_slider_pro_render_shortcode( $attributes, $post_id, $shortcode_meta ) {
+		public function woo_category_slider_pro_render_shortcode( $attributes ) {
 
 			if ( $attributes['preview'] ) {
 				return '<div class="sp_wcs_shortcode_block_preview_image"><img src="' . SP_WCS_URL . 'src/Admin/GutenbergBlock/src/wp-team-block-preview.svg"/></div>';
@@ -183,19 +169,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 				return do_shortcode( '[woocatslider id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' );
 			}
 
-			$post_id        = $attributes['shortcode'];
-			$shortcode_meta = get_post_meta( $attributes['shortcode'], 'sp_wcsp_shortcode_options', true );
-			$wcsp_options   = get_option( 'sp_wcsp_settings', true );
-			$dynamic_style  = '';
-			include SP_WCS_PATH . '/public/dynamic-style.php';
-			$wcsp_custom_css = $wcsp_options['wcsp_custom_css'];
-			if ( ! empty( $wcsp_custom_css ) ) {
-				$dynamic_style .= $wcsp_custom_css;
-			}
-			// Add dynamic style.
-			$style = '<style>' . $dynamic_style . '</style>';
-
-			return $style . '<div id="' . uniqid() . '">' . do_shortcode( '[woocatslider id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' ) . '</div>';
+			return '<div id="' . uniqid() . '">' . do_shortcode( '[woocatslider id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' ) . '</div>';
 		}
 	}
 }

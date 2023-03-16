@@ -177,12 +177,11 @@ class Woo_Category_Slider_Admin {
 	}
 
 	/**
-	 * Register the stylesheets for the admin area.
+	 * Register the stylesheets for the live preview and the Admin area.
 	 *
-	 * @since    1.0.0
+	 * @since    1.3.0
 	 */
-	public function enqueue_styles() {
-
+	public function admin_enqueue_scripts() {
 		/**
 		 * This function is provided for demonstration purposes only.
 		 *
@@ -194,42 +193,18 @@ class Woo_Category_Slider_Admin {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-
 		$current_screen        = get_current_screen();
 		$the_current_post_type = $current_screen->post_type;
-		if ( 'sp_wcslider' === $the_current_post_type ) {
-			wp_enqueue_style( 'font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), SP_WCS_VERSION, 'all' );
-		}
 		wp_enqueue_style( 'wcsp-fontello', SP_WCS_URL . 'admin/css/fontello.min.css', array(), SP_WCS_VERSION, 'all' );
-		wp_enqueue_style( SP_WCS_PLUGIN_NAME . '-admin', SP_WCS_URL . 'admin/css/woo-category-slider-admin' . $this->suffix . '.css', array(), SP_WCS_VERSION, 'all' );
-
-	}
-
-	/**
-	 * Register the JavaScript for the admin area.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_scripts() {
-
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Woo_Category_Slider_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Woo_Category_Slider_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		$current_screen        = get_current_screen();
-		$the_current_post_type = $current_screen->post_type;
+		wp_enqueue_style( 'woo-category-slider-grid-admin' );
 		if ( 'sp_wcslider' === $the_current_post_type ) {
-			wp_enqueue_script( SP_WCS_PLUGIN_NAME . '-admin-js', SP_WCS_URL . 'admin/js/woo-category-slider-admin' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-		}
+			wp_enqueue_style( 'sp-wcs-swiper' );
+			wp_enqueue_style( 'sp-wcs-font-awesome' );
+			wp_enqueue_style( 'woo-category-slider-grid' );
 
+			wp_enqueue_script( 'sp-wcs-swiper-js' );
+			wp_enqueue_script( 'woo-category-slider-grid-admin-js' );
+		}
 	}
 
 	/**
@@ -341,7 +316,7 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function admin_footer( $text ) {
 		$screen = get_current_screen();
-		if ( 'sp_wcslider' == $screen->post_type ) {
+		if ( 'sp_wcslider' === $screen->post_type ) {
 			$url  = 'https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post';
 			$text = sprintf( __( 'If you like <strong>Category Slider for WooCommerce</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-category-slider-grid' ), $url );
 		}

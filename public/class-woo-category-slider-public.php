@@ -50,11 +50,9 @@ class Woo_Category_Slider_Public {
 	 * @param string $version The version of this plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
-
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
 		$this->suffix      = defined( 'WP_DEBUG' ) && WP_DEBUG ? '' : '.min';
-
 	}
 
 	/**
@@ -74,101 +72,162 @@ class Woo_Category_Slider_Public {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
+		$get_page_data      = self::get_page_data();
+		$found_generator_id = $get_page_data['generator_id'];
+		if ( $found_generator_id ) {
+			/* Load dynamic style in the header based on found shortcode on the page. */
+			$dynamic_style = self::load_dynamic_style( $found_generator_id );
+			wp_enqueue_style( 'sp-wcs-swiper' );
+			wp_enqueue_style( 'sp-wcs-font-awesome' );
+			wp_enqueue_style( 'woo-category-slider-grid' );
+			wp_add_inline_style( 'woo-category-slider-grid', wp_strip_all_tags( $dynamic_style['dynamic_css'] ) );
+		}
 
-		$wcsp_options = get_option( 'sp_wcsp_settings', true );
-		// CSS Files.
-		if ( $wcsp_options['wcsp_swiper_css'] ) {
+	}
+
+	/**
+	 * Register the All scripts for the public-facing side of the site.
+	 *
+	 * @since    2.0
+	 */
+	public function register_all_scripts() {
+		$setting_options      = get_option( 'sp_wcsp_settings' );
+		$enqueue_swiper       = isset( $setting_options['wcsp_swiper_css'] ) ? $setting_options['wcsp_swiper_css'] : true;
+		$enqueue_swiper_js    = isset( $setting_options['wcsp_swiper_js'] ) ? $setting_options['wcsp_swiper_js'] : true;
+		$enqueue_font_awesome = isset( $setting_options['wcsp_fa_css'] ) ? $setting_options['wcsp_fa_css'] : true;
+		/**
+		 *  Register the All style for the public-facing side of the site.
+		 */
+		if ( $enqueue_swiper ) {
 			wp_register_style( 'sp-wcs-swiper', SP_WCS_URL . 'public/css/swiper' . $this->suffix . '.css', array(), $this->version, 'all' );
 		}
-		if ( $wcsp_options['wcsp_fa_css'] ) {
+		if ( $enqueue_font_awesome ) {
 			wp_register_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), $this->version, 'all' );
 		}
-		wp_register_style( $this->plugin_name, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
-		$wcsp_options = get_option( 'sp_wcsp_settings' );
-		$custom_css   = isset( $wcsp_options['wcsp_custom_css'] ) ? trim( html_entity_decode( $wcsp_options['wcsp_custom_css'] ) ) : '';
+		wp_register_style( 'woo-category-slider-grid', SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
+		// Style for admin facing side of the plugin.
+		wp_register_style( 'woo-category-slider-grid-admin', SP_WCS_URL . 'admin/css/woo-category-slider-admin' . $this->suffix . '.css', array(), SP_WCS_VERSION, 'all' );
 
-		$wcs_posts     = new WP_Query(
-			array(
-				'post_type'      => 'sp_wcslider',
-				'posts_per_page' => 500,
-				'fields'         => 'ids',
-			)
+		/**
+		 *  Register the All scripts for the public-facing side of the site.
+		 */
+		if ( $enqueue_swiper_js ) {
+			wp_register_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
+		}
+		wp_register_script( 'sp-wcs-preloader', SP_WCS_URL . 'public/js/preloader' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
+		wp_register_script( 'sp-wcs-swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
+
+		// Scripts for admin notice.
+		wp_register_script( 'woo-category-slider-grid-admin-js', SP_WCS_URL . 'admin/js/woo-category-slider-admin' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
+
+	}
+
+	/**
+	 * Delete page shortcode ids array option on save
+	 *
+	 * @param  int $post_ID current post id.
+	 * @return void
+	 */
+	public function delete_page_wcs_option_on_save( $post_ID ) {
+		if ( is_multisite() ) {
+			$option_key = 'sp_category_slider_page_id' . get_current_blog_id() . $post_ID;
+			if ( get_site_option( $option_key ) ) {
+				delete_site_option( $option_key );
+			}
+		} else {
+			if ( get_option( 'sp_category_slider_page_id' . $post_ID ) ) {
+				delete_option( 'sp_category_slider_page_id' . $post_ID );
+			}
+		}
+	}
+
+	/**
+	 * Gets the existing shortcode-id, page-id and option-key from the current page.
+	 *
+	 * @return array
+	 */
+	public static function get_page_data() {
+		$current_page_id    = get_queried_object_id();
+		$option_key         = 'sp_product_slider_page_id' . $current_page_id;
+		$found_generator_id = get_option( $option_key );
+		if ( is_multisite() ) {
+			$option_key         = 'sp_product_slider_page_id' . get_current_blog_id() . $current_page_id;
+			$found_generator_id = get_site_option( $option_key );
+		}
+		$get_page_data = array(
+			'page_id'      => $current_page_id,
+			'generator_id' => $found_generator_id,
+			'option_key'   => $option_key,
 		);
-		$slider_ids    = $wcs_posts->posts;
+		return $get_page_data;
+	}
+
+	/**
+	 * Load dynamic style of the existing shortcode id.
+	 *
+	 * @param  mixed $found_generator_id to push id option for getting how many shortcode in the page.
+	 * @param  mixed $shortcode_meta to push all options.
+	 * @return array dynamic style and typography use in the specific shortcode.
+	 */
+	public static function load_dynamic_style( $found_generator_id, $shortcode_meta = '' ) {
 		$dynamic_style = '';
-		foreach ( $slider_ids as $post_id ) {
-			$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
+		$custom_css    = trim( html_entity_decode( get_option( 'sp_wcsp_settings' )['wcsp_custom_css'] ) );
+		// If multiple shortcode found in the page.
+		if ( is_array( $found_generator_id ) ) {
+			foreach ( $found_generator_id as $post_id ) {
+				if ( $post_id && is_numeric( $post_id ) && get_post_status( $post_id ) !== 'trash' ) {
+					$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
+					include SP_WCS_PATH . '/public/dynamic-style.php';
+				}
+			}
+		} else {
+			// If single shortcode found in the page.
+			$post_id = $found_generator_id;
 			include SP_WCS_PATH . '/public/dynamic-style.php';
 		}
+		// Custom css merge with dynamic style.
 		if ( ! empty( $custom_css ) ) {
 			$dynamic_style .= $custom_css;
 		}
-		$dynamic_style = Woo_Category_Slider_Shortcode::minify_output( $dynamic_style );
-		wp_enqueue_style( 'sp-wcs-font-awesome' );
-		wp_enqueue_style( 'woo-category-slider-grid' );
-		wp_add_inline_style( 'woo-category-slider-grid', $dynamic_style );
-
-	}
-	/**
-	 * Register the stylesheets for the live preview.
-	 *
-	 * @since    1.3.0
-	 */
-	public function admin_enqueue_styles() {
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Woo_Category_Slider_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Woo_Category_Slider_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		$wcsp_options = get_option( 'sp_wcsp_settings', true );
-		// CSS Files.
-		if ( $wcsp_options['wcsp_swiper_css'] ) {
-			wp_enqueue_style( 'sp-wcs-swiper', SP_WCS_URL . 'public/css/swiper' . $this->suffix . '.css', array(), $this->version, 'all' );
-		}
-		if ( $wcsp_options['wcsp_fa_css'] ) {
-			wp_enqueue_style( 'sp-wcs-font-awesome', SP_WCS_URL . 'public/css/font-awesome.min.css', array(), $this->version, 'all' );
-		}
-		wp_enqueue_style( $this->plugin_name, SP_WCS_URL . 'public/css/woo-category-slider-public' . $this->suffix . '.css', array(), $this->version, 'all' );
-
-		// Js File.
-		wp_enqueue_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
-
+		$dynamic_style = array(
+			'dynamic_css' => Woo_Category_Slider_Shortcode::minify_output( $dynamic_style ),
+		);
+		return $dynamic_style;
 	}
 
 	/**
-	 * Register the JavaScript for the public-facing side of the site.
+	 * If the option does not exist, it will be created.
 	 *
-	 * @since    1.0.0
+	 * It will be serialized before it is inserted into the database.
+	 *
+	 * @param  string $post_id existing shortcode id.
+	 * @param  array  $get_page_data get current page-id, shortcode-id and option-key from the page.
+	 * @return void
 	 */
-	public function enqueue_scripts() {
-
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Woo_Category_Slider_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Woo_Category_Slider_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		$wcsp_options = get_option( 'sp_wcsp_settings', true );
-
-		if ( $wcsp_options['wcsp_swiper_js'] ) {
-			wp_register_script( 'sp-wcs-swiper-js', SP_WCS_URL . 'public/js/swiper' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
+	public static function wcs_db_options_update( $post_id, $get_page_data ) {
+		$found_generator_id = $get_page_data['generator_id'];
+		$option_key         = $get_page_data['option_key'];
+		$current_page_id    = $get_page_data['page_id'];
+		if ( $found_generator_id ) {
+			$found_generator_id = is_array( $found_generator_id ) ? $found_generator_id : array( $found_generator_id );
+			if ( ! in_array( $post_id, $found_generator_id ) || empty( $found_generator_id ) ) {
+				// If not found the shortcode id in the page options.
+				array_push( $found_generator_id, $post_id );
+				if ( is_multisite() ) {
+					update_site_option( $option_key, $found_generator_id );
+				} else {
+					update_option( $option_key, $found_generator_id );
+				}
+			}
+		} else {
+			// If option not set in current page add option.
+			if ( $current_page_id ) {
+				if ( is_multisite() ) {
+					add_site_option( $option_key, array( $post_id ) );
+				} else {
+					add_option( $option_key, array( $post_id ) );
+				}
+			}
 		}
-		wp_register_script( 'sp-wcs-swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
-		wp_register_script( 'sp-wcs-preloader', SP_WCS_URL . 'public/js/preloader' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
-
 	}
-
 }

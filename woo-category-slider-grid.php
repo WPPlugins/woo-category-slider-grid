@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.12
+ * Version:           1.4.13
  * Author:            ShapedPlugin
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -19,7 +19,7 @@
  * Requires at least: 5.0
  * Requires PHP: 5.6
  * WC requires at least: 4.5
- * WC tested up to: 7.1.0
+ * WC tested up to: 7.3.0
  */
 
 // If this file is called directly, abort.
@@ -64,7 +64,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.12';
+	protected $version = '1.4.13';
 
 	/**
 	 * Holds class object
@@ -99,13 +99,11 @@ class Woo_Category_Slider {
 	 * @since    1.0.0
 	 */
 	public function setup() {
-
 		$this->define_constants();
 		$this->load_dependencies();
 		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
-
 	}
 
 	/**
@@ -180,7 +178,6 @@ class Woo_Category_Slider {
 		require_once SP_WCS_PATH . 'admin/preview/class-woo-category-slider-preview.php';
 
 		$this->loader = new Woo_Category_Slider_Loader();
-
 	}
 
 	/**
@@ -197,7 +194,6 @@ class Woo_Category_Slider {
 		$plugin_i18n = new Woo_Category_Slider_i18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -219,8 +215,7 @@ class Woo_Category_Slider {
 		$this->loader->add_action( 'wp_ajax_wcsp_export_shortcodes', $import_export, 'export_shortcodes' );
 		$this->loader->add_action( 'wp_ajax_wcsp_import_shortcodes', $import_export, 'import_shortcodes' );
 
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
+		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'admin_enqueue_scripts' );
 		$this->loader->add_action( 'init', $plugin_cpt, 'register_post_type' );
 		$this->loader->add_action( 'admin_menu', $plugin_premium, 'premium_page', 90 );
 		$this->loader->add_action( 'admin_menu', $plugin_help, 'help_page', 80 );
@@ -251,7 +246,6 @@ class Woo_Category_Slider {
 			require_once SP_WCS_PATH . 'admin/class-woo-category-slider-element-shortcode-addons.php';
 			require_once SP_WCS_PATH . 'admin/class-woo-category-slider-element-shortcode-addons-deprecated.php';
 		}
-
 	}
 
 	/**
@@ -265,11 +259,9 @@ class Woo_Category_Slider {
 
 		$plugin_public    = new Woo_Category_Slider_Public( $this->get_plugin_name(), $this->get_version() );
 		$plugin_shortcode = new Woo_Category_Slider_Shortcode( $this->get_plugin_name(), $this->get_version() );
-
+		$this->loader->add_action( 'wp_loaded', $plugin_public, 'register_all_scripts' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_public, 'admin_enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-
+		$this->loader->add_action( 'save_post', $plugin_public, 'delete_page_wcs_option_on_save' );
 	}
 
 	/**
@@ -327,12 +319,9 @@ function run_woo_category_slider() {
 
 	$plugin = Woo_Category_Slider::init();
 	$plugin->run();
-
 }
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 if ( ! ( is_plugin_active( 'woo-category-slider-pro/woo-category-slider-pro.php' ) || is_plugin_active_for_network( 'woo-category-slider-pro/woo-category-slider-pro.php' ) ) ) {
 	run_woo_category_slider();
-
-	require_once plugin_dir_path( __FILE__ ) . 'deprecated/woo-category-slider.php';
 }

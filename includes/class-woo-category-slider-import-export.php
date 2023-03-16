@@ -70,7 +70,12 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 		public function export_shortcodes() {
 			$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 			if ( ! wp_verify_nonce( $nonce, 'spf_options_nonce' ) ) {
-				die();
+				wp_send_json_error(
+					array(
+						'message' => __( 'Error: Invalid nonce verification!', 'woo-category-slider-grid' ),
+					),
+					401
+				);
 			}
 			$shortcode_ids = isset( $_POST['wcsp_ids'] ) ? $_POST['wcsp_ids'] : ''; // phpcs:ignore
 
@@ -156,7 +161,12 @@ if ( ! class_exists( 'Woo_Category_Slider_Import_Export' ) ) {
 		public function import_shortcodes() {
 			$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 			if ( ! wp_verify_nonce( $nonce, 'spf_options_nonce' ) ) {
-				die();
+				wp_send_json_error(
+					array(
+						'message' => __( 'Error: Invalid nonce verification!', 'woo-category-slider-grid' ),
+					),
+					401
+				);
 			}
 			$data       = isset( $_POST['shortcode'] ) ? wp_kses_data( wp_unslash( $_POST['shortcode'] ) ) : '';
 			$data       = json_decode( $data );

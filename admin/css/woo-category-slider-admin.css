@@ -237,3 +237,6 @@ div#sp_wcsp_shortcode_options {
 .block-editor-page .editor-styles-wrapper .sp-wcsp-slider-area i.fa {
     font-style: normal;
 }
+.block-editor-page .editor-block-list-item-woo-category-slider-shortcode .icon-wcs-icon:before {
+    margin: 0;
+}

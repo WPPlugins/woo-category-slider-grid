@@ -16,8 +16,8 @@ class Woo_Category_Slider_Review {
 	public function __construct() {
 		add_action( 'admin_notices', array( $this, 'all_admin_notice' ) );
 		add_action( 'wp_ajax_sp-woocatslider-never-show-review-notice', array( $this, 'dismiss_review_notice' ) );
-		add_action( 'wp_ajax_dismiss_wsb_notice', array( $this, 'dismiss_wsb_notice' ) );
-		add_action( 'wp_ajax_dismiss_wps_notice', array( $this, 'dismiss_wps_notice' ) );
+		add_action( 'wp_ajax_dismiss_smart_brand_notice', array( $this, 'dismiss_smart_brand_notice' ) );
+		add_action( 'wp_ajax_dismiss_product_slider_notice', array( $this, 'dismiss_product_slider_notice' ) );
 	}
 
 	/**
@@ -255,7 +255,7 @@ class Woo_Category_Slider_Review {
 	 *
 	 * @return void
 	 */
-	public function dismiss_wps_notice() {
+	public function dismiss_product_slider_notice() {
 		update_option( 'sp-wps-notice-dismissed', 1 );
 	}
 	/**
@@ -265,7 +265,7 @@ class Woo_Category_Slider_Review {
 	 *
 	 * @return void
 	 */
-	public function dismiss_wsb_notice() {
+	public function dismiss_smart_brand_notice() {
 		update_option( 'sp-wsb-notice-dismissed', 1 );
 	}
 }

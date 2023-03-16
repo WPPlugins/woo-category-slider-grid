@@ -5,13 +5,13 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 6.1.1
 Requires PHP: 5.6
-Stable tag: 1.4.12
+Stable tag: 1.4.13
 WC requires at least: 4.5
-WC tested up to: 7.1.0
+WC tested up to: 7.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display WooCommerce Categories aesthetically in a slider to your store and boost conversion rate! Highly customizable. No coding required! 
+Display WooCommerce Categories aesthetically in a slider to your store and boost conversion rate! Highly customizable. No coding required!
 
 == Description ==
 
@@ -97,7 +97,7 @@ If you can showcase your product categories in the strategic spots of your store
 * And many more options.
 
 
-= For Fast Support, Feature Request, and Bug Reporting = 
+= For Fast Support, Feature Request, and Bug Reporting =
 >Ask us at either via our [__Support__](https://shapedplugin.com/support/) or [__WordPress.org__](https://wordpress.org/support/plugin/woo-category-slider-grid/)
 
 We're really proud to serve and enhance [__WooCommerce__](https://wordpress.org/plugins/woocommerce/).
@@ -154,6 +154,13 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.13 - Jan 13, 2023 =
+* Improved: Plugin security improved.
+* Improved: Load Stylesheets in the header based on shortcodes on the page.
+* Tested: WordPress 6.1.1 compatibility.
+* Tested: WooCommerce 7.2.3 compatibility.
+* Removed: The deprecated  'woo_cat_slider'  shortcode.
 
 = 1.4.12 - Nov 24, 2022 =
 * New: The Free mode feature.
