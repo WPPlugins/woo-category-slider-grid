@@ -95,7 +95,6 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 			 * Register block editor js file enqueue for backend.
 			 */
 			wp_register_script( 'sp-wcs-gb_swiper-config', SP_WCS_URL . 'public/js/swiper-config' . $this->suffix . '.js', array( 'jquery' ), SP_WCS_VERSION, true );
-
 			wp_localize_script(
 				'sp-wcs-gb_swiper-config',
 				'sp_woo_category_slider_load_script',

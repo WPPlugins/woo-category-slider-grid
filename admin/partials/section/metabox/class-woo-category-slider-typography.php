@@ -39,14 +39,15 @@ class SP_WCS_Typography {
 					array(
 						'type'    => 'notice',
 						'style'   => 'normal',
-						'content' => __( 'To unlock the following typography(900+ Google Fonts) options, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade to Pro!</b></a>', 'woo-category-slider-grid' ),
+						'content' => __( 'To unlock the following typography(900+ Google Fonts) options, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade to Pro</b></a> only except the Slider Section Title, Category Name, Product Count, Description, and Shop Now Button color fields!', 'woo-category-slider-grid' ),
 					),
 					array(
-						'id'       => 'wpsp_section_title_font_load',
-						'type'     => 'switcherf',
-						'title'    => __( 'Load Slider Section Title Font', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'On/Off google font for the slider section title.', 'woo-category-slider-grid' ),
-						'default'  => false,
+						'id'         => 'wpsp_section_title_font_load',
+						'type'       => 'switcherf',
+						'title'      => __( 'Load Slider Section Title Font', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'On/Off google font for the slider section title.', 'woo-category-slider-grid' ),
+						'default'    => false,
+						'dependency' => array( 'wcsp_section_title', '==', 'true', true ),
 					),
 					array(
 						'id'           => 'wpsp_section_title_typography',
@@ -67,13 +68,15 @@ class SP_WCS_Typography {
 						),
 						'preview'      => 'always',
 						'preview_text' => 'Slider Section Title',
+						'dependency'   => array( 'wcsp_section_title', '==', 'true' ),
 					),
 					array(
-						'id'       => 'wcsp_cat_name_font_load',
-						'type'     => 'switcherf',
-						'title'    => __( 'Load Category Name Font', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'On/Off google font for the category name.', 'woo-category-slider-grid' ),
-						'default'  => false,
+						'id'         => 'wcsp_cat_name_font_load',
+						'type'       => 'switcherf',
+						'title'      => __( 'Load Category Name Font', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'On/Off google font for the category name.', 'woo-category-slider-grid' ),
+						'default'    => false,
+						'dependency' => array( 'wcsp_cat_name', '==', 'true' ),
 					),
 					array(
 						'id'           => 'wcsp_cat_name_typography',
@@ -95,13 +98,15 @@ class SP_WCS_Typography {
 						),
 						'preview'      => 'always',
 						'preview_text' => 'Kids Fashion',
+						'dependency'   => array( 'wcsp_cat_name', '==', 'true' ),
 					),
 					array(
-						'id'       => 'wcsp_product_count_font_load',
-						'type'     => 'switcherf',
-						'title'    => __( 'Load Product Count Font', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'On/Off google font for the product count.', 'woo-category-slider-grid' ),
-						'default'  => false,
+						'id'         => 'wcsp_product_count_font_load',
+						'type'       => 'switcherf',
+						'title'      => __( 'Load Product Count Font', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'On/Off google font for the product count.', 'woo-category-slider-grid' ),
+						'default'    => false,
+						'dependency' => array( 'wcsp_cat_product_count', '==', 'true' ),
 					),
 					array(
 						'id'           => 'wcsp_product_count_typography',
@@ -121,6 +126,7 @@ class SP_WCS_Typography {
 						),
 						'preview'      => 'always',
 						'preview_text' => '23 Products',
+						'dependency'   => array( 'wcsp_cat_product_count', '==', 'true' ),
 					),
 					array(
 						'id'       => 'wcsp_child_cat_font_load',
@@ -132,6 +138,7 @@ class SP_WCS_Typography {
 					array(
 						'id'           => 'wcsp_child_cat_typography',
 						'type'         => 'typography',
+						'class'        => 'wcsp_child_cat_typography',
 						'title'        => __( 'Child Category Font', 'woo-category-slider-grid' ),
 						'subtitle'     => __( 'Set child category font properties.', 'woo-category-slider-grid' ),
 						'hover-color'  => true,
@@ -160,6 +167,7 @@ class SP_WCS_Typography {
 					array(
 						'id'           => 'wcsp_custom_text_typography',
 						'type'         => 'typography',
+						'class'        => 'wcsp_custom_text_typography',
 						'title'        => __( 'Custom Text Font', 'woo-category-slider-grid' ),
 						'subtitle'     => __( 'Set custom text font properties.', 'woo-category-slider-grid' ),
 						'default'      => array(
@@ -177,11 +185,13 @@ class SP_WCS_Typography {
 						'preview_text' => 'Black Friday Offer 50% Off',
 					),
 					array(
-						'id'       => 'wcsp_description_font_load',
-						'type'     => 'switcherf',
-						'title'    => __( 'Load Description Font', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'On/Off google font for the description.', 'woo-category-slider-grid' ),
-						'default'  => false,
+						'id'         => 'wcsp_description_font_load',
+						'type'       => 'switcherf',
+						'title'      => __( 'Load Description Font', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'On/Off google font for the description.', 'woo-category-slider-grid' ),
+						'default'    => false,
+						'dependency' => array( 'wcsp_cat_description', '==', 'true' ),
+
 					),
 					array(
 						'id'           => 'wcsp_description_typography',
@@ -201,13 +211,17 @@ class SP_WCS_Typography {
 						),
 						'preview'      => 'always',
 						'preview_text' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer semper congue ultricies. Suspendisse a congue magna. Fusce at lacinia risus.',
+						'dependency'   => array( 'wcsp_cat_description', '==', 'true' ),
+
 					),
 					array(
-						'id'       => 'wcsp_shop_now_font_load',
-						'type'     => 'switcherf',
-						'title'    => __( 'Load Shop Now Button Font', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'On/Off google font for the shop now button.', 'woo-category-slider-grid' ),
-						'default'  => false,
+						'id'         => 'wcsp_shop_now_font_load',
+						'type'       => 'switcherf',
+						'title'      => __( 'Load Shop Now Button Font', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'On/Off google font for the shop now button.', 'woo-category-slider-grid' ),
+						'default'    => false,
+						'dependency' => array( 'wcsp_cat_shop_now_button', '==', 'true' ),
+
 					),
 					array(
 						'id'           => 'wcsp_shop_now_typography',
@@ -229,6 +243,7 @@ class SP_WCS_Typography {
 						),
 						'preview'      => 'always',
 						'preview_text' => 'Shop Now',
+						'dependency'   => array( 'wcsp_cat_shop_now_button', '==', 'true' ),
 					),
 
 				), // End of fields array.

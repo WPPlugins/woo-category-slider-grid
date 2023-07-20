@@ -85,11 +85,11 @@ class Woo_Category_Slider_Shortcode {
 
 		// Columns.
 		$column        = isset( $shortcode_meta['wcsp_number_of_column'] ) ? $shortcode_meta['wcsp_number_of_column'] : '';
-		$large_desktop = isset( $column['large_desktop'] ) ? $column['large_desktop'] : '';
-		$desktop       = isset( $column['desktop'] ) ? $column['desktop'] : '';
-		$laptop        = isset( $column['laptop'] ) ? $column['laptop'] : '';
-		$tablet        = isset( $column['tablet'] ) ? $column['tablet'] : '';
-		$mobile        = isset( $column['mobile'] ) ? $column['mobile'] : '';
+		$large_desktop = ! empty( $column['large_desktop'] ) ? $column['large_desktop'] : '4';
+		$desktop       = ! empty( $column['desktop'] ) ? $column['desktop'] : '3';
+		$laptop        = ! empty( $column['laptop'] ) ? $column['laptop'] : '2';
+		$tablet        = ! empty( $column['tablet'] ) ? $column['tablet'] : '2';
+		$mobile        = ! empty( $column['mobile'] ) ? $column['mobile'] : '1';
 
 		$child_categories = isset( $shortcode_meta['wcsp_child_categories'] ) ? $shortcode_meta['wcsp_child_categories'] : '';
 
@@ -137,7 +137,7 @@ class Woo_Category_Slider_Shortcode {
 		//
 		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && $shortcode_meta['wcsp_section_title'] ? $shortcode_meta['wcsp_section_title'] : false;
 		$section_title_margin = isset( $shortcode_meta['wcsp_section_title_margin'] ) ? $shortcode_meta['wcsp_section_title_margin'] : '';
-		$space_between_cat    = isset( $shortcode_meta['wcsp_space_between_cat'] ) && ! empty( $shortcode_meta['wcsp_space_between_cat']['all'] ) ? $shortcode_meta['wcsp_space_between_cat']['all'] : '0';
+		$space_between_cat    = isset( $shortcode_meta['wcsp_space_between_cat']['all'] ) ? (int) $shortcode_meta['wcsp_space_between_cat']['all'] : '20';
 		$content_position     = isset( $shortcode_meta['wcsp_cat_content_position'] ) ? $shortcode_meta['wcsp_cat_content_position'] : 'thumb_above_cont_below';
 
 		// Category content.
@@ -289,7 +289,11 @@ class Woo_Category_Slider_Shortcode {
 		}
 		$post_id        = esc_attr( intval( $attributes['id'] ) );
 		$shortcode_meta = get_post_meta( $post_id, 'sp_wcsp_shortcode_options', true );
-		$title          = get_the_title( $post_id );
+		// check the shortcode options existence.
+		if ( ! is_array( $shortcode_meta ) ) {
+			return;
+		}
+		$title = get_the_title( $post_id );
 
 		ob_start();
 		// Stylesheet loading problem solving here. Shortcode id to push page id option for getting how many shortcode in the page.

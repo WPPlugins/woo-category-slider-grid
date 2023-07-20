@@ -45,18 +45,18 @@ class SP_WCS_Display {
 						'text_width' => 80,
 						'default'    => true,
 					),
-					array(
-						'id'         => 'wcsp_section_title_color',
-						'type'       => 'color',
-						'title'      => __( 'Section Title Color', 'woo-category-slider-grid' ),
-						'subtitle'   => __( 'Set color for category showcase section title.', 'woo-category-slider-grid' ),
-						'default'    => '#444444',
-						'dependency' => array(
-							'wcsp_section_title',
-							'==',
-							'true',
-						),
-					),
+					// array(
+					// 'id'         => 'wcsp_section_title_color',
+					// 'type'       => 'color',
+					// 'title'      => __( 'Section Title Color', 'woo-category-slider-grid' ),
+					// 'subtitle'   => __( 'Set color for category showcase section title.', 'woo-category-slider-grid' ),
+					// 'default'    => '#444444',
+					// 'dependency' => array(
+					// 'wcsp_section_title',
+					// '==',
+					// 'true',
+					// ),
+					// ),
 					array(
 						'id'          => 'wcsp_section_title_margin',
 						'type'        => 'spacing',
@@ -224,18 +224,6 @@ class SP_WCS_Display {
 						'default'    => true,
 					),
 					array(
-						'id'         => 'wcsp_cat_name_color',
-						'type'       => 'color',
-						'title'      => __( 'Category Name Color', 'woo-category-slider-grid' ),
-						'subtitle'   => __( 'Set category name color.', 'woo-category-slider-grid' ),
-						'default'    => '#444444',
-						'dependency' => array(
-							'wcsp_cat_name',
-							'==',
-							'true',
-						),
-					),
-					array(
 						'id'          => 'wcsp_cat_name_margin',
 						'type'        => 'spacing',
 						'class'       => 'wcsp-cat-name-margin',
@@ -299,18 +287,6 @@ class SP_WCS_Display {
 						'dependency' => array( 'wcsp_cat_name|wcsp_cat_product_count', '==|==', 'true|true' ),
 					),
 					array(
-						'id'         => 'wcsp_product_count_color',
-						'type'       => 'color',
-						'title'      => __( 'Product Count Color', 'woo-category-slider-grid' ),
-						'subtitle'   => __( 'Set product count color.', 'woo-category-slider-grid' ),
-						'default'    => '#777777',
-						'dependency' => array(
-							'wcsp_cat_product_count_position|wcsp_cat_product_count|wcsp_cat_name',
-							'==|==|==',
-							'under_cat|true|true',
-						),
-					),
-					array(
 						'id'          => 'wcsp_product_count_margin',
 						'type'        => 'spacing',
 						'title'       => __( 'Product Count Margin', 'woo-category-slider-grid' ),
@@ -355,18 +331,6 @@ class SP_WCS_Display {
 						'text_off'   => __( 'Hide', 'woo-category-slider-grid' ),
 						'text_width' => 80,
 						'default'    => true,
-					),
-					array(
-						'id'         => 'wcsp_description_color',
-						'type'       => 'color',
-						'title'      => __( 'Description Color', 'woo-category-slider-grid' ),
-						'subtitle'   => __( 'Set description color.', 'woo-category-slider-grid' ),
-						'default'    => '#444444',
-						'dependency' => array(
-							'wcsp_cat_description',
-							'==',
-							'true',
-						),
 					),
 					array(
 						'id'          => 'wcsp_description_margin',
@@ -420,14 +384,10 @@ class SP_WCS_Display {
 						'title'      => __( 'Shop Now Button Color', 'woo-category-slider-grid' ),
 						'subtitle'   => __( 'Set shop now button color.', 'woo-category-slider-grid' ),
 						'options'    => array(
-							'color'            => __( 'Color', 'woo-category-slider-grid' ),
-							'hover_color'      => __( 'Hover Color', 'woo-category-slider-grid' ),
 							'background'       => __( 'Background', 'woo-category-slider-grid' ),
 							'hover_background' => __( 'Hover Background', 'woo-category-slider-grid' ),
 						),
 						'default'    => array(
-							'color'            => '#ffffff',
-							'hover_color'      => '#ffffff',
 							'background'       => '#cc2b5e',
 							'hover_background' => '#af2435',
 						),

@@ -22,7 +22,7 @@
 	margin: 0;
 	overflow: hidden;
 	text-align: center;
-	font-size: 0;
+	line-height: 0;
 }
 
 .sp-wcsp-cat-item .sp-wcsp-cat-thumbnail img {

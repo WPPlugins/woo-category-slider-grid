@@ -106,4 +106,8 @@ jQuery(document).ready(function ($) {
         }
 
     });
+    	
+	// Add class for gutenberg block.
+	$('.sp-wcsp-slider-section').addClass('sp-wcsp-loaded');
+
 });

@@ -2,11 +2,11 @@
 Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 6.2
+Tested up to: 6.2.2
 Requires PHP: 5.6
-Stable tag: 1.4.14
+Stable tag: 1.4.15
 WC requires at least: 4.5
-WC tested up to: 7.5.0
+WC tested up to: 7.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -153,6 +153,15 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.15 - Jun 21, 2023 =
+* New: The Hover Color option of Category Name.
+* Improved: The Some Color options moved to the Typography tab.
+* Fix: The text color of the category slider does not remain after upgrading to pro.
+* Fix: The Gutenberg Block preview shows only the preloader at the second reload.
+* Tested: WooCommerce 7.8.0 compatibility.
+* Tested: WordPress 6.2.2 compatibility.
+
 
 = 1.4.14 - Mar 16, 2023 =
 * Improved: The Gutenberg Block NPM packages are updated.

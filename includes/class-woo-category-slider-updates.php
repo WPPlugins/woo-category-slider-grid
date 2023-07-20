@@ -27,7 +27,8 @@ class Woo_Category_Slider_Updates {
 	 * @var array
 	 */
 	private static $updates = array(
-		'1.2.1' => 'updates/update-1.2.1.php',
+		'1.2.1'  => 'updates/update-1.2.1.php',
+		'1.4.15' => 'updates/update-1.4.15.php',
 	);
 
 	/**
