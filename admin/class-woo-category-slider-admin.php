@@ -370,7 +370,7 @@ class Woo_Category_Slider_Admin {
 		$actual_link = esc_url( ( isset( $_SERVER['HTTPS'] ) ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
 		$sign        = empty( $_GET ) ? '?' : '&';
 
-		echo '<div class="updated notice is-dismissible notice-sp-wcsp-woo"><p>';
+		echo '<div class="updated notice is-dismissible notice-sp-wcsp-woo" data-nonce="' . wp_create_nonce( 'dismiss-wcsp-woo-notice' ) . '"><p>';
 		echo wp_kses_post( 'Please ' . $type . ' <a href="' . esc_url( $actual_link . $sign . 'sp-wcsp-woo=' . $type ) . '">WooCommerce</a> plugin to make the <b>Category Slider for WooCommerce</b> work.', 'woo-category-slider-grid' );
 		echo '</p></div>';
 	}
@@ -383,7 +383,27 @@ class Woo_Category_Slider_Admin {
 	 * @return void
 	 */
 	public function dismiss_woo_notice() {
+		$nonce = isset( $_POST['ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ajax_nonce'] ) ) : '';
+		// Check the update permission and nonce verification.
+		if ( ! current_user_can( 'install_plugins' ) || ! wp_verify_nonce( $nonce, 'dismiss-wcsp-woo-notice' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Authorization failed!', 'woo-category-slider-grid' ) ), 401 );
+		}
+
 		update_option( 'sp-wcsp-woo-notice-dismissed', 1 );
+		die;
+	}
+
+	/**
+	 * Declare the compatibility of WooCommerce High-Performance Order Storage (HPOS) feature.
+	 *
+	 * @since 1.4.15
+	 *
+	 * @return void
+	 */
+	public function declare_compatibility_with_woo_hpos_feature() {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', 'woo-category-slider-grid/woo-category-slider-grid.php', true );
+		}
 	}
 
 	/**

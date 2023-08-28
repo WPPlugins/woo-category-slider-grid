@@ -73,7 +73,7 @@ class Woo_Category_Slider_Review {
 				<p>Hope that you had a good experience with the <strong>Category Slider for Woocommerce</strong>. Would you please show us a little love by rating us in the <a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank"><strong>WordPress.org</strong></a>?
 				Just a minute to rate the plugin. Thank you!</p>
 
-				<p class="sp-woocatslider-review-actions">
+				<p class="sp-woocatslider-review-actions" data-nonce="<?php echo wp_create_nonce( 'dismiss-review-notice' ) ?>">
 					<a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank" class="button button-primary notice-dismissed rate-woo-category-slider-grid">Ok, you deserve it</a>
 					<a href="#" class="notice-dismissed remind-me-later"><span class="dashicons dashicons-clock"></span>Nope, maybe later
 </a>
@@ -97,10 +97,11 @@ class Woo_Category_Slider_Review {
 						var notice_dismissed_value =  "3";
 						event.preventDefault();
 					}
-
+					var ajax_nonce =$(this).parent('.sp-woocatslider-review-actions').data('nonce');
 					$.post( ajaxurl, {
 						action: 'sp-woocatslider-never-show-review-notice',
-						notice_dismissed_data : notice_dismissed_value
+						notice_dismissed_data : notice_dismissed_value,
+						ajax_nonce : ajax_nonce
 					});
 
 					$('#sp-woocatslider-review-notice.sp-woocatslider-review-notice').hide();
@@ -119,6 +120,12 @@ class Woo_Category_Slider_Review {
 	 * @return void
 	 **/
 	public function dismiss_review_notice() {
+		$nonce = isset( $_POST['ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ajax_nonce'] ) ) : '';
+		// Check the update permission and nonce verification.
+		if ( ! current_user_can('manage_options') || ! wp_verify_nonce( $nonce, 'dismiss-review-notice' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Authorization failed!', 'woo-category-slider-grid' ) ), 401 );
+		}
+
 		$review = get_option( 'sp_woo_category_slider_review_notice_dismiss' );
 		if ( ! $review ) {
 			$review = array();
@@ -188,8 +195,9 @@ class Woo_Category_Slider_Review {
 					admin_url( 'plugin-install.php' )
 				)
 			);
+			$nonce =  wp_create_nonce( 'wps-notice' );
 
-			echo sprintf( '<div class="wps-notice notice is-dismissible"><img src="%1$s"/><div class="wps-notice-text">To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Product Slider for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wps-activate-btn">%5$s</a><a href="https://shapedplugin.com/woocommerce-product-slider/lite-version-demo/" target="_blank" class="wps-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow );
+			echo sprintf( '<div class="wps-notice notice is-dismissible" data-nonce="%7$s"><img src="%1$s"/><div class="wps-notice-text">To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Product Slider for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wps-activate-btn">%5$s</a><a href="https://shapedplugin.com/woocommerce-product-slider/lite-version-demo/" target="_blank" class="wps-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow, esc_attr($nonce) );
 		}
 
 	}
@@ -242,8 +250,9 @@ class Woo_Category_Slider_Review {
 					admin_url( 'plugin-install.php' )
 				)
 			);
+			$nonce =  wp_create_nonce( 'wsb-notice' );
 
-			echo sprintf( '<div class="wsb-notice notice is-dismissible"><img src="%1$s"/><div class="wsb-notice-text">To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Smart Brands for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wsb-activate-btn">%5$s</a><a href="https://demo.shapedplugin.com/smart-brands-for-woocommerce/" target="_blank" class="wsb-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow );
+			echo sprintf( '<div class="wsb-notice notice is-dismissible" data-nonce="%7$s"><img src="%1$s"/><div class="wsb-notice-text">To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Smart Brands for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wsb-activate-btn">%5$s</a><a href="https://demo.shapedplugin.com/smart-brands-for-woocommerce/" target="_blank" class="wsb-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow, esc_attr($nonce) );
 		}
 
 	}
@@ -256,7 +265,13 @@ class Woo_Category_Slider_Review {
 	 * @return void
 	 */
 	public function dismiss_product_slider_notice() {
+		$nonce = isset( $_POST['ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ajax_nonce'] ) ) : '';
+		// Check the update permission and nonce verification.
+		if ( ! current_user_can( 'install_plugins' ) || ! wp_verify_nonce( $nonce, 'wps-notice' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Authorization failed!', 'woo-category-slider-grid' ) ), 401 );
+		}
 		update_option( 'sp-wps-notice-dismissed', 1 );
+		die;
 	}
 	/**
 	 * Dismiss smart brand install notice message
@@ -266,7 +281,13 @@ class Woo_Category_Slider_Review {
 	 * @return void
 	 */
 	public function dismiss_smart_brand_notice() {
+		$nonce = isset( $_POST['ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ajax_nonce'] ) ) : '';
+		// Check the update permission and nonce verification.
+		if ( ! current_user_can( 'install_plugins' ) || ! wp_verify_nonce( $nonce, 'wsb-notice' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Authorization failed!', 'woo-category-slider-grid' ) ), 401 );
+		}
 		update_option( 'sp-wsb-notice-dismissed', 1 );
+		die;
 	}
 }
 

@@ -4,9 +4,9 @@ Tags: woocommerce category slider, woocommerce, product category, category slide
 Requires at least: 5.0
 Tested up to: 6.2.2
 Requires PHP: 5.6
-Stable tag: 1.4.15
+Stable tag: 1.4.16
 WC requires at least: 4.5
-WC tested up to: 7.8.0
+WC tested up to: 7.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 == Changelog ==
 
+= 1.4.16 - Jul 20, 2023 =
+* Improved: The plugin security.
+* Tested: WooCommerce High-Performance Order Storage (HPOS) feature compatibility.
+* Tested: WooCommerce 7.9.0 compatibility.
+
 = 1.4.15 - Jun 21, 2023 =
 * New: The Hover Color option of Category Name.
 * Improved: The Some Color options moved to the Typography tab.
@@ -161,7 +166,6 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 * Fix: The Gutenberg Block preview shows only the preloader at the second reload.
 * Tested: WooCommerce 7.8.0 compatibility.
 * Tested: WordPress 6.2.2 compatibility.
-
 
 = 1.4.14 - Mar 16, 2023 =
 * Improved: The Gutenberg Block NPM packages are updated.
