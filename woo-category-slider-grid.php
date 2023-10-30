@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.16
+ * Version:           1.4.17
  * Author:            ShapedPlugin LLC
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -19,7 +19,7 @@
  * Requires at least: 5.0
  * Requires PHP: 5.6
  * WC requires at least: 4.5
- * WC tested up to: 7.9.0
+ * WC tested up to: 8.0.2
  */
 
 // If this file is called directly, abort.
@@ -64,7 +64,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.16';
+	protected $version = '1.4.17';
 
 	/**
 	 * Holds class object
@@ -101,7 +101,6 @@ class Woo_Category_Slider {
 	public function setup() {
 		$this->define_constants();
 		$this->load_dependencies();
-		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
 	}
@@ -145,12 +144,6 @@ class Woo_Category_Slider {
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-loader.php';
 
 		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-i18n.php';
-
-		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once SP_WCS_PATH . 'admin/class-woo-category-slider-admin.php';
@@ -179,21 +172,6 @@ class Woo_Category_Slider {
 		$this->loader = new Woo_Category_Slider_Loader();
 	}
 
-	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Woo_Category_Slider_i18n class in order to set the domain and to register the hook
-	 * with WordPress.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 */
-	private function set_locale() {
-
-		$plugin_i18n = new Woo_Category_Slider_i18n();
-
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-	}
 
 	/**
 	 * Register all of the hooks related to the admin area functionality

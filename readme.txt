@@ -2,11 +2,11 @@
 Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
 Requires at least: 5.0
-Tested up to: 6.2.2
+Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 1.4.16
+Stable tag: 1.4.17
 WC requires at least: 4.5
-WC tested up to: 7.9.0
+WC tested up to: 8.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -153,6 +153,11 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.17 - Aug 28, 2023 =
+* Fix: The plugin admin panel translation is not working if the language file is placed in the plugin language folder.
+* Tested: WooCommerce 8.0.2 compatibility.
+* Tested: WordPress 6.3 compatibility.
 
 = 1.4.16 - Jul 20, 2023 =
 * Improved: The plugin security.

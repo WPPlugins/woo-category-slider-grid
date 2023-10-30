@@ -23,10 +23,11 @@ class Woo_Category_Slider_i18n {
 	 * @since    1.1.0
 	 */
 	public function load_plugin_textdomain() {
-
-		load_textdomain( 'woo-category-slider-grid', WP_LANG_DIR . '/woo-category-slider-grid/languages/woo-category-slider-grid-' . apply_filters( 'plugin_locale', get_locale(), 'woo-category-slider-grid' ) . '.mo' );
-		load_plugin_textdomain( 'woo-category-slider-grid', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-
+		load_plugin_textdomain(
+			'woo-category-slider-grid',
+			false,
+			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
+		);
 	}
 
 }

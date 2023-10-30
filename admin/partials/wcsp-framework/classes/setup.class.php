@@ -321,7 +321,9 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 		 * @return void
 		 */
 		public static function textdomain() {
-			load_textdomain( 'spf', self::$dir . '/languages/' . get_locale() . '.mo' );
+			require_once SP_WCS_INCLUDES . '/class-woo-category-slider-i18n.php';
+			$plugin_i18n = new Woo_Category_Slider_i18n();
+			$plugin_i18n->load_plugin_textdomain();
 		}
 
 		/**
