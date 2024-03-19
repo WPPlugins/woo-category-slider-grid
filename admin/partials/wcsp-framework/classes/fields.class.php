@@ -23,6 +23,41 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 	abstract class SP_WCS_Fields extends SP_WCS_Abstract {
 
 		/**
+		 * Field
+		 *
+		 * @var array
+		 */
+		public $field = array();
+
+		/**
+		 * Value
+		 *
+		 * @var string
+		 */
+		public $value = '';
+
+		/**
+		 * Unique
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+
+		/**
+		 * Where
+		 *
+		 * @var string
+		 */
+		public $where = '';
+
+		/**
+		 * Parent
+		 *
+		 * @var string
+		 */
+		public $parent = '';
+
+		/**
 		 * Field class constructor.
 		 *
 		 * @param array  $field The field type.
@@ -165,7 +200,7 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 							$options[ $post_obj->ID ] = isset( $post_obj->post_title ) && ! empty( $post_obj->post_title ) ? $post_obj->post_title : 'Untitled';
 						}
 					}
-
+					break;
 				case 'page':
 				case 'pages':
 					$pages = get_pages( $query_args );

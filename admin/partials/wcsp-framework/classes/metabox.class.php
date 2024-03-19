@@ -54,6 +54,18 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 		 */
 		public $post_type = array();
 		/**
+		 * Post_formats
+		 *
+		 * @var array
+		 */
+		public $post_formats = array();
+		/**
+		 * Page_templates
+		 *
+		 * @var array
+		 */
+		public $page_templates = array();
+		/**
 		 * Arguments.
 		 *
 		 * @var array

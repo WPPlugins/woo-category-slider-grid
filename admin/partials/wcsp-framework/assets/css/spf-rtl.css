@@ -128,7 +128,7 @@
  */
 .spf-content {
   margin-left: 0;
-  margin-right: 225px;
+  margin-right: 0px;
 }
 
 /**
@@ -243,7 +243,7 @@
  * 02. 07. Field: help
  */
 .spf-help {
-  right: auto;
+  right: 0;
   left: 5px;
 }
 
@@ -300,7 +300,7 @@
 .spf-notice {
   border-left: none;
   border-right-style: solid;
-  border-right-width: 4px;
+  border-right-width: 0;
 }
 
 /**
@@ -462,4 +462,74 @@
 .spf-field .spf--transparent-text {
   right: auto;
   left: 10px;
+}
+
+.spf-field-column .spf--input {
+  float: right;
+}
+
+.spf-field-border .spf--label-icon, .spf-field-spacing .spf--label-icon, .spf-field-column .spf--label-icon, .spf-field-dimensions .spf--label-icon, .spf-field-dimensions_advanced .spf--label-icon, .spf-field-box_shadow .spf--label-icon
+ {
+  border-radius: 0 4px 4px 0;
+  border-left: 0;
+  border-right: 1px solid #8c8f94;
+}
+
+.spf-field-spacing.wcsp-cat-button-margin .spf--input input, .spf-field-spacing.wcsp-description-margin .spf--input input, .spf-field-spacing.wcsp-cat-name-margin .spf--input input, .spf-field-spacing.wcsp-section-title-margin .spf--input input, .spf-field-spacing.wcsp-thumb-margin .spf--input input, .spf-field-column .spf--input input
+ {
+  border-radius: 4px 0 0 4px;
+}
+.spf-field-spacing.wcsp-space-between-cat .spf--input input, .spf-field-spacing.wcsp-auto-play-speed .spf--input input, .spf-field-spacing.wcsp-standard-scroll-speed .spf--input input{
+  border-radius: 0 4px 4px 0;  
+}
+.spf-field-border .spf--label-unit, .spf-field-spacing .spf--label-unit, .spf-field-column .spf--label-unit, .spf-field-dimensions .spf--label-unit, .spf-field-dimensions_advanced .spf--label-unit, .spf-field-box_shadow .spf--label-unit{
+  border-radius: 4px 0 0 4px;
+  border-right: 0;
+  border-left: 1px solid #8c8f94;
+}
+.spf-field-button_set .spf--button, .spf-field-button_setf .spf--button {
+  float: right;
+}
+.spf-field-button_set .spf--button:first-child, .spf-field-button_setf .spf--button:first-child {
+  border-radius: 0 4px 4px 0;
+}
+.spf-field-button_set .spf--button:last-child, .spf-field-button_setf .spf--button:last-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.spf-field-switcher .spf--switcher, .spf-field-switcherf .spf--switcher {
+  float: right;
+}
+#sp-wcsp-show-preview {
+  left: 144px;
+  right: auto;
+}
+.sp-wcsp-options .spf-nav {
+  float: right;
+}
+
+.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
+  box-shadow: -3px 0 0 0 #b43d74 inset;
+}
+
+#adminmenu #menu-posts-sp_wcslider li a .sp-go-pro-icon {
+  margin-left: 1px;
+  margin-right: -2px;
+  float: right;
+}
+.spf-header-inner h1 img {
+  margin-left: 8px;
+  margin-right: 0;
+}
+.sp-wcsp-options .spf-content {
+  margin-right: 225px;
+  margin-left: 0;
+}
+.rtl .sp-woo-cat-slider-help-page {
+  direction: ltr;
+  margin-left: initial;
+}
+
+.sp-wcsp-options .spf-buttons {
+  direction: rtl;
 }
