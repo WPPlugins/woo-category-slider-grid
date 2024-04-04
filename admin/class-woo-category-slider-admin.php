@@ -318,7 +318,21 @@ class Woo_Category_Slider_Admin {
 		$screen = get_current_screen();
 		if ( 'sp_wcslider' === $screen->post_type ) {
 			$url  = 'https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post';
-			$text = sprintf( __( 'If you like <strong>Category Slider for WooCommerce</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-category-slider-grid' ), $url );
+			$text = sprintf( wp_kses_post( 'Enjoying <strong>Category Slider for WooCommerce?</strong> Please rate us <span class="spwoocs-footer-text-star">★★★★★</span> <a href="%s" target="_blank">WordPress.org</a>. Your positive feedback will help us grow more. Thank you! 😊', 'woo-category-slider-grid' ), $url );
+		}
+
+		return $text;
+	}
+	/**
+	 * Admin footer version text.
+	 *
+	 * @param string $text Footer version text.
+	 * @return string
+	 */
+	public function admin_footer_version( $text ) {
+		$screen = get_current_screen();
+		if ( 'sp_wcslider' === $screen->post_type ) {
+			$text = 'Woo Category Slider ' . SP_WCS_VERSION;
 		}
 
 		return $text;
@@ -413,7 +427,7 @@ class Woo_Category_Slider_Admin {
 	 * @return void
 	 */
 	public function redirect_to( $plugin ) {
-		if ( SP_WCS_BASENAME === $plugin ) {
+		if ( SP_WCS_BASENAME === $plugin && ( ! ( defined( 'WP_CLI' ) && WP_CLI ) ) ) {
 			wp_safe_redirect( admin_url( 'edit.php?post_type=sp_wcslider&page=wcsp_help' ) );
 			exit();
 		}

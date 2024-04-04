@@ -7,10 +7,8 @@ img {
     background-size: 20px auto;
 }
 
-#adminmenu #menu-posts-sp_wcslider li:last-child a,
-#adminmenu #menu-posts-sp_wcslider li:last-child a:hover {
-    color:#11b916;
-    font-weight: 700;
+#adminmenu #menu-posts-sp_wcslider li:nth-child(7) a {
+    color: #f9be48;
 }
 #adminmenu #menu-posts-sp_wcslider li a .sp-go-pro-icon {
     background-image: url(../img/premium.svg);
@@ -40,10 +38,11 @@ img {
 
 /* Admin review notice*/
 #sp-woocatslider-review-notice {
-    padding: 15px 15px 15px 0;
+    padding: 18px 15px 18px 0;
     background-color: #fff;
-    border-radius: 3px;
-    margin: 20px 20px 0 0
+    border-radius: 5px;
+    margin: 20px 20px 0 0;
+    box-shadow: 0 0 20px 0 rgba(36,39,50,.08);
 }
 
 #sp-woocatslider-review-notice .sp-woocatslider-plugin-icon {
@@ -51,11 +50,13 @@ img {
     float: left;
     line-height: 90px;
     text-align: center;
+    margin-left: 8px;
 }
 
 #sp-woocatslider-review-notice .sp-woocatslider-plugin-icon img {
-    max-width: 83px;
+    max-width: 94px;
     vertical-align: middle;
+    margin-right: 8px;
 }
 
 #sp-woocatslider-review-notice .sp-woocatslider-notice-text {
@@ -239,4 +240,7 @@ div#sp_wcsp_shortcode_options {
 }
 .block-editor-page .editor-block-list-item-woo-category-slider-shortcode .icon-wcs-icon:before {
     margin: 0;
+}
+.spwoocs-footer-text-star {
+    color: #dba617;
 }

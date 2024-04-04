@@ -9,7 +9,7 @@
  * Plugin Name:       Category Slider for WooCommerce
  * Plugin URI:        https://shapedplugin.com/plugin/woocommerce-category-slider-pro/
  * Description:       Category Slider for WooCommerce helps you display WooCommerce Categories aesthetically in a nice sliding manner. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.4.18
+ * Version:           1.4.19
  * Author:            ShapedPlugin LLC
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -19,7 +19,7 @@
  * Requires at least: 5.0
  * Requires PHP: 5.6
  * WC requires at least: 4.5
- * WC tested up to: 8.2.1
+ * WC tested up to: 8.6.1
  */
 
 // If this file is called directly, abort.
@@ -64,7 +64,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.4.18';
+	protected $version = '1.4.19';
 
 	/**
 	 * Holds class object
@@ -161,8 +161,7 @@ class Woo_Category_Slider {
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-updates.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-post-types.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-shortcode.php';
-		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-premium.php';
-		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-help.php';
+		require_once SP_WCS_PATH . 'admin/help-page/help-page.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-widget.php';
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-import-export.php';
 		require_once SP_WCS_PATH . 'admin/partials/wcsp-framework/classes/setup.class.php';
@@ -182,11 +181,8 @@ class Woo_Category_Slider {
 	 */
 	private function define_admin_hooks() {
 
-		$plugin_admin   = new Woo_Category_Slider_Admin( $this->get_plugin_name(), $this->get_version() );
-		$plugin_cpt     = new Woo_Category_Slider_Post_Type( $this->get_plugin_name(), $this->get_version() );
-		$plugin_premium = new Woo_Category_Slider_Premium( $this->get_plugin_name(), $this->get_version() );
-		$plugin_help    = new Woo_Category_Slider_Help( $this->get_plugin_name(), $this->get_version() );
-		// Export Import Ajax call.
+		$plugin_admin  = new Woo_Category_Slider_Admin( $this->get_plugin_name(), $this->get_version() );
+		$plugin_cpt    = new Woo_Category_Slider_Post_Type( $this->get_plugin_name(), $this->get_version() );
 		$import_export = new Woo_Category_Slider_Import_Export( $this->get_version(), $this->get_plugin_name() );
 
 		$this->loader->add_action( 'wp_ajax_wcsp_export_shortcodes', $import_export, 'export_shortcodes' );
@@ -194,14 +190,13 @@ class Woo_Category_Slider {
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'admin_enqueue_scripts' );
 		$this->loader->add_action( 'init', $plugin_cpt, 'register_post_type' );
-		$this->loader->add_action( 'admin_menu', $plugin_premium, 'premium_page', 90 );
-		$this->loader->add_action( 'admin_menu', $plugin_help, 'help_page', 80 );
 		$this->loader->add_action( 'manage_sp_wcslider_posts_custom_column', $plugin_admin, 'add_shortcode_form', 10, 2 );
 		$this->loader->add_filter( 'manage_sp_wcslider_posts_columns', $plugin_admin, 'add_shortcode_column' );
 		$this->loader->add_filter( 'plugin_action_links', $plugin_admin, 'add_plugin_action_links', 10, 2 );
 		$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'plugin_row_meta', 10, 2 );
 		$this->loader->add_filter( 'post_updated_messages', $plugin_admin, 'post_update_message' );
 		$this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'admin_footer', 1, 2 );
+		$this->loader->add_filter( 'update_footer', $plugin_admin, 'admin_footer_version', 11 );
 
 		// Redirect after active.
 		$this->loader->add_action( 'activated_plugin', $plugin_admin, 'redirect_to' );

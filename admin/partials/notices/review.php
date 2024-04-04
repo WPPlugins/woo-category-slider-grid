@@ -8,6 +8,12 @@
  * @subpackage Woo_Category_Slider/admin/partials/notices
  * @author     ShapedPlugin<support@shapedplugin.com>
  */
+
+/**
+ * The Review class.
+ *
+ * This is used to review related functionalities.
+ */
 class Woo_Category_Slider_Review {
 
 	/**
@@ -66,17 +72,16 @@ class Woo_Category_Slider_Review {
 		?>
 		<div id="sp-woocatslider-review-notice" class="sp-woocatslider-review-notice">
 			<div class="sp-woocatslider-plugin-icon">
-				<img src="<?php echo SP_WCS_URL . 'admin/img/wcs-notice.svg'; ?>" alt="Category Slider for Woocommerce">
+				<img src="<?php echo esc_url( SP_WCS_URL . 'admin/img/wcs-notice.svg' ); ?>" alt="Category Slider for Woocommerce">
 			</div>
 			<div class="sp-woocatslider-notice-text">
 				<h3>Enjoying <strong>Category Slider for Woocommerce</strong>?</h3>
-				<p>Hope that you had a good experience with the <strong>Category Slider for Woocommerce</strong>. Would you please show us a little love by rating us in the <a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank"><strong>WordPress.org</strong></a>?
-				Just a minute to rate the plugin. Thank you!</p>
+				<p>We hope you had a wonderful experience using <strong>Category Slider for Woocommerce</strong>. Please take a moment to leave a review on <a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank"><strong>WordPress.org</strong></a>.
+				Your positive review will help us improve. Thank you! 😊</p>
 
-				<p class="sp-woocatslider-review-actions" data-nonce="<?php echo wp_create_nonce( 'dismiss-review-notice' ) ?>">
-					<a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank" class="button button-primary notice-dismissed rate-woo-category-slider-grid">Ok, you deserve it</a>
-					<a href="#" class="notice-dismissed remind-me-later"><span class="dashicons dashicons-clock"></span>Nope, maybe later
-</a>
+				<p class="sp-woocatslider-review-actions" data-nonce="<?php echo esc_attr( wp_create_nonce( 'dismiss-review-notice' ) ); ?>">
+					<a href="https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post" target="_blank" class="button button-primary notice-dismissed rate-woo-category-slider-grid">Ok, you deserve ★★★★★</a>
+					<a href="#" class="notice-dismissed remind-me-later"><span class="dashicons dashicons-clock"></span>Nope, maybe later</a>
 					<a href="#" class="notice-dismissed never-show-again"><span class="dashicons dashicons-dismiss"></span>Never show again</a>
 				</p>
 			</div>
@@ -122,7 +127,7 @@ class Woo_Category_Slider_Review {
 	public function dismiss_review_notice() {
 		$nonce = isset( $_POST['ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['ajax_nonce'] ) ) : '';
 		// Check the update permission and nonce verification.
-		if ( ! current_user_can('manage_options') || ! wp_verify_nonce( $nonce, 'dismiss-review-notice' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $nonce, 'dismiss-review-notice' ) ) {
 			wp_send_json_error( array( 'error' => esc_html__( 'Authorization failed!', 'woo-category-slider-grid' ) ), 401 );
 		}
 
@@ -130,10 +135,13 @@ class Woo_Category_Slider_Review {
 		if ( ! $review ) {
 			$review = array();
 		}
-		switch ( $_POST['notice_dismissed_data'] ) {
+
+		$notice_dismissed_data = isset( $_POST['notice_dismissed_data'] ) ? sanitize_text_field( wp_unslash( $_POST['notice_dismissed_data'] ) ) : '';
+
+		switch ( $notice_dismissed_data ) {
 			case '1':
 				$review['time']      = time();
-				$review['dismissed'] = false;
+				$review['dismissed'] = true;
 				break;
 			case '2':
 				$review['time']      = time();
@@ -180,7 +188,7 @@ class Woo_Category_Slider_Review {
 			if ( in_array( 'woo-product-slider/main.php', $plugins, true ) ) {
 				$text        = esc_html__( 'Activate', 'woo-category-slider-grid' );
 				$button_text = esc_html__( 'Activate', 'woo-category-slider-grid' );
-				$install_url = esc_url( self_admin_url( 'plugins.php?action=activate&plugin=' . urlencode( 'woo-product-slider/main.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . urlencode( wp_create_nonce( 'activate-plugin_woo-product-slider/main.php' ) ) ) );
+				$install_url = esc_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( 'woo-product-slider/main.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . rawurlencode( wp_create_nonce( 'activate-plugin_woo-product-slider/main.php' ) ) ) );
 			}
 
 			$popup_url = esc_url(
@@ -195,9 +203,9 @@ class Woo_Category_Slider_Review {
 					admin_url( 'plugin-install.php' )
 				)
 			);
-			$nonce =  wp_create_nonce( 'wps-notice' );
-
-			echo sprintf( '<div class="wps-notice notice is-dismissible" data-nonce="%7$s"><img src="%1$s"/><div class="wps-notice-text">To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Product Slider for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wps-activate-btn">%5$s</a><a href="https://shapedplugin.com/woocommerce-product-slider/lite-version-demo/" target="_blank" class="wps-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow, esc_attr($nonce) );
+			$nonce     = wp_create_nonce( 'wps-notice' );
+			// $arrow variable is ignore escaping because of svg icon.
+			echo sprintf( '<div class="wps-notice notice is-dismissible" data-nonce="%7$s"><img src="%1$s"/><div class="wps-notice-text">To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Product Slider for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wps-activate-btn">%5$s</a><a href="https://shapedplugin.com/woocommerce-product-slider/lite-version-demo/" target="_blank" class="wps-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow, esc_attr( $nonce ) ); // phpcs:ignore
 		}
 
 	}
@@ -235,7 +243,7 @@ class Woo_Category_Slider_Review {
 			if ( in_array( 'smart-brands-for-woocommerce/smart-brands-for-woocommerce.php', $plugins, true ) ) {
 				$text        = esc_html__( 'Activate', 'gallery-slider-for-woocommerce' );
 				$button_text = esc_html__( 'Activate', 'gallery-slider-for-woocommerce' );
-				$install_url = esc_url( self_admin_url( 'plugins.php?action=activate&plugin=' . urlencode( 'smart-brands-for-woocommerce/smart-brands-for-woocommerce.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . urlencode( wp_create_nonce( 'activate-plugin_smart-brands-for-woocommerce/smart-brands-for-woocommerce.php' ) ) ) );
+				$install_url = esc_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( 'smart-brands-for-woocommerce/smart-brands-for-woocommerce.php' ) . '&plugin_status=all&paged=1&s&_wpnonce=' . rawurlencode( wp_create_nonce( 'activate-plugin_smart-brands-for-woocommerce/smart-brands-for-woocommerce.php' ) ) ) );
 			}
 
 			$popup_url = esc_url(
@@ -250,9 +258,9 @@ class Woo_Category_Slider_Review {
 					admin_url( 'plugin-install.php' )
 				)
 			);
-			$nonce =  wp_create_nonce( 'wsb-notice' );
-
-			echo sprintf( '<div class="wsb-notice notice is-dismissible" data-nonce="%7$s"><img src="%1$s"/><div class="wsb-notice-text">To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Smart Brands for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wsb-activate-btn">%5$s</a><a href="https://demo.shapedplugin.com/smart-brands-for-woocommerce/" target="_blank" class="wsb-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow, esc_attr($nonce) );
+			$nonce     = wp_create_nonce( 'wsb-notice' );
+			// $arrow variable is ignore escaping because of svg icon.
+			echo sprintf( '<div class="wsb-notice notice is-dismissible" data-nonce="%7$s"><img src="%1$s"/><div class="wsb-notice-text">To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, %4$s the <a href="%2$s" class="thickbox open-plugin-details-modal"><strong>Smart Brands for WooCommerce</strong></a> <a href="%3$s" rel="noopener" class="wsb-activate-btn">%5$s</a><a href="https://demo.shapedplugin.com/smart-brands-for-woocommerce/" target="_blank" class="wsb-demo-button">See How It Works<span>%6$s</span></a></div></div>', esc_url( $icon ), esc_url( $popup_url ), esc_url( $install_url ), esc_html( $text ), esc_html( $button_text ), $arrow, esc_attr( $nonce ) ); // phpcs:ignore
 		}
 
 	}
