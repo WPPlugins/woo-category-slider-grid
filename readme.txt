@@ -1,16 +1,16 @@
-=== Category Slider for WooCommerce ===
+=== Product Category Slider and Product Category Showcase for WooCommerce – WooCat Slider ===
 Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
-Tags: woocommerce category slider, woocommerce, product category, category slider, category slider for woocommerce, woocommerce subcategory slider, category details, woocommerce category showcase, product category slider, product category grid, woocommerce category grid, category slider, category grid, woocommerce grid showcase, best woocommerce product category showcase, best woocommerce category slider, best woocommerce category grid
+Tags: product category slider, woocommerce category carousel, product category showcase, woocommerce category slider, product category list
 Requires at least: 5.0
 Tested up to: 6.5
 Requires PHP: 5.6
-Stable tag: 1.4.20
+Stable tag: 1.4.21
 WC requires at least: 4.5
-WC tested up to: 8.7.0
+WC tested up to: 8.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display WooCommerce Categories aesthetically in a slider to your store and boost conversion rate! Highly customizable. No coding required!
+Display product categories in a visually appealing slider or grid to strategically position them on your online shop and instantly boost sales!
 
 == Description ==
 
@@ -153,6 +153,9 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.4.21 - Jun 05, 2024 =
+* Tested: WooCommerce 8.9.2 compatibility.
 
 = 1.4.20 - Apr 04, 2024 =
 * Fix: The warning was found when the plugin was activated via the WP-Cli command.
