@@ -427,7 +427,7 @@ class Woo_Category_Slider_Admin {
 	 * @return void
 	 */
 	public function redirect_to( $plugin ) {
-		if ( SP_WCS_BASENAME === $plugin && ( ! ( defined( 'WP_CLI' ) && WP_CLI ) ) ) {
+		if ( SP_WCS_BASENAME === $plugin && ! ( defined( 'DOING_AJAX' ) && DOING_AJAX ) && ( ! ( defined( 'WP_CLI' ) && WP_CLI ) ) ) {
 			wp_safe_redirect( admin_url( 'edit.php?post_type=sp_wcslider&page=wcsp_help' ) );
 			exit();
 		}
