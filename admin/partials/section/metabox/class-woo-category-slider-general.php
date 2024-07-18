@@ -41,63 +41,177 @@ class SP_WCS_General {
 						'type'        => 'image_select',
 						'title'       => __( 'Layout Preset', 'woo-category-slider-grid' ),
 						'subtitle'    => __( 'Choose a layout preset.', 'woo-category-slider-grid' ),
-						'desc'        => __( 'To unlock Grid and Block layouts, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade To Pro!</b></a>', 'woo-category-slider-grid' ),
+						'desc'        => __( 'To access Ticker, Multi-Row, Vertical Slider, Grid, Hierarchical Grid, and Inline layouts, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade to Pro!</b></a>', 'woo-category-slider-grid' ),
 						'class'       => 'wcsp_layout_presets',
 						'option_name' => true,
 						'options'     => array(
-							'slider' => array(
-								'image'       => SP_WCS_URL . 'admin/img/slider.svg',
-								'option_name' => __( 'Slider', 'woo-category-slider-grid' ),
+							'carousel' => array(
+								'image'           => SP_WCS_URL . 'admin/img/layout-preset/carousel.svg',
+								'option_name'     => __( 'Carousel', 'woo-category-slider-grid' ),
+								'option_demo_url' => 'https://demo.shapedplugin.com/woocommerce-category-slider/#carousel',
 							),
-							'grid'   => array(
-								'image'       => SP_WCS_URL . 'admin/img/grid.svg',
-								'option_name' => __( 'Grid', 'woo-category-slider-grid' ),
+							'slider'   => array(
+								'image'           => SP_WCS_URL . 'admin/img/layout-preset/slider.svg',
+								'option_name'     => __( 'Slider', 'woo-category-slider-grid' ),
+								'option_demo_url' => 'https://demo.shapedplugin.com/woocommerce-category-slider/#slider',
+							),
+							'grid'     => array(
+								'image'           => SP_WCS_URL . 'admin/img/layout-preset/grid.svg',
+								'option_name'     => __( 'Grid', 'woo-category-slider-grid' ),
+								'option_demo_url' => 'https://demo.shapedplugin.com/woocommerce-category-slider/#grid',
+								'pro_only'        => true,
+							),
+							'block'    => array(
+								'image'           => SP_WCS_URL . 'admin/img/layout-preset/hierarchical-grid.svg',
+								'option_name'     => __( 'Hierarchical Grid', 'woo-category-slider-grid' ),
+								'option_demo_url' => 'https://demo.shapedplugin.com/woocommerce-category-slider/#hierarchical-grid',
+								'pro_only'        => true,
+							),
+							'inline'   => array(
+								'image'           => SP_WCS_URL . 'admin/img/layout-preset/inline-outer.svg',
+								'option_name'     => __( 'Inline', 'woo-category-slider-grid' ),
+								'option_demo_url' => 'https://demo.shapedplugin.com/woocommerce-category-slider/#inline',
+								'pro_only'        => true,
+							),
+						),
+						'default'     => 'carousel',
+					),
+
+					array(
+						'id'          => 'wcsp_carousel_style',
+						'type'        => 'image_select',
+						'title'       => __( 'Carousel Style', 'woo-category-slider-grid' ),
+						'subtitle'    => __( 'Choose a style for the carousel.', 'woo-category-slider-grid' ),
+						'class'       => 'wcsp_layout_presets carousel-style sp-no-selected-icon',
+						'option_name' => true,
+						'options'     => array(
+							'standard'  => array(
+								'image'       => SP_WCS_URL . 'admin/img/carousel-styles/standard.svg',
+								'option_name' => __( 'Standard', 'woo-category-slider-grid' ),
+							),
+							'ticker'    => array(
+								'image'       => SP_WCS_URL . 'admin/img/carousel-styles/ticker.svg',
+								'option_name' => __( 'Ticker', 'woo-category-slider-grid' ),
 								'pro_only'    => true,
+
 							),
-							'block'  => array(
-								'image'       => SP_WCS_URL . 'admin/img/block.svg',
-								'option_name' => __( 'Block', 'woo-category-slider-grid' ),
+							'multi_row' => array(
+								'image'       => SP_WCS_URL . 'admin/img/carousel-styles/multi-carousel.svg',
+								'option_name' => __( 'Multi-row', 'woo-category-slider-grid' ),
 								'pro_only'    => true,
 							),
 						),
-						'default'     => 'slider',
+						'default'     => 'standard',
+						'dependency'  => array(
+							'wcsp_layout_presets',
+							'==',
+							'carousel',
+						),
 					),
 					array(
-						'id'       => 'wcsp_slider_mode',
-						'type'     => 'button_setf',
-						'class'    => 'pro_option',
-						'title'    => __( 'Slider Mode', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'Set a mode for the slider.', 'woo-category-slider-grid' ),
-						'options'  => array(
-							'standard' => array(
-								'text'     => __( 'Standard', 'woo-category-slider-grid' ),
-								'pro_only' => false,
+						'id'          => 'wcsp_slider_orientation',
+						'type'        => 'image_select',
+						'title'       => __( 'Slider Orientation', 'woo-category-slider-grid' ),
+						'subtitle'    => __( 'Set category slider orientation.', 'woo-category-slider-grid' ),
+						'class'       => 'wcsp_layout_presets carousel-style sp-no-selected-icon',
+						'option_name' => true,
+						'options'     => array(
+							'horizontal' => array(
+								'image'       => SP_WCS_URL . 'admin/img/horizontal.svg',
+								'option_name' => __( 'Horizontal', 'woo-category-slider-grid' ),
 							),
-							'ticker'   => array(
-								'text'     => __( 'Ticker', 'woo-category-slider-grid' ),
-								'pro_only' => true,
+							'vertical'   => array(
+								'image'       => SP_WCS_URL . 'admin/img/vertical.svg',
+								'option_name' => __( 'Vertical', 'woo-category-slider-grid' ),
+								'pro_only'    => true,
 							),
 						),
-						'default'  => 'standard',
+						'default'     => 'horizontal',
+						'dependency'  => array(
+							'wcsp_layout_presets',
+							'==',
+							'slider',
+						),
 					),
 					array(
-						'id'       => 'wcsp_number_of_column',
-						'type'     => 'column',
-						'title'    => __( 'Category Column(s)', 'woo-category-slider-grid' ),
-						'subtitle' => __( 'Set number of column(s) in different devices for responsive view.', 'woo-category-slider-grid' ),
-						'min'      => '1',
-						'default'  => array(
+						'id'          => 'wcsp_block_orientation',
+						'type'        => 'image_select',
+						'title'       => __( 'Hierarchical Grid Style', 'woo-category-slider-grid' ),
+						'subtitle'    => __( 'Choose a hierarchical grid style.', 'woo-category-slider-grid' ),
+						'class'       => 'wcsp_layout_presets wcsp_block_orientation sp-no-selected-icon',
+						'only_pro'    => true,
+						'option_name' => true,
+						'options'     => array(
+							'block-1' => array(
+								'image'       => SP_WCS_URL . 'admin/img/hierarchical-grid-style/block-1.svg',
+								'option_name' => __( 'Hierarchical Grid', 'woo-category-slider-grid' ),
+								'pro_only'    => true,
+							),
+							'block-2' => array(
+								'image'       => SP_WCS_URL . 'admin/img/hierarchical-grid-style/block-2.svg',
+								'option_name' => __( 'Hierarchical 1', 'woo-category-slider-grid' ),
+								'pro_only'    => true,
+							),
+							'block-3' => array(
+								'image'       => SP_WCS_URL . 'admin/img/hierarchical-grid-style/block-3.svg',
+								'option_name' => __( 'Hierarchical 2', 'woo-category-slider-grid' ),
+								'pro_only'    => true,
+							),
+							'block-4' => array(
+								'image'       => SP_WCS_URL . 'admin/img/hierarchical-grid-style/block-4.svg',
+								'option_name' => __( 'Hierarchial 3', 'woo-category-slider-grid' ),
+								'pro_only'    => true,
+							),
+							'block-5' => array(
+								'image'       => SP_WCS_URL . 'admin/img/hierarchical-grid-style/block-5.svg',
+								'option_name' => __( 'Hierarchical 4', 'woo-category-slider-grid' ),
+								'pro_only'    => true,
+							),
+						),
+						'default'     => 'block-1',
+						'dependency'  => array(
+							'wcsp_layout_presets',
+							'==',
+							'block',
+						),
+					),
+					array(
+						'id'         => 'wcsp_number_of_column',
+						'type'       => 'column',
+						'title'      => __( 'Column(s)', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'Set number of column(s) in different responsive devices.', 'woo-category-slider-grid' ),
+						'min'        => '1',
+						'default'    => array(
 							'large_desktop' => '4',
 							'desktop'       => '3',
 							'laptop'        => '2',
 							'tablet'        => '2',
 							'mobile'        => '1',
 						),
-						'help'     => '<i class="fa fa-television"></i> LARGE DESKTOP - Screens larger than 1280px.<br/>
+						'help'       => '<i class="fa fa-television"></i> LARGE DESKTOP - Screens larger than 1280px.<br/>
 							<i class="fa fa-desktop"></i> DESKTOP - Screens smaller than 1280px.<br/>
 							<i class="fa fa-laptop"></i> LAPTOP - Screens smaller than 980px.<br/>
 							<i class="fa fa-tablet"></i> TABLET - Screens smaller than 736px.<br/>
 							<i class="fa fa-mobile"></i> MOBILE - Screens smaller than 480px.<br/>',
+						'dependency' => array( 'wcsp_layout_presets', '!=', 'slider' ),
+					),
+
+					array(
+						'id'          => 'wcsp_space_between_cat',
+						'type'        => 'spacing',
+						'class'       => 'wcsp-space-between-cat',
+						'title'       => __( 'Space Between Categories', 'woo-category-slider-grid' ),
+						'subtitle'    => __( 'Set space between categories.', 'woo-category-slider-grid' ),
+						'output_mode' => 'margin',
+						'all'         => true,
+						'all_text'    => false,
+						'units'       => array(
+							esc_html__( 'px', 'woo-category-slider-grid' ),
+						),
+						'default'     => array(
+							'all'  => '20',
+							'unit' => 'px',
+						),
 					),
 					array(
 						'id'       => 'wcsp_child_categories',
@@ -119,15 +233,17 @@ class SP_WCS_General {
 					array(
 						'id'         => 'wcsp_parent_and_child_categories',
 						'class'      => 'wcsp_custom_select_parent_child_category',
+						'only_pro'   => true,
 						'type'       => 'custom_select',
 						'title'      => __( 'Parent and Child', 'woo-category-slider-grid' ),
 						'subtitle'   => __( 'Select category(s). Leave it empty to show all level of categories', 'woo-category-slider-grid' ),
-						'desc'       => __( 'To display Parent with <strong>Child, Grand Child, Great-grand Child</strong>, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade To Pro!</b></a>', 'woo-category-slider-grid' ),
+						'desc'       => __( 'To display Parent with <strong>Child, Grand Child, Great-grand Child</strong>, <a href="https://shapedplugin.com/plugin/woocommerce-category-slider-pro/?ref=115" target="_blank"><b>Upgrade to Pro!</b></a>', 'woo-category-slider-grid' ),
 						'dependency' => array( 'wcsp_child_categories', '==', 'parent_and_child' ),
 					),
 					array(
 						'id'          => 'wcsp_parent_child_display_type',
 						'type'        => 'image_select',
+						'only_pro'    => true,
 						'class'       => 'wcsp_layout_presets wcsp_parent_child_display_type',
 						'title'       => __( 'Display Type', 'woo-category-slider-grid' ),
 						'subtitle'    => __( 'Select an display type for parent and child categories.', 'woo-category-slider-grid' ),
@@ -150,6 +266,7 @@ class SP_WCS_General {
 						'id'         => 'wcsp_exclude_level',
 						'class'      => 'wcsp_category_exclude_levels_checkbox',
 						'type'       => 'checkbox',
+						'only_pro'   => true,
 						'inline'     => true,
 						'title'      => __( 'Exclude Level(s)', 'woo-category-slider-grid' ),
 						'subtitle'   => __( 'Exclude different level of categories.', 'woo-category-slider-grid' ),
@@ -226,7 +343,7 @@ class SP_WCS_General {
 					array(
 						'id'       => 'wcsp_order_by',
 						'type'     => 'select',
-						'title'    => __( 'Order by', 'woo-category-slider-grid' ),
+						'title'    => __( 'Order By', 'woo-category-slider-grid' ),
 						'subtitle' => __( 'Select an order by option.', 'woo-category-slider-grid' ),
 						'options'  => array(
 							'ID'         => __( 'ID', 'woo-category-slider-grid' ),
@@ -248,6 +365,17 @@ class SP_WCS_General {
 							'DESC' => __( 'Descending', 'woo-category-slider-grid' ),
 						),
 						'default'  => 'DESC',
+					),
+					array(
+						'id'         => 'wcsp_randomize_categories',
+						'type'       => 'switcher',
+						'class'      => 'pro_only_field',
+						'title'      => __( 'Randomize Categories', 'woo-category-slider-grid' ),
+						'subtitle'   => __( 'Enable to randomize category order on each page load.', 'woo-category-slider-grid' ),
+						'default'    => false,
+						'text_on'    => __( 'Enabled', 'woo-category-slider-grid' ),
+						'text_off'   => __( 'Disabled', 'woo-category-slider-grid' ),
+						'text_width' => 100,
 					),
 					array(
 						'id'         => 'wcsp_preloader',

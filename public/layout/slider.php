@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 $output .= '<div id="sp-wcsp-slider-section-' . $post_id . '" class="sp-wcsp-slider-section' . $container_class . $preloader_class . '" >';
 
 // Navigation.
-if ( ( 'show' === $navigation || 'hide_mobile' === $navigation ) && 'slider' === $layout_preset ) {
+if ( 'show' === $navigation && ( 'carousel' === $layout_preset || 'slider' === $layout_preset ) ) {
 	$output .= '<div class="sp-wcsp-button"><div class="sp-wcsp-button-prev"><i class="fa fa-angle-left"></i></div><div class="sp-wcsp-button-next"><i class="fa fa-angle-right"></i></div></div>';
 }
 
@@ -33,7 +33,7 @@ if ( ! empty( $wcs_terms ) ) {
 }
 $output .= '</div>'; // .sp-wcsp-wrapper Ends.
 
-if ( ( 'show' === $pagination || 'hide_mobile' === $pagination ) && 'slider' === $layout_preset ) {
+if ( 'show' === $pagination && ( 'carousel' === $layout_preset || 'slider' === $layout_preset ) ) {
 	$output .= '<div class="sp-wcsp-pagination"></div>';
 }
 

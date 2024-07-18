@@ -39,7 +39,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'icon-wcs-icon deprecated-widget-icon';
+		return 'wcsp-icon-wcs-icon deprecated-widget-icon';
 	}
 
 	/**

@@ -76,19 +76,19 @@ if ( ! class_exists( 'SP_WCS_Field_image_select' ) ) {
 					echo '<img src="' . esc_url( $option['image'] ) . '" alt="img-' . esc_attr( $num++ ) . '" />';
 					echo '<input ' . esc_attr( $pro_only ) . ' type="' . esc_attr( $type ) . '" name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr( $key ) . '"' . wp_kses_post( $this->field_attributes() . $checked ) . '/>' . wp_kses_post( $pro_only_text ) . '';
 					echo '</div>';
-					echo wp_kses_post( $option_name );
+
+					if ( isset( $option['option_demo_url'] ) ) {
+						echo '<p class="category-pro-img-title">' . esc_html( $option['option_name'] ) . '<a href="' . esc_url( $option['option_demo_url'] ) . '" tooltip="Demo" class="wcsp-live-demo-icon" target="_blank"><i class="wcsp-icon-demo_link"></i></a></p>';
+					}
+					if ( isset( $option['option_name'] ) && ! isset( $option['option_demo_url'] ) ) {
+						echo '<p class="text-center">' . wp_kses_post( $option_name ) . '</p>';
+					}
 					echo '</div>';
-
 				}
-
 				echo '</div>';
-
 			}
-
 			echo '<div class="clear"></div>';
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
 
 		/**
@@ -106,12 +106,8 @@ if ( ! class_exists( 'SP_WCS_Field_image_select' ) ) {
 			if ( ! empty( $elements ) && isset( $this->value ) && '' !== $this->value ) {
 				$output = $elements . '{background-image:url(' . $this->value . ')' . $important . ';}';
 			}
-
 			$this->parent->output_css .= $output;
-
 			return $output;
-
 		}
-
 	}
 }

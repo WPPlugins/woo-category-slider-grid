@@ -60,14 +60,15 @@ if ( ! class_exists( 'SP_WCS_Field_button_set' ) ) {
 
 				foreach ( $args['options'] as $key => $option ) {
 
-					$type     = ( $args['multiple'] ) ? 'checkbox' : 'radio';
-					$extra    = ( $args['multiple'] ) ? '[]' : '';
-					$active   = ( in_array( $key, $value ) ) ? ' spf--active' : '';
-					$checked  = ( in_array( $key, $value ) ) ? ' checked' : '';
-					$pro_only = isset( $option['pro_only'] ) ? ' pro_only' : '';
+					$type          = ( $args['multiple'] ) ? 'checkbox' : 'radio';
+					$extra         = ( $args['multiple'] ) ? '[]' : '';
+					$active        = ( in_array( $key, $value ) ) ? ' spf--active' : '';
+					$checked       = ( in_array( $key, $value ) ) ? ' checked' : '';
+					$pro_only      = isset( $option['pro_only'] ) ? ' pro_only' : '';
+					$pro_only_text = isset( $option['pro_only'] ) ? '<strong class="wcs-pro-only">' . esc_html__( 'PRO', 'woo-category-slider-grid' ) . '</strong>' : '';
 
 					echo '<div class="spf--sibling spf--button' . esc_attr( $active . $pro_only ) . ' ">';
-					echo '<input type="' . esc_attr( $type ) . '"  ' . esc_attr( $pro_only ) . ' name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr( $key ) . '"' . wp_kses_post( $this->field_attributes() . $checked ) . '/>';
+					echo '<input type="' . esc_attr( $type ) . '"  ' . esc_attr( $pro_only ) . ' name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr( $key ) . '"' . wp_kses_post( $this->field_attributes() . $checked ) . '/>' . wp_kses_post( $pro_only_text ) . '';
 					if ( isset( $option['option_name'] ) && ! empty( $option['option_name'] ) ) {
 						echo wp_kses_post( $option['option_name'] );
 					} else {
@@ -79,14 +80,9 @@ if ( ! class_exists( 'SP_WCS_Field_button_set' ) ) {
 				}
 
 				echo '</div>';
-
 			}
-
 			echo '<div class="clear"></div>';
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
-
 	}
 }

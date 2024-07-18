@@ -507,6 +507,39 @@
   };
 
   //
+  // Field: tabbed
+  //
+  $.fn.spf_field_tabbed = function () {
+    return this.each(function () {
+      var $this = $(this),
+        $links = $this.find('.spf-tabbed-nav a'),
+        $sections = $this.find('.spf-tabbed-section');
+
+      $links.on('click', function (e) {
+        e.preventDefault();
+        var $link = $(this),
+          index = $link.index(),
+          $section = $sections.eq(index);
+
+        // Store the active tab index in a cookie
+        SP_WCS.helper.set_cookie('activeTabIndex', index);
+
+        $link.addClass('spf-tabbed-active').siblings().removeClass('spf-tabbed-active');
+        $section.spf_reload_script();
+        $section.removeClass('hidden').siblings().addClass('hidden');
+      });
+      // Check if there's a stored active tab index in the cookie
+      var activeTabIndex = SP_WCS.helper.get_cookie('activeTabIndex');
+      // Check if the cookie exists
+      if (activeTabIndex !== null) {
+        $links.eq(activeTabIndex).trigger('click');
+      } else {
+        $links.first().trigger('click');
+      }
+    });
+  };
+
+  //
   // Field: switcher
   //
   $.fn.spf_field_switcher = function () {
@@ -528,6 +561,47 @@
 
         $input.val(value).trigger('change');
 
+      });
+
+    });
+  };
+
+  //
+  // Field: fieldset
+  //
+  $.fn.spf_field_fieldset = function () {
+    return this.each(function () {
+      $(this).find('.spf-fieldset-content').spf_reload_script();
+    });
+  };
+
+  //
+  // Field: slider
+  //
+  $.fn.spf_field_slider = function () {
+    return this.each(function () {
+      var $this = $(this),
+        $input = $this.find('input'),
+        $slider = $this.find('.spf-slider-ui'),
+        data = $input.data(),
+        value = $input.val() || 0;
+      if ($slider.hasClass('ui-slider')) {
+        $slider.empty();
+      }
+
+      $slider.slider({
+        range: 'min',
+        value: value,
+        min: data.min || 0,
+        max: data.max || 100,
+        step: data.step || 1,
+        slide: function (e, o) {
+          $input.val(o.value).trigger('change');
+        }
+      });
+
+      $input.on('keyup', function () {
+        $slider.slider('value', $input.val());
       });
 
     });
@@ -1660,22 +1734,49 @@
 
       var $this = $(this),
         $tooltip,
-        offset_left;
-
+        offset_left,
+        $class = '';
       $this.on({
         mouseenter: function () {
-          $tooltip = $('<div class="spf-tooltip"></div>').html($this.find('.spf-help-text').html()).appendTo('body');
-          offset_left = (SP_WCS.vars.is_rtl) ? ($this.offset().left - $tooltip.outerWidth()) : ($this.offset().left + 24);
+          // this class add with the support tooltip.
+          if ($this.find('.spf-support').length > 0) {
+            $class = 'support-tooltip';
+          }
+
+          var help_text = $this.find('.spf-help-text').html();
+          if ($('.spf-tooltip').length > 0) {
+            $tooltip = $('.spf-tooltip').html(help_text);
+          } else {
+            $tooltip = $('<div class="spf-tooltip ' + $class + '"></div>').html(help_text).appendTo('body');
+          }
+
+          offset_left = SP_WCS.vars.is_rtl
+            ? $this.offset().left + 33
+            : $this.offset().left + 33
+          var $top = $this.offset().top - ($tooltip.outerHeight() / 2 - 14);
+
+          // this block used for support tooltip.
+          if ($this.find('.spf-support').length > 0) {
+            $top = $this.offset().top + 53;
+            offset_left = $this.offset().left - 213;
+          }
 
           $tooltip.css({
-            top: $this.offset().top - (($tooltip.outerHeight() / 2) - 14),
+            top: $top,
             left: offset_left,
+            textAlign: 'left',
           });
         },
         mouseleave: function () {
-          if ($tooltip !== undefined) {
+          if (!$tooltip.is(':hover')) {
             $tooltip.remove();
           }
+        }
+      });
+      // Event delegation to handle tooltip removal when the cursor leaves the tooltip itself.
+      $('body').on('mouseleave', '.spf-tooltip', function () {
+        if ($tooltip !== undefined) {
+          $tooltip.remove();
         }
       });
     });
@@ -1831,13 +1932,18 @@
         // Field plugins
         $this.children('.spf-field-code_editor').spf_field_code_editor();
         $this.children('.spf-field-spinner').spf_field_spinner();
+        $this.children('.spf-field-tabbed').spf_field_tabbed();
         $this.children('.spf-field-switcher').spf_field_switcher();
+        $this.children('.spf-field-fieldset').spf_field_fieldset();
+        $this.children('.spf-field-fieldset_tx').spf_field_fieldset();
+        $this.children('.spf-field-fieldset_cpt').spf_field_fieldset();
+        $this.children('.spf-field-slider').spf_field_slider();
         $this.children('.spf-field-typography').spf_field_typography();
 
         // Field colors
         $this.children('.spf-field-gradient_color').find('.spf-color').spf_color();
         $this.children('.spf-field-border').find('.spf-color').spf_color();
-		$this.children('.spf-field-color_group').find('.spf-color').spf_color();
+        $this.children('.spf-field-color_group').find('.spf-color').spf_color();
         $this.children('.spf-field-color').find('.spf-color').spf_color();
         $this.children('.spf-field-typography').find('.spf-color').spf_color();
 
@@ -1892,15 +1998,17 @@
     $('.spf-post-formats').spf_post_formats();
     $('.spf-onload').spf_reload_script();
     $('.widget').spf_widgets();
+    $('.wcsp-submit-options')
+      .spf_help();
 
   });
   $("select option:contains((Pro))").attr('disabled', true).css('opacity', '0.8');
   $("label:contains((Pro))").css({ 'pointer-events': 'none' }).css('opacity', '0.8');
-	$('#spf-section-sp_wcsp_shortcode_banner_options_1 .wcsp-scode-wrap .wcsp-scode-content .selectable').on('click', function (e) {
+  $('#spf-section-sp_wcsp_shortcode_banner_options_1 .wcsp-scode-wrap .wcsp-scode-content .selectable').on('click', function (e) {
     e.preventDefault();
     wcsp_copyToClipboard($(this));
     wcsp_SelectText($(this));
-	$(this).trigger('focus').trigger('select');
+    $(this).trigger('focus').trigger('select');
     jQuery(".wcsp-after-copy-text").animate({
       opacity: 1,
       top: 36
@@ -1917,12 +2025,12 @@
   // $("._wcsp_output input[type='text']").click(function () {
   //   $(this).select();
   // });
-	$('.post-type-sp_wcslider .column-shortcode input').on('click', function (e) {
+  $('.post-type-sp_wcslider .column-shortcode input').on('click', function (e) {
     e.preventDefault();
     /* Get the text field */
     var copyText = $(this);
     /* Select the text field */
-		copyText.trigger('select');
+    copyText.trigger('select');
     document.execCommand("copy");
     jQuery(".wcsp-after-copy-text").animate({
       opacity: 1,
@@ -1967,7 +2075,7 @@
     $export_type = $(this).find('input:checked').val();
   });
 
-	$('.wcsp_export .spf--button').on('click', function (event) {
+  $('.wcsp_export .spf--button').on('click', function (event) {
     event.preventDefault();
     var $shortcode_ids = $('.wcsp_post_ids select').val();
     var $ex_nonce = $('#spf_options_nonce').val();
@@ -2010,7 +2118,7 @@
   });
 
   // Category Slider import.
-	$('.wcsp_import button.import').on('click',function (event) {
+  $('.wcsp_import button.import').on('click', function (event) {
     event.preventDefault();
     var wcsp_shortcodes = $('#import').prop('files')[0];
     if ($('#import').val() != '') {
@@ -2057,6 +2165,7 @@
   });
   $(document).on('click', '#sp-wcsp-show-preview:not(:contains(Hide))', function (e) {
     e.preventDefault();
+    var layoutPreset = $('.wcsp_layout_presets').find('input[name="sp_wcsp_shortcode_options[wcsp_layout_presets]"]:checked').val();
     var _data = $('form#post').serialize();
     var _this = $(this);
     var data = {
@@ -2089,10 +2198,41 @@
     var $button = $(this).find('.spf-save');
     $button.css({ "background-color": "#00C263", "pointer-events": "initial" }).val('Save Settings');
   });
-	$('.sp_wcslider_page_wcsp_settings .spf-save').on('click', function (e) {
+  $('.sp_wcslider_page_wcsp_settings .spf-save').on('click', function (e) {
     e.preventDefault();
     $(this).css({ "background-color": "#C5C5C6", "pointer-events": "none" }).val('Changes Saved');
-  })
+  });
+
+  var navigationVal = $('.sp_category-carousel-nav-position select').find('option:selected').val();
+  // show hide the pro feature's notice of carousel navigation.
+  if (navigationVal != 'top-right') {
+    $('.sp_category-carousel-nav-position').find('.spf-description-wrap').show();
+  } else {
+    $('.sp_category-carousel-nav-position').find('.spf-description-wrap').hide();
+  }
+
+  /* Carousel Navigation - Select Position Preview */
+  function navigationPositionPreview(selector, regex) {
+    var str = "";
+    $(selector + ' option:selected').each(function () {
+      str = $(this).val();
+      // show hide the pro feature's notice of carousel navigation.
+      if (str != 'top-right') {
+        $('.sp_category-carousel-nav-position').find('.spf-description-wrap').show();
+      } else {
+        $('.sp_category-carousel-nav-position').find('.spf-description-wrap').hide();
+      }
+    });
+    var src = $(selector + ' .spf-fieldset img').attr('src');
+    var result = src.match(regex);
+    if (result && result[1]) {
+      src = src.replace(result[1], str);
+      $(selector + ' .spf-fieldset img').attr('src', src);
+    }
+  }
+  $('.sp_category-carousel-nav-position').on('change', function () {
+    navigationPositionPreview(".sp_category-carousel-nav-position", /carousel-navigation\/(.+)\.svg/);
+  });
 
   // Parent and child custom script.
   $(document).on('click', function () {
@@ -2104,4 +2244,32 @@
     $('.wcsp-chosen-container-free .wcsp-chosen-drop').slideDown(0);
   });
 
+  // Get the last activated or selected layout.
+  var lastSelectedOption = $('input[name="sp_wcsp_shortcode_options[wcsp_layout_presets]"]:checked').val();
+  $('input[name="sp_wcsp_shortcode_options[wcsp_layout_presets]"]').change(function () {
+    if (!$(this).is(':disabled')) {
+      lastSelectedOption = $(this).val();
+    }
+  });
+
+  // Revert the selection to the last valid activated option that was selected before if the disabled/pro option is chosen.
+  $('#publishing-action').on('click', '#publish', function (e) {
+    if ($('input[name="sp_wcsp_shortcode_options[wcsp_layout_presets]"]:checked').is(':disabled')) {
+      $('input[name="sp_wcsp_shortcode_options[wcsp_layout_presets]"][value="' + lastSelectedOption + '"]').prop('checked', true);
+    }
+  });
+
+  $('.wcsp-icon-demo_link').on('click', function (e) {
+    e.stopPropagation();
+  });
+
+  $('.testimonial_approval_status').on('change', 'select', function () {
+    var optionVal = $(this).find('option:selected').val(),
+      approvalStatusNotice = $('.testimonial-approval-status-notice');
+    if (optionVal == 'publish' || optionVal == 'based_on_rating_star') {
+      $(approvalStatusNotice).show();
+    } else {
+      $(approvalStatusNotice).hide();
+    }
+  });
 })(jQuery, window, document);

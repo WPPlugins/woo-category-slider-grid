@@ -77,35 +77,33 @@ if ( ! class_exists( 'SP_WCS_Field_select' ) ) {
 						}
 					}
 
+					$selected_value = '';
 					foreach ( $options as $option_key => $option ) {
-
 						if ( is_array( $option ) && ! empty( $option ) ) {
-
 							echo '<optgroup label="' . esc_attr( $option_key ) . '">';
-
 							foreach ( $option as $sub_key => $sub_value ) {
 								$selected = ( in_array( $sub_key, $this->value ) ) ? ' selected' : '';
 								echo '<option value="' . esc_attr( $sub_key ) . '" ' . esc_attr( $selected ) . '>' . esc_html( $sub_value ) . '</option>';
 							}
-
 							echo '</optgroup>';
-
 						} else {
 							$selected = ( in_array( $option_key, $this->value ) ) ? ' selected' : '';
+							if ( in_array( $option_key, $this->value ) ) {
+								$selected_value = $option_key;
+							}
 							echo '<option value="' . esc_attr( $option_key ) . '" ' . esc_attr( $selected ) . '>' . esc_html( $option ) . '</option>';
 						}
 					}
 
 					echo '</select>';
-
+					if ( isset( $args['preview'] ) && $args['preview'] ) {
+						echo '<img src="' . esc_url( SP_WCS::include_plugin_url( 'assets/images/carousel-navigation/' . $selected_value . '.svg' ) ) . '" class="icon_preview">';
+					}
 				} else {
 					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'woo-category-slider-grid' );
 				}
 			}
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
-
 	}
 }

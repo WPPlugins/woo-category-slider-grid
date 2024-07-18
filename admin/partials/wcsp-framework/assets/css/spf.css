@@ -33,6 +33,7 @@
  *     03. 21. Field: select
  *     03. 25. Field: spinner
  *     03. 26. Field: switcher
+ *     03. 27. Field: tabbed
  *     03. 28. Field: text
  *     03. 30. Field: typography
  *     03. 33. Field: heading
@@ -114,26 +115,52 @@ div.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
 /**
  * Free Version
  */
-.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(2),
-.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(3),
-.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(4),
-.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(5),
-.wcsp_layout_presets.spf-field-image_select .spf--image:nth-child(2),
-.wcsp_layout_presets.spf-field-image_select .spf--image:nth-child(3) {
-	pointer-events: none;
+.spf-field.spf-field-image_select.wcsp_layout_presets.wcsp_block_orientation .spf--image p {
+	font-size: 10px;
 }
 
+.spf-field.spf-field-button_set .spf--button-group .wcs-pro-only,
+.spf-field.carousel_pagination_style .spf--image .wcs-pro-only,
 .wcsp_cat_content_position.spf-field-image_select .spf--image .wcs-pro-only,
 .wcsp_layout_presets.spf-field-image_select .spf--image .wcs-pro-only {
 	position: absolute;
 	top: 1px;
-	right: 1px;
-	color: #a5a5a5;
-	background-color: #e0e0e0;
+	right: 1.4px;
+	color: #585B6F;
+	background-color: #cbd6df;
+	font-weight: 600;
 	padding: 0 4px;
-	font-size: 8px;
+	content: 'PRO';
 	text-align: center;
-	font-weight: 500;
+	font-size: 8px;
+	border-top-right-radius: 2px;
+	border-bottom-left-radius: 2px;
+	line-height: 12px;
+}
+
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(2) .wcs-pro-only,
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(8) .wcs-pro-only,
+.spf-field.spf-field-button_set .spf--button-group .wcs-pro-only {
+	top: 0;
+	right: 0;
+}
+
+.wcsp_cat_content_position.spf-field-image_select:not(.thumbnail_shape) .spf--image:nth-child(2) .wcs-pro-only {
+	right: 7px;
+}
+
+.wcsp_cat_content_position.spf-field-image_select .spf--image:nth-child(8) .wcs-pro-only {
+	right: 10px;
+}
+
+.sp-no-selected-icon.spf-field-image_select .spf--image:has(.wcs-pro-only),
+.spf-field.carousel_pagination_style .spf--image:has(.wcs-pro-only),
+.spf-field.spf-field-button_set .spf--button-group .spf--sibling.pro_only {
+	pointer-events: none;
+}
+
+.spf-field.spf-field-button_set .spf--button-group .spf--sibling.pro_only {
+	opacity: .7;
 }
 
 .spf-field.spf-field-image_select.wcsp_parent_child_display_type .spf--image .wcs-pro-only {
@@ -143,7 +170,7 @@ div.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
 }
 
 .spf-field.spf-field-image_select.wcsp_layout_presets img {
-	width: 100px;
+	width: 110px;
 }
 
 .spf-field.spf-field-image_select.wcsp_cat_content_position.thumbnail_shape img {
@@ -153,7 +180,6 @@ div.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
 /**
  * 01. 01. Header
  */
-
 .spf-header {
 	position: relative;
 }
@@ -301,7 +327,6 @@ div.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
 /**
  * 01. 02. Sticky
  */
-
 .spf-sticky .spf-header-inner {
 	position: fixed;
 	z-index: 20;
@@ -314,7 +339,6 @@ div.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
 /**
  * 01. 03. Header Buttons
  */
-
 .spf-buttons {
 	float: right;
 	-moz-transition: opacity 0.2s;
@@ -339,7 +363,6 @@ div.sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
 /**
  * 01. 04. Navigation
  */
-
 .spf-nav {
 	display: block;
 	width: auto;
@@ -704,18 +727,15 @@ Category Slider for WooCommerce Custom CSS.
 .spf-tooltip {
 	position: absolute;
 	z-index: 5000001;
-	font-size: 12px;
-	line-height: 1.4;
 	text-align: left;
 	text-decoration: none;
-	padding: 6px 12px;
-	max-width: 200px;
-	color: #fff;
-	background-color: #000;
-	background-color: rgba(0, 0, 0, 0.85);
-	-moz-border-radius: 4px;
-	-webkit-border-radius: 4px;
-	border-radius: 4px;
+	max-width: 250px;
+	background-color: rgba(12, 25, 36, .9);
+	border-radius: 3px;
+	padding: 14px 20px;
+	color: #94b2c1;
+	font-size: 14px;
+	line-height: 20px;
 }
 
 /**
@@ -817,8 +837,8 @@ Category Slider for WooCommerce Custom CSS.
 }
 
 .spf-theme-light .spf-nav ul li a {
-	background-color: #b43d74;
-	border-top: 1px solid #b43d74;
+	background-color: #BE2A61;
+	border-top: 1px solid #BE2A61;
 	border-right: 1px solid #e2e2e1;
 	border-bottom: 1px solid #ddd;
 	color: #fff;
@@ -830,25 +850,15 @@ Category Slider for WooCommerce Custom CSS.
 	/* background-color: #f5f5f5; */
 }
 
-/* .spf-theme-light .spf-nav ul li a:hover {
-  color: #222;
-} */
-
 .spf-theme-light .spf-nav ul li .spf-section-active {
-	/* color: #222;
-  background-color: #fff; */
-	/* border-bottom: 1px solid #fff;
-  border-top: 1px solid #b43d74; */
 	background-color: #fff;
 	color: #000;
 }
 
 #sp_wcsp_shortcode_options .spf-theme-light .spf-nav ul li .spf-section-active {
-	/* color: #222;
-  background-color: #fff; */
 	border-bottom: 1px solid #fff;
-	border-top: 1px solid #b43d74;
-	box-shadow: 0 3px 0 0 #b43d74 inset;
+	border-top: 1px solid #BE2A61;
+	box-shadow: 0 3px 0 0 #BE2A61 inset;
 }
 
 .sp-wcsp-options.spf-theme-light .spf-nav ul li a {
@@ -864,7 +874,7 @@ Category Slider for WooCommerce Custom CSS.
 
 #sp_wcsp_shortcode_options .spf-theme-light .spf-nav ul li .spf-section-active i,
 .sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
-	color: #b43d74;
+	color: #BE2A61;
 }
 
 .sp-wcsp-options.spf-theme-light .spf-nav ul li .spf-section-active {
@@ -872,7 +882,7 @@ Category Slider for WooCommerce Custom CSS.
 	border-right: 1px solid #fff;
 	border-bottom: 1px solid #fff;
 	border-top: 1px solid #fff;
-	box-shadow: 3px 0 0 0 #b43d74 inset;
+	box-shadow: 3px 0 0 0 #BE2A61 inset;
 }
 
 .spf-theme-light .spf-nav ul li .spf-section-active:after {
@@ -958,8 +968,12 @@ Category Slider for WooCommerce Custom CSS.
 	color: #a5a5a5;
 }
 
-.spf-field .spf-fieldset {
+.spf-field:not(.wcsp_hide_on_mobile) .spf-fieldset {
 	margin-left: 25%;
+}
+
+.spf-field.wcsp_hide_on_mobile .spf-fieldset {
+	margin-left: 0%;
 }
 
 .spf-pseudo-field {
@@ -1036,7 +1050,6 @@ Category Slider for WooCommerce Custom CSS.
 /**
  * 03. 05. Field: border, spacing, dimensions, column, dimensions_advanced
  */
-
 .spf-field-border .spf--left,
 .spf-field-spacing .spf--left,
 .spf-field-column .spf--left,
@@ -1092,6 +1105,7 @@ Category Slider for WooCommerce Custom CSS.
 .spf-field-spacing.wcsp-cat-name-margin .spf--input input,
 .spf-field-spacing.wcsp-section-title-margin .spf--input input,
 .spf-field-spacing.wcsp-thumb-margin .spf--input input,
+.spf-field.spf-field-spacing .spf--input input,
 .spf-field-column .spf--input input {
 	border-radius: 0 4px 4px 0;
 }
@@ -1169,6 +1183,13 @@ Category Slider for WooCommerce Custom CSS.
 	margin-top: -18px;
 }
 
+.spf-field-border .spf--input .spf--title {
+    position: absolute;
+    margin-top: -20px;
+    /* color: #999; */
+    text-transform: capitalize;
+}
+
 /**
  * 03. 06. Field: button_set
  */
@@ -1229,7 +1250,7 @@ Category Slider for WooCommerce Custom CSS.
 	z-index: 2;
 	color: #ffffff !important;
 	border-color: #006799;
-	background-color: #0085ba;
+	background-color: #1A74E4;
 }
 
 .spf-field-button_set input,
@@ -1334,11 +1355,18 @@ Category Slider for WooCommerce Custom CSS.
 	text-align: center;
 	margin-top: 5px;
 	font-weight: 500;
+	font-size: 12px;
 }
 
+.spf-field-image_select.carousel-style .spf--image p,
 .spf-field-image_select.wcsp_parent_child_display_type .spf--image p {
 	color: #a5a5a5;
-	font-size: 11px;
+	font-size: 12px;
+	margin-top: -8px;
+}
+
+.spf-field-image_select.carousel-style .spf--image p {
+	color: #3C434A;
 }
 
 .spf-field-image_select .spf--image .spf--image-area {
@@ -1351,25 +1379,36 @@ Category Slider for WooCommerce Custom CSS.
 	-webkit-user-select: none;
 }
 
-.spf-field-image_select .spf--image .spf--image-area:before {
+.spf-field-image_select:not(.sp-no-selected-icon) .spf--active.spf--image:not(:has(.wcs-pro-only)) .spf--image-area:before {
 	position: absolute;
-	top: 0;
-	right: 0;
-	text-align: center;
-	font-size: 11px;
-	font-family: FontAwesome;
+	top: 6px;
+	right: 6px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 7px;
+	font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free", FontAwesome;
+	font-weight: 900;
 	content: "\f00c";
-	width: 15px;
-	height: 15px;
-	line-height: 15px;
-	opacity: 0;
+	width: 12px;
+	height: 12px;
+	line-height: 11px;
 	color: #fff;
-	background-color: #3aa225;
+	background-color: #4184F3;
+	transition: opacity .2s;
+	border-radius: 50%;
 }
 
-.spf-field-image_select .spf--active .spf--image-area {
-	outline: 3px solid #3aa225;
-	outline-offset: -3px;
+.spf-field-image_select:not(.wcsp_block_orientation) .spf--active .spf--image-area img {
+	border-color: #4184F3;
+	outline: 2px solid #4184F3;
+	outline-offset: -2px;
+	border-radius: 4px;
+}
+
+.spf-field.spf-field-image_select.wcsp_layout_presets.carousel-style img,
+.spf-field.spf-field-image_select.wcsp_layout_presets.wcsp_block_orientation img {
+	width: 85px;
 }
 
 .spf-field-image_select.wcsp_parent_child_display_type .spf--image-area img {
@@ -1402,7 +1441,7 @@ Category Slider for WooCommerce Custom CSS.
 
 /* content position */
 .spf-field.spf-field-image_select.wcsp_cat_content_position img {
-	width: 110px;
+	width: 80px;
 }
 
 /**
@@ -1600,6 +1639,107 @@ Category Slider for WooCommerce Custom CSS.
 }
 
 /**
+ * 03. 27. Field: tabbed
+ */
+.spf-field-tabbed .spf-tabbed-nav {
+	width: 280px;
+	border-right: 1px solid #CCCCCC;
+}
+
+.spf-field-tabbed.spf-field {
+	display: flex;
+	margin: 25px;
+}
+
+.spf-field-tabbed .spf-tabbed-sections {
+	float: left;
+	width: 100%;
+}
+
+.spf-field-tabbed .spf-tabbed-section {
+	border: none;
+	background: #fff;
+}
+
+.spf-field-tabbed.spf-field:not(.hidden) {
+	padding: 0 !important;
+	border: 1px solid #CCCCCC;
+}
+
+.spf-field-tabbed .spf-tabbed-section>.spf-field {
+	padding: 20px;
+}
+
+.spf-field-tabbed .spf-tabbed-nav .spf--icon {
+	padding-right: 5px;
+}
+
+.spf-field-tabbed .spf-tabbed-nav a {
+	display: block;
+	padding: 12px 14px;
+	margin-top: 0;
+	position: relative;
+	text-decoration: none;
+	color: #343434;
+	font-weight: 600;
+	border-bottom: 1px solid #CCCCCC;
+	-moz-transition: all 0.2s;
+	-o-transition: all 0.2s;
+	-webkit-transition: all 0.2s;
+	transition: all 0.2s;
+	overflow: hidden;
+	background: #EFEFEF;
+	text-transform: uppercase;
+	font-size: 13px;
+}
+
+.spf-field-tabbed .spf-tabbed-nav a:last-child {
+	margin-bottom: 0px;
+}
+
+.spf-field-tabbed .spf-tabbed-nav a:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.spf-field-tabbed .spf-pros-tabbed-nav a:focus,
+.spf-field-tabbed .spf-tabbed-nav a.spf-tabbed-active {
+	background-color: #fff;
+	-webkit-box-shadow: inset 3px 0 #C92A5F;
+	box-shadow: inset 3px 0 #C92A5F;
+	color: #C92A5F;
+	font-weight: 600;
+	border-right-color: #fff;
+	margin-right: -1px;
+	border-right: none;
+}
+
+.spf-field-tabbed .spf-tabbed-nav a.spf-tabbed-active svg path,
+.spf-field-tabbed .spf-tabbed-nav a.spf-tabbed-active svg {
+	fill: #1B73E8;
+}
+
+.spf-tabbed-nav a span {
+	margin-right: 6px;
+}
+
+.spf-tabbed-nav a span svg {
+	vertical-align: text-bottom;
+}
+
+.lcp-display-tabs .spf-tabbed-nav a:nth-last-child(1) span svg {
+	vertical-align: middle;
+}
+
+.spf-field.spf-field-tabbed .spf-fieldset {
+	width: calc(75% - 20px);
+}
+
+.spf-field-tabbed .spf-tabbed-nav i.spf--icon {
+	padding-right: 5px;
+}
+
+/**
  * 03. 28. Field: text
  */
 
@@ -1766,10 +1906,10 @@ Category Slider for WooCommerce Custom CSS.
 
 .spf-notice {
 	border-color: #222;
-	color: #999;
-	font-style: italic;
-	font-size: 13px;
-	padding: 12px 12px 12px 0;
+    color: #23282d;
+    font-style: normal;
+    font-size: 14px;
+    padding: 0px 12px 0px 0;
 }
 
 .spf-notice {
@@ -1780,18 +1920,240 @@ Category Slider for WooCommerce Custom CSS.
 	box-shadow: none;
 }
 
+
+.spf-field-notice .spf-notice{
+    border-radius: 2px;
+    padding: 8px 16px;
+    background: #edf8fc;
+    color: #3c434a;
+    position: relative;
+    border: 1px solid #c9dbe3;
+}
+
 /**
  * 03. 37. others
  */
 
 .spf-help {
+	position: static;
+	width: 15px;
+	line-height: 28px;
+	padding-left: 5px;
 	cursor: help;
-	position: absolute;
-	top: 0;
-	right: 0;
 	padding: 5px;
 	font-size: 14px;
 	color: #aaa;
+	line-height: 20px;
+	float: none;
+	display: inline-block;
+}
+
+
+.spf-tooltip.spf-short-content {
+	margin-top: 8px;
+}
+
+.spf-tooltip .spf-open-live-demo,
+.spf-tooltip .spf-open-docs {
+	margin-top: 10px;
+	display: inline-block;
+	line-height: 34px;
+	background-color: #1d81f9;
+	border-radius: 3px;
+	padding: 0 12px;
+	font-size: 11px;
+	text-transform: capitalize;
+	text-decoration: none;
+	color: #fff;
+	margin-bottom: 0px;
+	font-weight: 500;
+}
+
+.spf-tooltip .spf-open-live-demo {
+	background-color: transparent;
+	border: 2px solid #1d81f9;
+	line-height: 32px;
+	color: #1d81f9;
+}
+
+.spf-tooltip .spf-open-docs:hover,
+.spf-tooltip .spf-open-live-demo:hover {
+	background-color: #226DE5;
+	border-color: #226DE5;
+	color: #ffffff;
+}
+
+.spf-tooltip .spf-info-label {
+	color: #fff;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	text-transform: capitalize;
+	margin-bottom: 6px;
+	text-align: left;
+}
+
+.spf-tooltip .spf-open-docs {
+	margin-top: 10px;
+}
+
+.spf-tooltip .spf-img-tag {
+	margin-bottom: 6px;
+	min-width: 240px;
+}
+
+.spf-tooltip .spf-img-tag img {
+	background-color: #f4f4f4;
+	border-radius: 4px;
+}
+
+.spf-field-subheading .spf-title {
+	width: 100%;
+}
+
+.spf-help-text.spf-support {
+	display: none;
+}
+
+.spf-tooltip.support-tooltip {
+	max-width: 300px;
+}
+
+.spf-tooltip.support-tooltip a.spf-open-docs {
+	width: 100%;
+	box-sizing: border-box;
+	text-align: center;
+	padding: 8px 8px 8px 8px;
+	margin-bottom: 20px;
+	margin-top: 20px;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.spf-tooltip.support-tooltip a.spf-open-docs.support {
+	margin-bottom: 10px;
+}
+
+.spf-tooltip a.spf-open-docs {
+	margin-right: 10px;
+}
+
+.spf-tooltip.support-tooltip a.spf-open-docs.support {
+	background: #fff;
+	color: #000;
+}
+
+.spf-tooltip.support-tooltip a.spf-open-docs.support:hover {
+	background: #f5f5f5;
+}
+
+.spf-tooltip.support-tooltip a.spf-open-docs.feature-request {
+	background: transparent;
+	color: #1d81f9;
+	border: 2px solid #1d81f9;
+	text-transform: none;
+	margin-top: 0;
+	margin-bottom: 8px;
+}
+
+.spf-tooltip.support-tooltip a.spf-open-docs.feature-request:hover {
+	background: #1d81f9;
+	color: #fff;
+	border: 2px solid #1d81f9;
+}
+
+.spf-tooltip.support-tooltip .spf-info-label {
+	text-transform: none;
+}
+
+.spf-tooltip:not(.support-tooltip):before {
+	content: '';
+	width: 0;
+	position: absolute;
+	height: 0;
+	width: 0;
+	height: 0;
+	border-top: 10px solid transparent;
+	border-bottom: 10px solid transparent;
+	border-right: 10px solid rgba(12, 25, 36, .95);
+	left: -10px;
+	top: calc(50% - 7px);
+}
+
+span.tooltip-icon {
+	width: 25px;
+	display: inline-block;
+}
+
+.spf-help img {
+	width: 14px;
+	vertical-align: middle;
+	display: inline-block !important;
+}
+
+.sp-category-slider-banner {
+	display: flex;
+	justify-content: space-between;
+}
+
+.sp-category-slider-banner .sp-category-logo {
+	float: left;
+}
+
+.sp-category-slider-banner .wcsp-submit-options:focus {
+	outline: none;
+}
+
+.sp-category-slider-banner .wcsp-submit-options {
+	position: relative;
+}
+
+.sp-category-slider-banner .wcsp-submit-options::before {
+	content: '';
+	width: 100%;
+	height: 50px;
+	position: absolute;
+	top: 80%;
+	z-index: 10;
+	cursor: pointer;
+}
+
+.spf-field .wcsp-submit-options:focus {
+	outline: none;
+}
+
+.wcsp-submit-options a {
+	color: #ffffff;
+	text-decoration: none;
+	margin-left: 20px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.spf-metabox .sp-category-short-links a i.fa {
+	margin-right: 7px;
+}
+
+.wcsp-submit-options .support-area {
+	color: #fff;
+	text-decoration: none;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.spf-field .wcsp-submit-options {
+	position: relative;
+}
+
+.spf-field .wcsp-submit-options::before {
+	content: '';
+	width: 100%;
+	height: 50px;
+	position: absolute;
+	top: 80%;
+	z-index: 10;
+	cursor: pointer;
 }
 
 .spf-field.spf-field-column .spf-help {
@@ -2398,9 +2760,14 @@ Category Slider for WooCommerce Custom CSS.
 .spf-text-desc,
 .spf-text-subtitle {
 	font-weight: 400;
-	font-style: italic;
 	margin-top: 4px;
 	color: #999;
+	font-style: italic;
+}
+
+.spf-text-desc {
+	color: #23282d;
+	font-style: normal;
 }
 
 .spf-text-success {
@@ -3487,11 +3854,11 @@ Category Slider for WooCommerce Custom CSS.
 }
 
 #spf-section-sp_wcsp_shortcode_banner_options_1 .wcsp-admin-header {
-	background-color: #cc2b5e;
-	background: linear-gradient(-45deg, #cc2b5e, #6d286d);
+	/* background-color: #cc2b5e; */
 	padding: 18px 26px;
 	overflow: hidden;
 	height: 35px;
+	background: linear-gradient(90deg, #6D296D, #C92A5F);
 }
 
 #spf-section-sp_wcsp_shortcode_banner_options_1 .wcsp-admin-header img {
@@ -3627,8 +3994,9 @@ Category Slider for WooCommerce Custom CSS.
 
 /* Pro only filed css */
 .pro_only_field .spf--switcher {
-	background-color: #cbcfd0;
+	background-color: rgb(176, 188, 196);
 	pointer-events: none;
+	color: rgb(135, 150, 161);
 }
 
 .pro_option .spf--sibling.spf--button.wcs-disabled::after {
@@ -3790,4 +4158,415 @@ Category Slider for WooCommerce Custom CSS.
 	background-size: 14px;
 	background-position: 10px center;
 	background-repeat: no-repeat;
+}
+
+/* Demo icon style */
+.wcsp_layout_presets a.wcsp-live-demo-icon {
+	margin-left: 4px;
+}
+
+.wcsp_layout_presets .spf--image p {
+	position: relative;
+}
+
+.wcsp_layout_presets .spf--image a.wcsp-live-demo-icon {
+	opacity: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.wcsp_layout_presets .spf--image:hover a.wcsp-live-demo-icon,
+.wcsp_layout_presets .spf--image.spf--active a.wcsp-live-demo-icon {
+	opacity: 1;
+	pointer-events: painted;
+	transition: all 0.2s linear;
+}
+
+/* title-tip down */
+.wcsp-live-demo-icon[tooltip]:hover {
+	position: relative;
+}
+
+.wcsp-live-demo-icon[tooltip]:hover:before {
+	position: absolute;
+	top: 100%;
+	left: -12px;
+	z-index: 99999;
+	content: attr(tooltip);
+	margin-top: 0.5em;
+	margin-left: -6px;
+	padding: 4px;
+	width: 54px;
+	overflow: hidden;
+	word-wrap: break-word;
+	font-size: 11px;
+	text-transform: uppercase;
+	color: #FFF;
+	text-align: center;
+	background-color: #222;
+	box-sizing: border-box;
+	box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+	border-radius: 3px;
+}
+
+.wcsp-live-demo-icon[tooltip]:hover:after {
+	position: absolute;
+	top: 9px;
+	left: 50%;
+	z-index: 99999;
+	content: '';
+	width: 0;
+	height: 0;
+	border: 0.75em dashed transparent;
+	border-bottom: 0.75em solid #222;
+	font-size: inherit;
+	transform: translateX(-50%);
+}
+
+a.wcsp-live-demo-icon:focus {
+	border: none;
+	box-shadow: none;
+	outline: none;
+}
+
+p.category-pro-img-title {
+	text-align: center;
+}
+
+.category-pro-img-title a.wcsp-live-demo-icon {
+	margin-left: 6px;
+}
+
+.category-pro-img-title a.wcsp-live-demo-icon>i.icon-demo_link {
+	font-size: 12px;
+}
+
+.spf-field.spf-field-tabbed .sp--category-icon {
+	margin-right: 5px;
+}
+
+/* Styles for the testimonial carousel navigation & pagination */
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style {
+	padding: 0 0 20px 0;
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	box-sizing: border-box;
+	width: 100%;
+	padding-left: 10px;
+	justify-content: flex-start;
+	float: right;
+	width: calc(75% + 20px);
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_navigation,
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_pagination {
+	display: flex;
+	justify-self: center;
+	align-items: center;
+	max-width: fit-content;
+	padding-left: 0;
+	flex: 1;
+	position: static;
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.spf-field .spf-title {
+	width: 100%;
+	max-width: 49%;
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.wcsp_navigation .spf-title,
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.wcsp_pagination .spf-title {
+	position: absolute;
+	left: 20px;
+	top: 20px;
+	width: 20%;
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.wcsp_hide_on_mobile .spf-title {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 0;
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_pagination,
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_navigation {
+	padding-right: 10px;
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_hide_on_mobile {
+	display: flex;
+	width: 220px;
+	align-items: center;
+}
+
+/**
+ * 12. Responsive of Navigation and Pagination options.
+ */
+@media only screen and (max-width: 1200px) {
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_navigation,
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_pagination,
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_hide_on_mobile {
+		display: block;
+	}
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_hide_on_mobile {
+		padding: 0;
+	}
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_hide_on_mobile {
+		padding-top: 20px;
+	}
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content {
+		float: none;
+		margin-left: 0;
+		padding-top: 20px;
+		padding-left: 20px;
+	}
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.spf-field .spf-title {
+		left: 0;
+		position: unset;
+	}
+}
+
+/* Responsiveness for the click action type's title */
+@media (min-width: 1200px) and (max-width: 1375px) {
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.spf-field .spf-title {
+		max-width: 20%;
+	}
+}
+
+/* Responsiveness for the carousel navigation option's title */
+@media (min-width: 1200px) and (max-width: 1500px) {
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.spf-field.wcsp_pagination .spf-title,
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.spf-field.wcsp_navigation .spf-title {
+		max-width: 25%;
+	}
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .spf-fieldset-content>.spf-field.wcsp_navigation .spf-title {
+		top: 20px;
+	}
+}
+
+/* Responsiveness for the carousel navigation option's title */
+@media (min-width: 1200px) and (max-width: 1268px) {
+
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_pagination,
+	.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_navigation {
+		padding-top: 20px;
+	}
+}
+
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_navigation.hidden,
+.spf-field.spf-field-fieldset.wcsp-navigation-and-pagination-style .wcsp_hide_on_mobile.hidden {
+	display: none;
+}
+
+
+/* Styles of slider field */
+.spf-field .spf--transparent-slider {
+	position: absolute;
+	width: 190px;
+	margin-left: 2px;
+	height: 18px;
+}
+
+.spf-field .spf--transparent-slider .ui-slider-handle {
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	z-index: 5;
+	border-color: #aaa;
+	border-style: solid;
+	border-width: 4px 3px;
+	width: 10px;
+	height: 16px;
+	margin: 0 -5px;
+	background: none;
+	cursor: ew-resize;
+	opacity: 0.9;
+	border-radius: 4px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.spf-field .spf--transparent-slider .ui-slider-handle:before {
+	content: " ";
+	position: absolute;
+	left: -2px;
+	right: -2px;
+	top: -3px;
+	bottom: -3px;
+	border: 2px solid #fff;
+	border-radius: 3px;
+}
+
+/* Styles of Slider field */
+@media (min-width: 1400px) {
+
+	.spf.spf-options .spf--wrap,
+	.sp-metabox-framework .spf--wrap {
+		width: 35%;
+	}
+}
+
+.spf-field-slider .spf--wrap {
+	display: flex;
+	align-items: center;
+}
+
+.spf-field-slider .spf--input {
+	display: flex;
+}
+
+.spf-field-slider .spf--unit {
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	user-select: none;
+	padding: 0 6px;
+	font-size: 11px;
+	line-height: 1;
+	border-radius: 0 4px 4px 0;
+	color: #555;
+	border: 1px solid #7e8993;
+	border-left: 0;
+	background-color: #f5f5f5;
+}
+
+.spf-field-slider .spf-slider-ui {
+	margin-right: 15px;
+}
+
+.spf-field-slider input[type="number"] {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	width: 65px;
+	text-align: center;
+	padding: 0;
+}
+
+.spf-field-slider .spf--is-unit {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.spf-field-slider .ui-slider {
+	position: relative;
+	max-width: 400px;
+	width: 100%;
+	height: 10px;
+	margin-right: 15px;
+	border: 1px solid #c5c5c5;
+	background: #fff;
+	border-radius: 3px;
+
+}
+
+.spf-field-slider .ui-slider-range {
+	height: 10px;
+	border: none;
+	background: #4184F3;
+	border-radius: 2px;
+}
+
+.spf-field-slider .ui-slider-handle {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	top: -5px;
+	margin-left: -8px;
+	border: 1px solid #c5c5c5;
+	background: #f8f8f8;
+	border-radius: 2px;
+}
+
+.spf-field-slider .ui-state-active,
+.spf-field-slider .ui-slider-handle:hover {
+	cursor: pointer;
+}
+
+.spf-field .spf--transparent-slider {
+	position: absolute;
+	width: 190px;
+	margin-left: 2px;
+	height: 18px;
+}
+
+.spf-field .spf--transparent-slider .ui-slider-handle {
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	z-index: 5;
+	border-color: #aaa;
+	border-style: solid;
+	border-width: 4px 3px;
+	width: 10px;
+	height: 16px;
+	margin: 0 -5px;
+	background: none;
+	cursor: ew-resize;
+	opacity: 0.9;
+	border-radius: 4px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.spf-field .spf--transparent-slider .ui-slider-handle:before {
+	content: " ";
+	position: absolute;
+	left: -2px;
+	right: -2px;
+	top: -3px;
+	bottom: -3px;
+	border: 2px solid #fff;
+	border-radius: 3px;
+}
+
+/* Description notice style. */
+.spf-description-wrap {
+	max-width: 670px;
+	box-sizing: border-box;
+	position: relative;
+	margin-bottom: 50px;
+	margin-top: 6px;
+}
+
+.wcsp_custom_select_parent_child_category .spf-description-wrap {
+	margin-top: 10px;
+}
+
+.spf-text-desc {
+	color: #23282d;
+	border-radius: 2px;
+	padding: 8px 16px;
+	background: #edf8fc;
+	color: #3c434a;
+	position: relative;
+	border: 1px solid #c9dbe3;
+	position: absolute;
+}
+
+.sp_category-carousel-nav-position .spf-description-wrap .spf-text-desc{
+	width: 157px;
+}
+
+/* navigation position preview */
+.spf-field-select.sp_category-carousel-nav-position img.icon_preview {
+	width: 190px;
+	margin-top: 20px;
+	display: block;
+}
+
+/* Pro notice preview */
+#sp-wcs-preview-box .wcsp-pro-notice-preview {
+	padding: 20px;
+    font-size: 14px;
 }

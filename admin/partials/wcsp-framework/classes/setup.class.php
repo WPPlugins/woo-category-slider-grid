@@ -466,10 +466,15 @@ if ( ! class_exists( 'SP_WCS' ) ) {
 				echo '<div class="spf-field spf-field-' . esc_attr( $field_type . $is_pseudo . $class . $hidden ) . '"' . wp_kses_post( $depend ) . '>';
 
 				if ( ! empty( $field['title'] ) ) {
-					$subtitle   = ( ! empty( $field['subtitle'] ) ) ? '<p class="spf-text-subtitle">' . $field['subtitle'] . '</p>' : '';
-					$title_help = ( ! empty( $field['title_help'] ) ) ? '<span class="spf-help spf-title-help"><span class="spf-help-text">' . $field['title_help'] . '</span><span class="fa fa-question-circle"></span></span>' : '';
-					echo '<div class="spf-title"><h4>' . wp_kses_post( $field['title'] ) . '</h4>' . wp_kses_post( $title_help . $subtitle ) . '</div>';
-
+					echo '<div class="spf-title">';
+					$help_title = ( ! empty( $field['title_help'] ) ) ? '
+					<div class="spf-help spf-title-help">
+					<span class="spf-help-text">' . $field['title_help'] . '</span>
+					<img src="' . self::include_plugin_url( 'assets/images/info.svg' ) . '">
+					</div>' : '';
+					echo '<h4>' . wp_kses_post( $field['title'] . $help_title ) . '</h4>';
+					echo ( ! empty( $field['subtitle'] ) ) ? '<div class="spf-text-subtitle">' . wp_kses_post( $field['subtitle'] ) . '</div>' : '';
+					echo '</div>';
 				}
 
 				echo ( ! empty( $field['title'] ) ) ? '<div class="spf-fieldset">' : '';

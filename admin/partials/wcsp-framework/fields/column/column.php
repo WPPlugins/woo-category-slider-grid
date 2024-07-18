@@ -88,9 +88,7 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 
 			$min = ( isset( $args['min'] ) ) ? ' min="' . esc_attr( $args['min'] ) . '"' : '';
 			if ( ! empty( $args['all'] ) ) {
-
 				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . esc_attr( $args['all_placeholder'] ) . '"' : '';
-
 				echo '<div class="spf--input">';
 				echo ( ! empty( $args['all_text'] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args['all_text'] ) . '</span>' : '';
 				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . $placeholder . $min . ' class="spf-number" />'; // phpcs:ignore
@@ -100,7 +98,6 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 			} else {
 
 				$properties = array();
-
 				foreach ( array( 'large_desktop', 'desktop', 'laptop', 'tablet', 'mobile' ) as $prop ) {
 					if ( ! empty( $args[ $prop ] ) ) {
 						$properties[] = $prop;
@@ -108,9 +105,7 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 				}
 
 				$properties = ( array( 'laptop', 'mobile' ) === $properties ) ? array_reverse( $properties ) : $properties;
-
 				foreach ( $properties as $property ) {
-
 					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . esc_attr( $args[ $property . '_placeholder' ] ) . '"' : '';
 
 					echo '<div class="spf--input">';
@@ -118,7 +113,6 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . $placeholder . $min . ' class="spf-number" />'; // phpcs:ignore
 					echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['units'][0] ) . '</span>' : '';
 					echo '</div>';
-
 				}
 			}
 
@@ -130,9 +124,7 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 				}
 				echo '</select>';
 			}
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
 
 		/**
@@ -146,10 +138,9 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
 			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
 			$unit      = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : 'px';
-
-			$mode = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'padding';
-			$mode = ( 'relative' === $mode || 'absolute' === $mode || 'none' === $mode ) ? '' : $mode;
-			$mode = ( ! empty( $mode ) ) ? $mode . '-' : '';
+			$mode      = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'padding';
+			$mode      = ( 'relative' === $mode || 'absolute' === $mode || 'none' === $mode ) ? '' : $mode;
+			$mode      = ( ! empty( $mode ) ) ? $mode . '-' : '';
 
 			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && '' !== $this->value['all'] ) {
 
@@ -175,10 +166,7 @@ if ( ! class_exists( 'SP_WCS_Field_column' ) ) {
 			}
 
 			$this->parent->output_css .= $output;
-
 			return $output;
-
 		}
-
 	}
 }

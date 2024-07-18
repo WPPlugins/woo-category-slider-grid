@@ -3,7 +3,6 @@ jQuery(document).ready(function ($) {
 
         var _this = $(this),
             sp_wcsp_id = $(this).attr('id');
-
         if (_this.data('slider') && !$('#' + sp_wcsp_id + ' .sp-wcsp-slider-section').hasClass('swiper-container-initialized')) {
             var wcspSliderData = _this.data('slider');
 
@@ -104,10 +103,8 @@ jQuery(document).ready(function ($) {
                 }
             });
         }
-
     });
     	
 	// Add class for gutenberg block.
 	$('.sp-wcsp-slider-section').addClass('sp-wcsp-loaded');
-
 });

@@ -56,7 +56,6 @@ if ( ! class_exists( 'SP_WCS_Abstract' ) ) {
 			if ( ! empty( $this->args['output_css'] ) ) {
 				add_action( 'wp_head', array( &$this, 'add_output_css' ), 100 );
 			}
-
 		}
 
 		/**
@@ -104,9 +103,7 @@ if ( ! class_exists( 'SP_WCS_Abstract' ) ) {
 								if ( $field_output && $this->args['output_css'] ) {
 									$instance->output();
 								}
-
 								unset( $instance );
-
 							}
 						}
 					}
@@ -122,7 +119,6 @@ if ( ! class_exists( 'SP_WCS_Abstract' ) ) {
 
 				wp_enqueue_style( $handle, $src, array(), '1.0.0', 'all' );
 				wp_enqueue_style( $handle );
-
 			}
 
 			if ( ! empty( $this->typographies ) && ! empty( $this->args['async_webfont'] ) ) {
@@ -132,9 +128,7 @@ if ( ! class_exists( 'SP_WCS_Abstract' ) ) {
 				echo 'WebFontConfig={google:{families:[' . "'" . implode( "','", $this->typographies ) . "'" . ']}};';// phpcs:ignore
 				echo '!function(e){var t=e.createElement("script"),s=e.scripts[0];t.src="' . esc_attr( $api ) . '",t.async=!0,s.parentNode.insertBefore(t,s)}(document);';
 				echo '</script>';
-
 			}
-
 		}
 
 		/**
@@ -143,14 +137,11 @@ if ( ! class_exists( 'SP_WCS_Abstract' ) ) {
 		 * @return void
 		 */
 		public function add_output_css() {
-
 			$this->output_css = apply_filters( "SP_WCS_{$this->unique}_output_css", $this->output_css, $this );// phpcs:ignore
 
 			if ( ! empty( $this->output_css ) ) {
 				echo '<style type="text/css">' . $this->output_css . '</style>'; // phpcs:ignore
 			}
-
 		}
-
 	}
 }

@@ -90,7 +90,13 @@ class Woo_Category_Slider_Shortcode {
 		$laptop        = ! empty( $column['laptop'] ) ? $column['laptop'] : '2';
 		$tablet        = ! empty( $column['tablet'] ) ? $column['tablet'] : '2';
 		$mobile        = ! empty( $column['mobile'] ) ? $column['mobile'] : '1';
-
+		if ( 'slider' === $layout_preset ) {
+			$large_desktop = '1';
+			$desktop       = '1';
+			$laptop        = '1';
+			$tablet        = '1';
+			$mobile        = '1';
+		}
 		$child_categories = isset( $shortcode_meta['wcsp_child_categories'] ) ? $shortcode_meta['wcsp_child_categories'] : '';
 
 		// Filter Categories.
@@ -107,8 +113,8 @@ class Woo_Category_Slider_Shortcode {
 		// SLIDER CONTROLS.
 		//
 		$auto_play             = isset( $shortcode_meta['wcsp_auto_play'] ) ? $shortcode_meta['wcsp_auto_play'] : true;
-		$auto_play_speed       = isset( $shortcode_meta['wcsp_auto_play_speed']['all'] ) ? $shortcode_meta['wcsp_auto_play_speed']['all'] : 3000;
-		$standard_scroll_speed = isset( $shortcode_meta['wcsp_standard_scroll_speed']['all'] ) ? $shortcode_meta['wcsp_standard_scroll_speed']['all'] : 600;
+		$auto_play_speed       = isset( $shortcode_meta['wcsp_auto_play_speed'] ) && is_numeric( $shortcode_meta['wcsp_auto_play_speed'] ) ? $shortcode_meta['wcsp_auto_play_speed'] : 3000;
+		$standard_scroll_speed = isset( $shortcode_meta['wcsp_standard_scroll_speed'] ) && is_numeric( $shortcode_meta['wcsp_standard_scroll_speed'] ) ? $shortcode_meta['wcsp_standard_scroll_speed'] : 600;
 		$pause_on_hover        = isset( $shortcode_meta['wcsp_pause_on_hover'] ) ? $shortcode_meta['wcsp_pause_on_hover'] : '';
 		$infinite_loop         = isset( $shortcode_meta['wcsp_infinite_loop'] ) ? $shortcode_meta['wcsp_infinite_loop'] : true;
 
@@ -121,9 +127,11 @@ class Woo_Category_Slider_Shortcode {
 		$mobile_scroll        = isset( $slide_to_scroll['mobile'] ) ? $slide_to_scroll['mobile'] : '';
 
 		// Navigation.
-		$navigation = isset( $shortcode_meta['wcsp_navigation'] ) ? $shortcode_meta['wcsp_navigation'] : '';
+		// $navigation = isset( $shortcode_meta['wcsp_navigation'] ) ? $shortcode_meta['wcsp_navigation'] : '';
+		$navigation = isset( $shortcode_meta['wcsp_carousel_navigation']['navigation'] ) && $shortcode_meta['wcsp_carousel_navigation']['navigation'] ? 'show' : 'hide';
 		// Pagination.
-		$pagination = isset( $shortcode_meta['wcsp_pagination'] ) ? $shortcode_meta['wcsp_pagination'] : '';
+		// $pagination = isset( $shortcode_meta['wcsp_pagination'] ) ? $shortcode_meta['wcsp_pagination'] : '';.
+		$pagination = isset( $shortcode_meta['wcsp_carousel_pagination']['pagination'] ) && $shortcode_meta['wcsp_carousel_pagination']['pagination'] ? 'show' : 'hide';
 
 		// Miscellaneous.
 		$touch_swipe            = isset( $shortcode_meta['wcsp_touch_swipe'] ) ? $shortcode_meta['wcsp_touch_swipe'] : false;
@@ -133,7 +141,7 @@ class Woo_Category_Slider_Shortcode {
 		$auto_height            = isset( $shortcode_meta['wcsp_auto_height'] ) ? $shortcode_meta['wcsp_auto_height'] : true;
 
 		//
-		// DISPLAY OPTIONS.
+		// DISPLAY Settings.
 		//
 		$section_title        = isset( $shortcode_meta['wcsp_section_title'] ) && $shortcode_meta['wcsp_section_title'] ? $shortcode_meta['wcsp_section_title'] : false;
 		$section_title_margin = isset( $shortcode_meta['wcsp_section_title_margin'] ) ? $shortcode_meta['wcsp_section_title_margin'] : '';
@@ -204,7 +212,7 @@ class Woo_Category_Slider_Shortcode {
 		$wcs_terms   = get_categories( $cat_args );
 		$output      = '';
 		$data_slider = '';
-		if ( 'slider' === $layout_preset ) {
+		if ( 'slider' === $layout_preset || 'carousel' === $layout_preset ) {
 			wp_enqueue_script( 'sp-wcs-swiper-js' );
 			wp_enqueue_script( 'sp-wcs-swiper-config' );
 			$data_slider = 'data-slider=\'{
@@ -244,6 +252,7 @@ class Woo_Category_Slider_Shortcode {
 		$wrapper_class   = '';
 		$area_class      = '';
 		switch ( $layout_preset ) {
+			case 'carousel':
 			case 'slider':
 				$wrapper_class   .= ' swiper-wrapper';
 				$container_class .= ' swiper-container';
@@ -252,7 +261,7 @@ class Woo_Category_Slider_Shortcode {
 		}
 
 		$nav_top_right = '';
-		if ( 'show' === $navigation && 'slider' === $layout_preset || 'hide_mobile' === $navigation && 'slider' === $layout_preset ) {
+		if ( 'show' === $navigation && ( 'carousel' === $layout_preset || 'slider' === $layout_preset ) ) {
 			$nav_top_right = 'nav-top-right';
 		}
 		// Slider Area Starts.
@@ -313,5 +322,4 @@ class Woo_Category_Slider_Shortcode {
 		self::sp_wcsp_html_show( $post_id, $shortcode_meta, $title );
 		return ob_get_clean();
 	}
-
 }

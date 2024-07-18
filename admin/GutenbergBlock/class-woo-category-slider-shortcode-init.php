@@ -157,7 +157,7 @@ if ( ! class_exists( 'Woo_Category_Slider_Gutenberg_Block_Init' ) ) {
 		public function woo_category_slider_pro_render_shortcode( $attributes ) {
 
 			if ( $attributes['preview'] ) {
-				return '<div class="sp_wcs_shortcode_block_preview_image"><img src="' . SP_WCS_URL . 'src/Admin/GutenbergBlock/src/wp-team-block-preview.svg"/></div>';
+				return '<div class="sp_wcs_shortcode_block_preview_image"><img src="' . SP_WCS_URL . 'src/admin/GutenbergBlock/src/wp-team-block-preview.svg"/></div>';
 			}
 
 			if ( is_null( $attributes['shortcode'] ) || '' === $attributes['shortcode'] ) {

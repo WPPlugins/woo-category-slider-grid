@@ -148,13 +148,12 @@ if ( ! class_exists( 'SP_WCS_Fields' ) ) {
 		 */
 		public function field_after() {
 
-			$output  = ( ! empty( $this->field['desc'] ) ) ? '<p class="spf-text-desc">' . $this->field['desc'] . '</p>' : '';
+			$output  = ( ! empty( $this->field['desc'] ) ) ? '<div class="spf-description-wrap"><div class="spf-text-desc">' . $this->field['desc'] . '</div></div>' : '';
 			$output .= ( ! empty( $this->field['after'] ) ) ? $this->field['after'] : '';
 			$output .= ( ! empty( $this->field['help'] ) ) ? '<span class="spf-help"><span class="spf-help-text">' . $this->field['help'] . '</span><span class="fa fa-question-circle"></span></span>' : '';
 			$output .= ( ! empty( $this->field['_error'] ) ) ? '<p class="spf-text-error">' . $this->field['_error'] . '</p>' : '';
 
 			return $output;
-
 		}
 
 		/**

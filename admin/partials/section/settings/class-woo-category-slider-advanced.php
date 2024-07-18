@@ -32,8 +32,8 @@ class SP_WCS_Advanced {
 		SP_WCS::createSection(
 			$prefix,
 			array(
-				'title'  => 'Advanced Settings',
-				'icon'   => 'fa fa-cogs',
+				'title'  => 'Advanced Controls',
+				'icon'   => 'fa fa-wrench',
 				'fields' => array(
 					array(
 						'id'         => 'wcsp_delete_all_data',
@@ -44,7 +44,7 @@ class SP_WCS_Advanced {
 					),
 					array(
 						'type'    => 'subheading',
-						'content' => __( 'Enqueue or Dequeue CSS', 'woo-category-slider-grid' ),
+						'content' => __( 'Control Assets (Styles & Scripts)', 'woo-category-slider-grid' ),
 					),
 					array(
 						'id'         => 'wcsp_swiper_css',
@@ -63,10 +63,6 @@ class SP_WCS_Advanced {
 						'text_off'   => __( 'Dequeue', 'woo-category-slider-grid' ),
 						'text_width' => 95,
 						'default'    => true,
-					),
-					array(
-						'type'    => 'subheading',
-						'content' => __( 'Enqueue or Dequeue JS', 'woo-category-slider-grid' ),
 					),
 					array(
 						'id'         => 'wcsp_swiper_js',

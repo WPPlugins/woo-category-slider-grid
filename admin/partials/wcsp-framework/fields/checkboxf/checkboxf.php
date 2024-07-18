@@ -69,11 +69,9 @@ if ( ! class_exists( 'SP_WCS_Field_checkboxf' ) ) {
 						echo '<li><label class="wcs-' . esc_attr( $pro_only ) . '"><input ' . esc_attr( $pro_only ) . ' type="checkbox" name="' . esc_attr( $this->field_name( '[]' ) ) . '" value="' . esc_attr( $option_key ) . '"' . wp_kses_post( $this->field_attributes() . $checked ) . '/> ' . esc_html( $option_value['text'] ) . '</label></li>';
 					}
 					echo '</ul>';
-
 				} else {
 
 					echo ! empty( $this->field['empty_message'] ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'woo-category-slider-grid' );
-
 				}
 			} else {
 				echo '<label class="spf-checkbox">';
@@ -82,10 +80,7 @@ if ( ! class_exists( 'SP_WCS_Field_checkboxf' ) ) {
 				echo ( ! empty( $this->field['label'] ) ) ? ' ' . esc_html( $this->field['label'] ) : '';
 				echo '</label>';
 			}
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
-
 	}
 }

@@ -148,10 +148,10 @@ class Woo_Category_Slider_Public {
 	 */
 	public static function get_page_data() {
 		$current_page_id    = get_queried_object_id();
-		$option_key         = 'sp_product_slider_page_id' . $current_page_id;
+		$option_key         = 'sp_category_slider_page_id' . $current_page_id;
 		$found_generator_id = get_option( $option_key );
 		if ( is_multisite() ) {
-			$option_key         = 'sp_product_slider_page_id' . get_current_blog_id() . $current_page_id;
+			$option_key         = 'sp_category_slider_page_id' . get_current_blog_id() . $current_page_id;
 			$found_generator_id = get_site_option( $option_key );
 		}
 		$get_page_data = array(

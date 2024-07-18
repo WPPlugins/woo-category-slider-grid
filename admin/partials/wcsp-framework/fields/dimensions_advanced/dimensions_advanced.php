@@ -42,7 +42,6 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 		 * @return void
 		 */
 		public function render() {
-
 			$args = wp_parse_args(
 				$this->field,
 				array(
@@ -93,27 +92,20 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 			);
 
 			$default_value = ( ! empty( $this->field['default'] ) ) ? wp_parse_args( $this->field['default'], $default_value ) : $default_value;
-
-			$value = wp_parse_args( $this->value, $default_value );
-
-			$pro_only = $args['unit'] ? 'disabled' : '';
-
+			$value         = wp_parse_args( $this->value, $default_value );
+			$pro_only      = $args['unit'] ? 'disabled' : '';
 			echo wp_kses_post( $this->field_before() );
 
 			if ( ! empty( $args['all'] ) ) {
 
 				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . esc_attr( $args['all_placeholder'] ) . '"' : '';
-
 				echo '<div class="spf--left spf--input">';
 				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
 				echo '<input ' . esc_attr( $pro_only ) . ' type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . $placeholder . ' class="spf-number" />'; // phpcs:ignore
 				echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['unit'] ) . '</span>' : '';
 				echo '</div>';
-
 			} else {
-
 				$properties = array();
-
 				foreach ( array( 'top', 'right', 'bottom', 'left' ) as $prop ) {
 					if ( ! empty( $args[ $prop ] ) ) {
 						$properties[] = $prop;
@@ -123,7 +115,6 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 				$properties = ( array( 'right', 'left' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
-
 					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . esc_attr( $args[ $property . '_placeholder' ] ) . '"' : '';
 
 					echo '<div class="spf--left spf--input">';
@@ -131,7 +122,6 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 					echo '<input ' . esc_attr( $pro_only ) . ' type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . $placeholder . ' class="spf-number" />'; // phpcs:ignore
 					echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_html( $args['unit'] ) . '</span>' : '';
 					echo '</div>';
-
 				}
 			}
 
@@ -155,9 +145,7 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 			}
 
 			echo '<div class="clear"></div>';
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
 
 		/**
@@ -171,7 +159,6 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 			$unit      = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : 'px';
 			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
 			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
-
 			// properties.
 			$top    = ( isset( $this->value['top'] ) && '' !== $this->value['top'] ) ? $this->value['top'] : '';
 			$right  = ( isset( $this->value['right'] ) && '' !== $this->value['right'] ) ? $this->value['right'] : '';
@@ -188,7 +175,6 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
 				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
-
 			} elseif ( '' !== $top || '' !== $right || '' !== $bottom || '' !== $left || '' !== $color ) {
 
 				$output  = $element . '{';
@@ -199,14 +185,10 @@ if ( ! class_exists( 'SP_WCS_Field_dimensions_advanced' ) ) {
 				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
 				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
-
 			}
 
 			$this->parent->output_css .= $output;
-
 			return $output;
-
 		}
-
 	}
 }

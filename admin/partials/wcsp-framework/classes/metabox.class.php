@@ -115,7 +115,6 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 			// wp enqeueu for typography and output css.
 			parent::__construct();
-
 		}
 
 		/**
@@ -200,7 +199,6 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 			}
 
 			return $classes;
-
 		}
 
 		/**
@@ -213,7 +211,6 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 			if ( ! in_array( $post_type, $this->args['exclude_post_types'], true ) ) {
 				add_meta_box( $this->unique, $this->args['title'], array( &$this, 'add_meta_box_content' ), $this->post_type, $this->args['context'], $this->args['priority'], $this->args );
 			}
-
 		}
 
 		/**
@@ -228,7 +225,6 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 			$default = ( isset( $field['default'] ) ) ? $field['default'] : $default;
 
 			return $default;
-
 		}
 
 		/**
@@ -256,10 +252,11 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 				$default = $this->get_default( $field );
 				$value   = ( isset( $value ) ) ? $value : $default;
 
+			} elseif ( 'tabbed' === $field['type'] ) {
+				$value = get_post_meta( $post->ID, $this->unique, true );
 			}
 
 			return $value;
-
 		}
 
 		/**
@@ -301,7 +298,7 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 						echo '<li class="' . esc_attr( $this->unique ) . '_' . esc_attr( $tab_key ) . '"><a href="#" data-section="' . esc_attr( $this->unique ) . '_' . esc_attr( $tab_key ) . '">' . wp_kses_post( $tab_icon . $section['title'] . $tab_error ) . '</a></li>';
 
-						$tab_key++;
+						++$tab_key;
 				}
 					echo '</ul>';
 
@@ -345,7 +342,7 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 
 				echo '</div>';
 
-				$section_key++;
+				++$section_key;
 			}
 
 			echo '</div>';
@@ -375,7 +372,6 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 				echo '</div>';
 
 			echo '</div>';
-
 		}
 
 		/**
@@ -402,35 +398,60 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 					// sanitize and validate.
 					$section_key = 1;
 					foreach ( $this->sections as $section ) {
-
 						if ( ! empty( $section['fields'] ) ) {
-
 							foreach ( $section['fields'] as $field ) {
+								if ( 'tabbed' === $field['type'] ) {
+									$tabs = $field['tabs'];
+									foreach ( $tabs as $fields ) {
+										$fields = $fields['fields'];
+										foreach ( $fields as $field ) {
+											if ( ! empty( $field['id'] ) && ! isset( $field['only_pro'] ) ) {
+												$field_id    = isset( $field['id'] ) ? $field['id'] : '';
+												$field_value = isset( $request[ $field_id ] ) ? $request[ $field_id ] : '';
+												// Sanitize "post" request of field.
+												if ( ! isset( $field['sanitize'] ) ) {
+													if ( is_array( $field_value ) ) {
+														$data[ $field_id ] = wp_kses_post_deep( $field_value );
+													} else {
+														$data[ $field_id ] = wp_kses_post( $field_value );
+													}
+												} elseif ( isset( $field['sanitize'] ) && is_callable( $field['sanitize'] ) ) {
+													$data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
+												} else {
+													$data[ $field_id ] = $field_value;
+												}
 
-								if ( ! empty( $field['id'] ) ) {
+												// Validate "post" request of field.
+												if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
+													$has_validated = call_user_func( $field['validate'], $field_value );
+													if ( ! empty( $has_validated ) ) {
+														$errors['sections'][ $count ]  = true;
+														$errors['fields'][ $field_id ] = $has_validated;
+														$data[ $field_id ]             = $this->get_meta_value( $field );
+													}
+												}
+											}
+										}
+									}
+								} elseif ( ! empty( $field['id'] ) && ! isset( $field['only_pro'] ) ) {
 
 									// sanitize.
 									if ( ! empty( $field['sanitize'] ) ) {
-
 										$sanitize                = $field['sanitize'];
 										$value_sanitize          = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
 										$request[ $field['id'] ] = call_user_func( $sanitize, $value_sanitize );
-
 									}
 
 									// validate.
 									if ( ! empty( $field['validate'] ) ) {
-
 										$validate       = $field['validate'];
 										$value_validate = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
 										$has_validated  = call_user_func( $validate, $value_validate );
 
 										if ( ! empty( $has_validated ) ) {
-
 											$errors['sections'][ $section_key ] = true;
 											$errors['fields'][ $field['id'] ]   = $has_validated;
 											$request[ $field['id'] ]            = $this->get_meta_value( $field );
-
 										}
 									}
 
@@ -441,16 +462,13 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 								}
 							}
 						}
-
-						$section_key++;
+						++$section_key;
 					}
 
 					$request = apply_filters( "spf_{$this->unique}_save", $request, $post_id, $this );
-
 					do_action( "spf_{$this->unique}_save_before", $request, $post_id, $this );
 
 					if ( empty( $request ) || ! empty( $request['_restore'] ) ) {
-
 						if ( 'serialize' !== $this->args['data_type'] ) {
 							foreach ( $request as $key => $value ) {
 								delete_post_meta( $post_id, $key );
@@ -474,9 +492,7 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 					}
 
 					do_action( "spf_{$this->unique}_saved", $request, $post_id, $this );
-
 					do_action( "spf_{$this->unique}_save_after", $request, $post_id, $this );
-
 				}
 			}
 		}

@@ -46,7 +46,8 @@ if ( ! class_exists( 'SP_WCS_Field_shortcode' ) ) {
 			// Get the Post ID.
 			$post_id = get_the_ID();
 
-			echo ( ! empty( $post_id ) ) ? '<div class="wcsp-scode-wrap">
+			echo ( ! empty( $post_id ) ) ? '
+			<div class="wcsp-scode-wrap">
 				<div class="wcsp-col-lg-3">
 					<div class="wcsp-scode-content">
 						<h2 class="wcsp-scode-title">Shortcode</h2>
@@ -56,14 +57,19 @@ if ( ! class_exists( 'SP_WCS_Field_shortcode' ) ) {
 				</div>
 				<div class="wcsp-col-lg-3">
 					<div class="wcsp-scode-content">
+						<h2 class="wcsp-scode-title">' . esc_html__( 'Page Builders', 'woo-category-slider-grid' ) . '</h2>
+						<p>' . wp_kses_post( 'Woo Category Slider has seamless integration with <strong>Gutenberg</strong>, Classic Editor, Elementor, Divi, Bricks, Beaver, Oxygen, WPBakery Builder, etc.' ) . '</p>
+					</div> 
+				</div> 
+				<div class="wcsp-col-lg-3">
+					<div class="wcsp-scode-content">
 						<h2 class="wcsp-scode-title">Template Include</h2>
 						<p>Paste the PHP code into your template file:</p>
-						<div class="shortcode-wrap"><div class="selectable">&lt;?php echo do_shortcode(\'[woocatslider id="' . esc_attr( $post_id ) . '"]\'); ?&gt;</div>
+						<div class="shortcode-wrap"><div class="selectable">&lt;?php woocatslider(' . esc_attr( $post_id ) . '); ?&gt;</div>
 						</div>
 					</div>
 				</div>
 			</div>' : '';
 		}
-
 	}
 }

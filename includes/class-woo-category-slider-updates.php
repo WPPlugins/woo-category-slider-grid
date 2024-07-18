@@ -29,6 +29,7 @@ class Woo_Category_Slider_Updates {
 	private static $updates = array(
 		'1.2.1'  => 'updates/update-1.2.1.php',
 		'1.4.15' => 'updates/update-1.4.15.php',
+		'1.5.0'  => 'updates/update-1.5.0.php',
 	);
 
 	/**
@@ -107,8 +108,6 @@ class Woo_Category_Slider_Updates {
 		}
 
 		update_option( 'woo_category_slider_version', SP_WCS_VERSION );
-
 	}
-
 }
 new Woo_Category_Slider_Updates();

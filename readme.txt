@@ -2,11 +2,11 @@
 Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Tags: product category slider, woocommerce category carousel, product category showcase, woocommerce category slider, product category list
 Requires at least: 5.0
-Tested up to: 6.5
+Tested up to: 6.6
 Requires PHP: 5.6
-Stable tag: 1.4.21
+Stable tag: 1.5.0
 WC requires at least: 4.5
-WC tested up to: 8.9.2
+WC tested up to: 9.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -153,6 +153,19 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.5.0 - Jun 28, 2024 =
+* New: The Slider Layout feature.
+* New: Border Width option for category image.
+* New: Border Style option for category image.
+* Improved: Plugin UI and UX improved.
+* Improved: The Space Between Categories option moved to the General Settings tab.
+* Improved: The Margin of the section title option moved to the Typography tab.
+* Improved: The Tooltip/Help texts of plugin options to make it more user-friendly.
+* Improved: The Options of Display Settings were reorganized by the Nested Tab.
+* Improved: The Options of Carousel Settings were reorganized by the Nested Tab.
+* Tested: WordPress 6.5.4 compatibility.
+* Tested: WooCommerce 9.0.2 compatibility.
 
 = 1.4.21 - Jun 05, 2024 =
 * Tested: WooCommerce 8.9.2 compatibility.

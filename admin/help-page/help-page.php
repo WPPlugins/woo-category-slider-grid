@@ -658,7 +658,7 @@ class Woo_Category_Slider_Help {
 							</ul>
 						</div>
 						<div class="spwoocs-upgrade-to-pro">
-							<h2 class='spwoocs-section-title'>Upgrade To PRO & Enjoy Advanced Features!</h2>
+							<h2 class='spwoocs-section-title'>Upgrade to PRO & Enjoy Advanced Features!</h2>
 							<span class='spwoocs-section-subtitle'>Already, <b>15000+</b> people are using Woo Category Slider on their websites to create beautiful showcase, why won’t you!</span>
 							<div class="spwoocs-upgrade-to-pro-btn">
 								<div class="spwoocs-action-btn">

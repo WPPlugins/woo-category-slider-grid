@@ -35,6 +35,7 @@ if ( ! class_exists( 'SP_WCS_Field_checkbox' ) ) {
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
+
 		/**
 		 * Render
 		 *
@@ -82,8 +83,6 @@ if ( ! class_exists( 'SP_WCS_Field_checkbox' ) ) {
 			}
 
 			echo wp_kses_post( $this->field_after() );
-
 		}
-
 	}
 }

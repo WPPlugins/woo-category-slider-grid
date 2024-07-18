@@ -347,9 +347,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[unit]' ) ) . '" class="spf--unit-save" value="' . esc_attr( $args['unit'] ) . '" />';
 
 			echo '</div>';
-
 			echo wp_kses_post( $this->field_after() );
-
 		}
 
 		/**
@@ -366,7 +364,6 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			$multiple_name = ( $is_multiple ) ? '[]' : '';
 			$multiple_attr = ( $is_multiple ) ? ' multiple data-multiple="true"' : '';
 			$chosen_rtl    = ( $this->chosen && is_rtl() ) ? ' chosen-rtl' : '';
-
 			$output  = '<select disabled name="' . esc_attr( $this->field_name( '[' . $name . ']' . $multiple_name ) ) . '" class="spf--' . esc_attr( $name . $chosen_rtl ) . '" data-placeholder="' . esc_attr( $placeholder ) . '"' . wp_kses_post( $multiple_attr ) . '>';
 			$output .= ( ! empty( $placeholder ) ) ? '<option value="">' . ( ( ! $this->chosen ) ? $placeholder : '' ) . '</option>' : '';
 
@@ -384,9 +381,7 @@ if ( ! class_exists( 'SP_WCS_Field_typography' ) ) {
 			}
 
 			$output .= '</select>';
-
 			return $output;
-
 		}
 	}
 }
