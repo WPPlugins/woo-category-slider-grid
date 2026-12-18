@@ -357,7 +357,7 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 				echo '<label>';
 				echo '<input type="checkbox" name="' . esc_attr( $this->unique ) . '[_restore]" />';
 				echo '<span class="button spf-button-restore">' . esc_html__( 'Restore', 'woo-category-slider-grid' ) . '</span>';
-				echo '<span class="button spf-button-cancel">' . sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore ', 'woo-category-slider-grid' ), esc_html__( 'Cancel', 'woo-category-slider-grid' ) ) . '</span>';
+				echo '<span class="button spf-button-cancel">' . sprintf( '<small>( %s )</small> %s', esc_html__( 'update post for restore', 'woo-category-slider-grid' ), esc_html__( 'Cancel', 'woo-category-slider-grid' ) ) . '</span>';
 				echo '</label>';
 				echo '</div>';
 
@@ -382,6 +382,11 @@ if ( ! class_exists( 'SP_WCS_Metabox' ) ) {
 		 * @return void
 		 */
 		public function save_meta_box( $post_id, $post ) {
+
+			// Only save the metabox for its own post types when the user can edit the post.
+			if ( ! in_array( $post->post_type, $this->post_type, true ) || ! current_user_can( 'edit_post', $post_id ) ) {
+				return;
+			}
 
 			if ( wp_verify_nonce( spf_get_var( 'spf_metabox_nonce' ), 'spf_metabox_nonce' ) ) {
 

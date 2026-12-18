@@ -53,9 +53,9 @@ if ( ! class_exists( 'SP_WCS_Field_box_shadow' ) ) {
 					'horizontal_placeholder' => 'h-offset',
 					'blur_placeholder'       => 'blur',
 					'spread_placeholder'     => 'spread',
-					'vertical_offset'     	 => 'X offset',
-					'horizontal_offset'      => 'Y offset',
-					'blur_offset'      		 => 'Blur',
+					'vertical_offset'        => esc_html__( 'X offset', 'woo-category-slider-grid' ),
+					'horizontal_offset'      => esc_html__( 'Y offset', 'woo-category-slider-grid' ),
+					'blur_offset'            => 'Blur',
 					'spread_offset'          => 'Spread',
 					'vertical'               => true,
 					'horizontal'             => true,
@@ -125,7 +125,7 @@ if ( ! class_exists( 'SP_WCS_Field_box_shadow' ) ) {
 			if ( ! empty( $args['hover_color'] ) ) {
 				$default_hover_color_attr = ( ! empty( $default_value['hover_color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['hover_color'] ) . '"' : '';
 				echo '<div class="spf--left spf-field-color">';
-				echo '<div class="spf--title">Hover Color</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Hover Color', 'woo-category-slider-grid' ) . '</div>';
 				echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover_color]' ) ) . '" value="' . esc_attr( $value['hover_color'] ) . '" class="spf-color"' . $default_hover_color_attr . ' />';//phpcs:ignore 
 				// default_hover_color_attr hover already escaping in the above.
 				echo '</div>';

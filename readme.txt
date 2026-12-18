@@ -1,108 +1,92 @@
-=== Product Category Slider and Product Category Showcase for WooCommerce – WooCategory ===
+=== Product Category Slider & Grid for WooCommerce – Reno Product Category ===
 Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
-Tags: product category slider, woocommerce category carousel, product category showcase, woocommerce category slider, product category list
-Requires at least: 5.0
-Tested up to: 6.8.1
+Tags: WooCommerce category slider, product category, Product Category Showcase, shop category grid, category carousel
+Requires at least: 5.3
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.6.1
+Stable tag: 1.7.5
 WC requires at least: 4.5
-WC tested up to: 9.9.5
+WC tested up to: 11.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display product categories in a visually appealing slider or grid to strategically position them on your online shop and instantly boost sales!
+Display product categories in responsive sliders or grids to showcase them effectively on your WooCommerce store and improve shoppers' navigation.
 
 == Description ==
 
-[__Live Demo__](https://demo.shapedplugin.com/woocategory/) | [__Documentation__](https://docs.shapedplugin.com/docs/woocommerce-category-slider/introduction/) | [__Upgrade to Pro!__](https://shapedplugin.com/woocategory/?ref=115#pricing)
+### Product Category Showcase for WooCommerce ###
 
-[youtube https://www.youtube.com/watch?v=X_Czmx3ndjU&list=PLoUb-7uG-5jMzpAUaCkor0Ldc4F_7gfjz]
+**Reno Product Category** is a powerful yet lightweight Product Category Slider & Grid for WooCommerce plugin that helps you beautifully display your store’s product categories. You can showcase WooCommerce featured categories in a responsive slider, carousel, or grid layout with thumbnails, titles, product counts, descriptions, and a Shop Now button.
 
-= Overview =
+[youtube https://www.youtube.com/watch?v=X_Czmx3ndjU]
 
-[__WooCategory__](https://shapedplugin.com/woocategory/) helps you display by filtering specific WooCommerce Categories aesthetically in a sliding manner. You can show your product categories with thumbnail, child category, description, shop now button. The plugin has simple and easy to use shortcode generator interface with many handy options which will help you to customize and manage WooCommerce Categories and its content easily without coding.
-
-A WooCategory is one of the best ways to highlight your specific product categories and, if put in the strategic or right position, it will certainly allow you to increase the conversion rate in your shop or site. WooCategory is free, rapidly growing and comes with great support.
+[__Live Demo__](https://demo.shapedplugin.com/woocategory/) | [__Documentation__](https://docs.shapedplugin.com/docs/woocommerce-category-slider/introduction/) | [__Upgrade to Pro!__](https://shapedplugin.com/reno-product-category/?ref=115#pricing)
 
 
-= Why WooCategory is important? =
+= 👉 How This Plugin Helps Your WooCommerce Store =
+* **Highlight featured categories** on the homepage, shop page, or anywhere with a shortcode.
+* **Engage shoppers** visually with clean, modern category sliders and grid layouts.
+* **Guiding customers** directly to the categories they’re most interested in.
+No coding required – simply generate shortcodes and customize layouts directly from your dashboard.
 
-In a WooCommerce store or shop, there are many products and their categories. Generally, the product categories are not highlighted well in the store. That’s why your potential customers can’t understand what categories of products are being offered or sold in your shop.
+= 👉 Exciting Main Features =
+**Responsive & Mobile Friendly:** The plugin is fully mobile-friendly and works seamlessly on desktops, tablets, and mobile devices.
 
-WooCategory lets your visitors find the category they are looking for without struggling and looking all over the WooCommerce store or site. You can show more product categories at the same time and let them scroll automatically in a slider or show in grid or block view so that your prospective customers can see them all. This makes your shop or site look much more professional, clean and sharp in your customers’ eyes.
+**Unlimited Category Sliders & Grids:** Create as many sliders and grids as you need, and customize each one with simple shortcode options.
 
-If you can showcase your product categories in the strategic spots of your store or site, it will effectively increase the conversion rate and achieve the goal!
+**Category Filters & Display:** Show or hide specific categories, hide empty ones, and limit the number of categories displayed. Easily choose which product categories to include or exclude.
 
-= Exciting Features List =
+**Category Display Options:** Display category details such as the name, thumbnail or color background, product count, description, and a shop now button.
 
-* Responsive and mobile-ready.
-* Slick, powerful, and fast loading.
-* Create unlimited category sliders.
-* Shortcode Generator.
-* Filter the list of categories you want to show.
-* Display specific categories in the slider.
-* Hide empty categories.
-* A total number of categories to display (you can limit).
-* Device-wise specific responsive control.
-* Display category content:
-**-Category name**
-**-Category thumbnail and flat color background**
-**-Category counter**
-**-Description**
-**-Shop now button etc.**
-* Highly customizable.
-* Unlimited color and styling options.
-* 12+ Slider Controls:
-**-AutoPlay**
-**-AutoPlay speed**
-**-Slide scroll speed**
-**-slide to scroll**
-**-Slide to scroll in different devices**
-**-Pause on hover**
-**-Infinite loop slider**
-**-Show/hide navigation**
-**-Navigation color**
-**-Show/hide pagination dots**
-**-Pagination color and active color**
-**-Touch swipe**
-**-Auto height etc.**
-* Display your categories in sidebar or widget.
-* Set space between categories.
-* Ability to design material or flat style.
-* Category name show/hide and margin.
-* Show/hide product count and position.
-* Show/hide description content and control margin.
-* Show/hide shop now button, change the label, color, margin, link target, etc.
-* Show/hide category thumbnail.
-* Category thumbnails available cropped sizes.
-* Add custom category thumbnail.
-* Thumbnail border, box-shadow, inner padding, margin, etc.
-* Classic & gradient color and background.
-* Category order and order by.
-* Preloader enable/disable.
-* Advanced enqueue or dequeue to avoid conflicts.
-* Section title and its margin.
-* Custom CSS option to override styles.
-* Option to remove data when the plugin deleted.
-* Page builders compatible.
-* RTL supported.
-* Multisite supported.
-* Multilingual ready.
-* Compatible with popular WooCommerce themes and plugins.
-* Frequently updated and secured codebase.
-* Fast forum support.
-* All modern browsers supported.
-* SEO friendly and fully optimized.
-* And many more options.
+**Product Category Thumbnail or Image:** Choose from existing category thumbnails, add custom images, and customize appearance with borders, box shadows, padding, and margins.
+
+**Color & Styling Options:** Customize colors, layouts, contents, and spacing to match your theme and store’s design.
+
+**Advanced Slider Settings:** Control autoplay and slide speed, enable infinite loop, show navigation arrows and dots, support touch/swipe gestures, and pause on hover.
+
+**Lightweight & Fast:** Optimized for performance to load quickly and run smoothly on your store.
+
+**Import and Export Category Showcases:** Easily import or export category sliders and grids with just a few clicks.
+
+**Translation Ready in 6 Languages:** The plugin ships with German, Spanish, French, Italian, Japanese, and Dutch translations, so the admin settings and block editor appear in your site language right away.
+
+**Support, Feature Requests, & Bug Reporting:** For any issues, feature requests, or bug reports, please contact our Support team. We are happy to assist you and address your queries.
 
 
-= For Fast Support, Feature Request, and Bug Reporting =
->Ask us at either via our [__Support__](https://shapedplugin.com/support/) or [__WordPress.org__](https://wordpress.org/support/plugin/woo-category-slider-grid/)
+= 👉 ​​Want More Features? =
 
-We're really proud to serve and enhance [__WooCommerce__](https://wordpress.org/plugins/woocommerce/).
+**Reno Product Category** also comes with a [__Pro version__](https://shapedplugin.com/reno-product-category/?ref=115) that extends functionality with more layouts, design flexibility, and advanced controls.
+
+* Choose which categories to show or hide.
+* **Display multi-level categories (parent, child, grandchild, great-grandchild).**
+* Access extra slider and grid layouts.
+* Unlock advanced customization and styling options.
+* Get priority updates and premium support.
+
+
+= Multilingual Ready =
+
+Built-in translations: German (de_DE), Spanish (es_ES), French (fr_FR), Italian (it_IT), Japanese (ja), and Dutch (nl_NL). Compatible with popular translation plugins:
+
+* [WPML](https://wpml.org/)
+* [Polylang](https://wordpress.org/plugins/polylang/)
+* [Loco Translate](https://wordpress.org/plugins/loco-translate/)
+* [qTranslate-x](https://wordpress.org/plugins/qtranslate-x/)
+* [GTranslate](https://wordpress.org/plugins/gtranslate/)
+* [Google Language Translator](https://wordpress.org/plugins/google-language-translator/)
+* [WPGlobus](https://wordpress.org/plugins/wpglobus/)
+
+= Page Builders Ready =
+* Gutenberg
+* Elementor
+* Divi Builder
+* WPBakery
+* BeaverBuilder
+* SiteOrigin
+* Fusion Builder
 
 = Author =
-Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
+The **Reno Product Category** plugin is developed and maintained by [__ShapedPlugin LLC__](https://shapedplugin.com).
 
 
 == Installation ==
@@ -111,8 +95,8 @@ Designed and Developed by [__ShapedPlugin__](https://shapedplugin.com/)
 
 = AUTOMATIC INSTALLATION (EASIEST WAY) =
 
-To do an automatic install of WooCategory, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
-In the search field type "WooCategory". Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
+To do an automatic install of Reno Product Category, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+In the search field type "Reno Product Category". Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
 
 = MANUAL INSTALLATION =
 
@@ -132,12 +116,34 @@ In the search field type "WooCategory". Once you have found it you can install i
 * Upload the woo-category-slider-grid directory to the /wp-content/plugins/ directory
 * Activate the plugin in the Plugin dashboard
 
-You will now see the Post Carousel menu in your WordPress admin panel.
+You will now see the Product Category menu in your WordPress admin panel.
 
 The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugins#Manual_Plugin_Installation">instructions</a> on how to install a WordPress plugin.
 
 
 == Frequently Asked Questions ==
+
+= What is Reno Product Category, and is it free? =
+Reno Product Category is a free WordPress plugin that allows WooCommerce store owners to display product categories in responsive sliders and grids. You can showcase categories with thumbnails, names, product counts, descriptions, and a “Shop Now” button to improve navigation and engagement.
+The core version is free on WordPress.org, with an optional Pro version that adds advanced layouts, styling options, and additional customization features.
+
+= Can I customize the appearance of the category sliders or grids? =
+Yes, Reno Product Category offers extensive customization options. You can adjust colors, layouts, spacing, and typography to match your store's design. Additionally, you can control the visibility of category elements like names, thumbnails, descriptions, and the "Shop Now" button.
+
+= Is Reno Product Category mobile-friendly? =
+Absolutely. Reno Product Category is fully responsive and optimized for mobile devices, ensuring that your category sliders and grids look great on desktops, tablets, and smartphones.
+
+= How do I add a product category slider or grid layout to my site? =
+You can add a category slider or grid using the built-in shortcode generator. Simply configure your desired settings, generate the shortcode, and place it in any post, page, or widget area. Alternatively, Reno Product Category is compatible with the Gutenberg block editor, allowing you to insert the slider directly into your content.
+
+= Can I filter which categories to display? =
+Yes, Reno Product Category provides filtering options to display specific categories. You can choose to show or hide particular categories, exclude empty ones, and limit the number of categories displayed in the slider or grid.
+
+= Is there a premium version of Reno Product Category? =
+Yes, Reno Product Category offers a [__Pro version__](https://shapedplugin.com/reno-product-category/?ref=115) with additional features, including advanced styling options, more slider controls, and enhanced customization capabilities. You can upgrade to the Pro version to access these premium features. 
+
+= Does Reno Product Category work with any theme or plugin? =
+Yes, Reno Product Category is compatible with most standard WordPress themes that support WooCommerce. In some cases, minor adjustments or custom CSS may be needed to ensure proper display.
 
 
 == Screenshots ==
@@ -153,6 +159,67 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 
 == Changelog ==
+
+= 1.7.5 – Nov 25, 2026 =
+* New: German, Spanish, French, Italian, Japanese, and Dutch translations bundled, so the plugin will speak to you in your native language.
+* Improved: All admin pages, notices, and the block editor panel text can now be translated.
+* Fixed: Users without permission to manage category sliders could create slider posts.
+* Updated: The language (.pot) file.
+* Tested: WordPress 7.2 and WooCommerce 11.3 compatibility.
+
+= 1.7.4 – Nov 09, 2026 =
+* Improved: The expired offer banner has been removed from the admin dashboard.
+* Fixed: The slider layout breaking in older browsers that do not support CSS nesting.
+* Tested: WooCommerce 11.2.2 compatibility.
+
+= 1.7.3 – Oct 28, 2026 =
+* Fixed: The Parent and Child category type was showing only parent categories.
+* Fixed: Autoplay jumping back to the first slide when Infinite Loop is turned off.
+* Fixed: A PHP notice on the frontend when no custom CSS is saved.
+* Improved: The plugin security has been improved.
+* Updated: The Swiper slider library to version 14.3.0.
+* Tested: Woocommerce 11.2.1 compatibility.
+
+= 1.7.2 – August 24, 2026 =
+* Fixed: The JavaScript syntax error (missing comma) in minified file that prevented slider initialization.
+
+= 1.7.1 – August 21, 2026 =
+* Fixed: The Reno Product Category block now works correctly in WordPress 7.1 iframed editor.
+* Tested: WordPress 7.1 compatibility.
+* Tested: Woocommerce 11.0.1 compatibility.
+
+= 1.7.0 - Jul 30, 2026 =
+* New: The plugin has been rebranded from 'WooCategory' to 'Reno Product Category'.
+* New: The `[renocatslider]` shortcode added.
+* Improved: The plugin menu name was renamed to 'Product Category'.
+* Improved: The WooCategory block was renamed to Reno Product Category.
+* Updated: The translation (POT) file with the rebranded strings.
+* Tested: WooCommerce 10.9.4 compatibility.
+* Dev: The legacy `[woocatslider]` shortcode remains registered and fully supported.
+
+= 1.6.6 - Jul 06, 2026 =
+* Improved: The recommended plugins section now uses the plugins_api function for more reliable data.
+* Improved: Hardened plugin security with proper capability checks.
+* Tested: Compatibility confirmed with WooCommerce 10.9.1.
+
+= 1.6.5 - Apr 15, 2026 =
+* Improved: The plugin Admin UI styling has been improved for WP 7.0.
+* Tested: WordPress 7.0 compatibility.
+* Tested: WooCommerce 10.7.0 compatibility.
+
+= 1.6.4 - Jan 13, 2026 =
+* Improved: Standardized singleton instance property naming.
+* Improved: Code readability and maintainability improved.
+* Tested: WooCommerce 10.4.3 compatibility.
+
+= 1.6.3 - Nov 25, 2025 =
+* Tested: WordPress 6.9 compatibility.
+* Tested: WooCommerce 10.3.5 compatibility.
+
+= 1.6.2 - Sep 08, 2025 =
+* Improved: Enhanced plugin security and data validation.
+* Improved: The Additional CSS and JS option.
+* Tested: WooCommerce 10.1.2 compatibility.
 
 = 1.6.1 - Jul 14, 2025 =
 * New: The Custom JS option.
@@ -319,7 +386,7 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 * Improved: Shortcode settings panel text.
 * Fix: Several minor tweaking.
 
-= 1.3.0 - Set 25, 2021 =
+= 1.3.0 - Sep 25, 2021 =
 * New: Export and Import option.
 * Tested: Compatibility tested with WooCommerce 5.7.1 version.
 * Improved: Plugin security.

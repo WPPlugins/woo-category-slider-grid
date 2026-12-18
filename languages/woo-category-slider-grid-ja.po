@@ -1,0 +1,2777 @@
+# Copyright (C) 2026 ShapedPlugin LLC
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: Reno Product Category (formerly WooCategory) 1.7.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-category-slider-grid\n"
+"POT-Creation-Date: 2026-11-16T11:59:34+00:00\n"
+"PO-Revision-Date: 2026-11-16T11:37:41+00:00\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: support@shapedplugin.com\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: woo-category-slider-grid\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Plugin Name of the plugin
+#: woo-category-slider-grid.php
+msgid "Reno Product Category (formerly WooCategory)"
+msgstr "Reno Product Category (旧 WooCategory)"
+
+#. Plugin URI of the plugin
+#: woo-category-slider-grid.php
+msgid "https://shapedplugin.com/reno-product-category/?ref=115"
+msgstr "https://shapedplugin.com/reno-product-category/?ref=115"
+
+#. Description of the plugin
+#: woo-category-slider-grid.php
+msgid "Reno Product Category helps you display WooCommerce Categories aesthetically in a Slider, Grid, Hierarchy Grid, or Inline layouts. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options."
+msgstr "Reno Product Category は、WooCommerce のカテゴリーをスライダー、グリッド、階層グリッド、インラインのレイアウトで美しく表示します。多彩な便利オプションを備えた使いやすいショートコードジェネレーター画面で、サムネイル、子カテゴリー (横並び)、説明、「今すぐ購入」ボタン付きの商品カテゴリーを管理・表示できます。"
+
+#. Author of the plugin
+#: woo-category-slider-grid.php
+msgid "ShapedPlugin LLC"
+msgstr "ShapedPlugin LLC"
+
+#. Author URI of the plugin
+#: woo-category-slider-grid.php
+msgid "https://shapedplugin.com/"
+msgstr "https://shapedplugin.com/"
+
+#: admin/class-woo-category-slider-admin.php:89
+#: admin/class-woo-category-slider-admin.php:106
+msgid "No shortcode to duplicate has been supplied!"
+msgstr "複製するショートコードが指定されていません!"
+
+#. translators: %s: original slider post ID.
+#: admin/class-woo-category-slider-admin.php:177
+#, php-format
+msgid "Shortcode creation failed, could not find original post: %s"
+msgstr "ショートコードの作成に失敗しました。元の投稿が見つかりません: %s"
+
+#: admin/class-woo-category-slider-admin.php:192
+msgid "Duplicate"
+msgstr "複製"
+
+#: admin/class-woo-category-slider-admin.php:235
+msgid "Title"
+msgstr "タイトル"
+
+#: admin/class-woo-category-slider-admin.php:236
+msgid "Shortcode"
+msgstr "ショートコード"
+
+#: admin/class-woo-category-slider-admin.php:238
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:224
+msgid "Date"
+msgstr "日付"
+
+#: admin/class-woo-category-slider-admin.php:252
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:67
+msgid "Shortcode Copied to Clipboard!"
+msgstr "ショートコードをクリップボードにコピーしました!"
+
+#: admin/class-woo-category-slider-admin.php:272
+#: admin/partials/wcsp-framework/fields/custom_group/custom_group.php:118
+#: includes/class-woo-category-slider-post-types.php:79
+msgid "Add New"
+msgstr "新規追加"
+
+#: admin/class-woo-category-slider-admin.php:276
+msgid "Go Pro!"
+msgstr "Pro にアップグレード!"
+
+#: admin/class-woo-category-slider-admin.php:302
+#: admin/help-page/help-page.php:486
+msgid "Live Demo"
+msgstr "ライブデモ"
+
+#: admin/class-woo-category-slider-admin.php:319
+#: admin/class-woo-category-slider-admin.php:320
+msgid "Slider updated."
+msgstr "スライダーを更新しました。"
+
+#: admin/class-woo-category-slider-admin.php:321
+msgid "Slider published."
+msgstr "スライダーを公開しました。"
+
+#: admin/class-woo-category-slider-admin.php:322
+msgid "Slider submitted."
+msgstr "スライダーを送信しました。"
+
+#: admin/class-woo-category-slider-admin.php:323
+msgid "Slider draft updated."
+msgstr "スライダーの下書きを更新しました。"
+
+#. translators: 1: start strong tag, 2: close strong tag, 3: start link tag, 4: close link tag.
+#: admin/class-woo-category-slider-admin.php:351
+#, php-format
+msgid "Enjoying %1$sReno Product Category?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊"
+msgstr "%1$sReno Product Category をお楽しみいただいていますか?%2$s %3$sWordPress.org%4$s で評価をお願いします。皆様の高評価が私たちの成長につながります。ありがとうございます! 😊"
+
+#: admin/class-woo-category-slider-admin.php:415
+#: admin/class-woo-category-slider-admin.php:421
+msgid "Sorry, you are not allowed to activate plugins."
+msgstr "プラグインを有効化する権限がありません。"
+
+#. translators: 1: WooCommerce link, 2: plugin name.
+#: admin/class-woo-category-slider-admin.php:454
+#, php-format
+msgid "Please activate %1$s plugin to make the %2$s work."
+msgstr "%2$s を動作させるには、%1$s プラグインを有効化してください。"
+
+#. translators: 1: WooCommerce link, 2: plugin name.
+#: admin/class-woo-category-slider-admin.php:457
+#, php-format
+msgid "Please install %1$s plugin to make the %2$s work."
+msgstr "%2$s を動作させるには、%1$s プラグインをインストールしてください。"
+
+#: admin/class-woo-category-slider-admin.php:474
+#: admin/partials/notices/rebrand-notice.php:196
+#: admin/partials/notices/review.php:134 admin/partials/notices/review.php:286
+#: admin/partials/notices/review.php:302
+#: admin/preview/class-woo-category-slider-preview.php:51
+msgid "Authorization failed!"
+msgstr "認証に失敗しました!"
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:44
+#: admin/help-page/help-page.php:107 admin/help-page/help-page.php:448
+#: admin/help-page/help-page.php:937
+#: admin/partials/class-woo-category-slider-metaboxs.php:145
+#: admin/partials/notices/rebrand-notice.php:151
+#: includes/class-woo-category-slider-widget.php:26
+#: admin/GutenbergBlock/build/index.js:1 admin/GutenbergBlock/src/index.js:29
+#: admin/GutenbergBlock/src/index.js:164 admin/GutenbergBlock/src/index.js:194
+msgid "Reno Product Category"
+msgstr "Reno Product Category"
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:103
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:102
+msgid "Content"
+msgstr "コンテンツ"
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:111
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:110
+msgid "Reno Product Category Shortcode(s)"
+msgstr "Reno Product Category ショートコード"
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:134
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:146
+#: admin/GutenbergBlock/build/index.js:1 admin/GutenbergBlock/src/index.js:181
+#: admin/GutenbergBlock/src/index.js:196 admin/GutenbergBlock/src/index.js:210
+msgid "Select a shortcode"
+msgstr "ショートコードを選択"
+
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:43
+msgid "Reno Product Category Deprecated"
+msgstr "Reno Product Category (非推奨)"
+
+#: admin/GutenbergBlock/class-woo-category-slider-shortcode-init.php:215
+msgid "Edit Category View"
+msgstr "カテゴリービューを編集"
+
+#: admin/help-page/help-page.php:108 admin/help-page/help-page.php:458
+msgid "Lite vs Pro"
+msgstr "Lite と Pro の比較"
+
+#: admin/help-page/help-page.php:114
+msgid "Reno Product Category Help"
+msgstr "Reno Product Category ヘルプ"
+
+#: admin/help-page/help-page.php:115 admin/help-page/help-page.php:456
+msgid "Get Started"
+msgstr "はじめに"
+
+#: admin/help-page/help-page.php:270 admin/partials/notices/review.php:195
+#: admin/partials/notices/review.php:252
+msgid "Activate"
+msgstr "有効化"
+
+#: admin/help-page/help-page.php:277 admin/partials/notices/review.php:186
+#: admin/partials/notices/review.php:243
+msgid "Install Now"
+msgstr "今すぐインストール"
+
+#: admin/help-page/help-page.php:283
+msgid "More Details"
+msgstr "詳細情報"
+
+#: admin/help-page/help-page.php:315
+msgid "Version:"
+msgstr "バージョン:"
+
+#. translators: %s: number of active installations.
+#: admin/help-page/help-page.php:324
+#, php-format
+msgid "%s+ Active Installations"
+msgstr "%s以上のアクティブインストール"
+
+#: admin/help-page/help-page.php:332
+msgid "Last Updated:"
+msgstr "最終更新:"
+
+#. translators: %s: human-readable time difference.
+#: admin/help-page/help-page.php:333
+#, php-format
+msgid "%s ago"
+msgstr "%s前"
+
+#: admin/help-page/help-page.php:454
+msgid "Reno Product Category help navigation"
+msgstr "Reno Product Category ヘルプナビゲーション"
+
+#: admin/help-page/help-page.php:459
+msgid "Our Plugins"
+msgstr "私たちのプラグイン"
+
+#: admin/help-page/help-page.php:460
+msgid "About Us"
+msgstr "私たちについて"
+
+#: admin/help-page/help-page.php:466
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Get Help"
+msgstr "ヘルプを見る"
+
+#: admin/help-page/help-page.php:478
+msgid "Welcome to Reno Product Category!"
+msgstr "Reno Product Category へようこそ!"
+
+#: admin/help-page/help-page.php:479
+msgid "Thank you for installing Reno Product Category! This video will help you get started with the plugin. Enjoy!"
+msgstr "Reno Product Category をインストールいただきありがとうございます!この動画でプラグインの使い方をご紹介します。どうぞお楽しみください!"
+
+#: admin/help-page/help-page.php:484
+msgid "Create a Category View"
+msgstr "カテゴリービューを作成"
+
+#: admin/help-page/help-page.php:489
+msgid "Getting started with Reno Product Category"
+msgstr "Reno Product Category の使い方"
+
+#: admin/help-page/help-page.php:496
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#: admin/help-page/help-page.php:497
+msgid "Explore clear, well-organized documentation to understand features, settings, and get the most out of the plugin."
+msgstr "わかりやすく整理されたドキュメントで、機能や設定を理解し、プラグインを最大限に活用しましょう。"
+
+#: admin/help-page/help-page.php:498
+msgid "Browse Now"
+msgstr "今すぐ見る"
+
+#: admin/help-page/help-page.php:503
+msgid "Technical Support"
+msgstr "テクニカルサポート"
+
+#: admin/help-page/help-page.php:504
+msgid "Need assistance? Reach out to our expert support team for fast, reliable help with any issues or questions."
+msgstr "お困りですか?専門のサポートチームが、問題や質問に迅速かつ確実に対応します。"
+
+#: admin/help-page/help-page.php:505
+msgid "Ask Now"
+msgstr "今すぐ質問"
+
+#: admin/help-page/help-page.php:510
+msgid "Show Your Love"
+msgstr "応援する"
+
+#: admin/help-page/help-page.php:511
+msgid "Join the official ShapedPlugin community to connect with other users, share ideas, and stay updated with the latest news."
+msgstr "ShapedPlugin の公式コミュニティに参加して、他のユーザーとつながり、アイデアを共有し、最新情報を入手しましょう。"
+
+#: admin/help-page/help-page.php:512
+msgid "Rate Us"
+msgstr "評価する"
+
+#: admin/help-page/help-page.php:524
+msgid "Lite vs Pro Comparison"
+msgstr "Lite と Pro の比較"
+
+#: admin/help-page/help-page.php:525 admin/help-page/help-page.php:712
+msgid "Upgrade to Pro Now!"
+msgstr "今すぐ Pro にアップグレード!"
+
+#: admin/help-page/help-page.php:531
+msgid "FEATURES"
+msgstr "機能"
+
+#: admin/help-page/help-page.php:532
+msgid "Lite"
+msgstr "Lite"
+
+#: admin/help-page/help-page.php:533
+#: admin/partials/wcsp-framework/fields/button_set/button_set.php:67
+#: admin/partials/wcsp-framework/fields/image_select/image_select.php:74
+msgid "PRO"
+msgstr "PRO"
+
+#: admin/help-page/help-page.php:536
+msgid "All Free Version Features"
+msgstr "無料版のすべての機能"
+
+#: admin/help-page/help-page.php:541
+msgid "Category Layouts (Carousel, Slider, Grid, Hierarchy Grid, Inline, etc.)"
+msgstr "カテゴリーレイアウト (カルーセル、スライダー、グリッド、階層グリッド、インラインなど)"
+
+#: admin/help-page/help-page.php:546
+msgid "Ticker Mode Carousel"
+msgstr "ティッカーモードのカルーセル"
+
+#: admin/help-page/help-page.php:551
+msgid "Show Child Category on Archive Page"
+msgstr "アーカイブページに子カテゴリーを表示"
+
+#: admin/help-page/help-page.php:551 admin/help-page/help-page.php:561
+#: admin/help-page/help-page.php:596
+msgid "New"
+msgstr "新機能"
+
+#: admin/help-page/help-page.php:556
+msgid "Display Parent, Child, Grand Child, and Great-grand Child Individually (Parent/All)"
+msgstr "親・子・孫・ひ孫カテゴリーを個別に表示 (親/すべて)"
+
+#: admin/help-page/help-page.php:556 admin/help-page/help-page.php:561
+#: admin/help-page/help-page.php:566 admin/help-page/help-page.php:626
+msgid "Hot"
+msgstr "人気"
+
+#: admin/help-page/help-page.php:561
+msgid "Parent and First-Level Child Selection Option"
+msgstr "親カテゴリーと第1階層の子カテゴリーの選択オプション"
+
+#: admin/help-page/help-page.php:566
+msgid "Display Child Categories (Beside parent, below parent)"
+msgstr "子カテゴリーを表示 (親の横、親の下)"
+
+#: admin/help-page/help-page.php:571
+msgid "Filtering WooCommerce Categories, you want to show"
+msgstr "表示する WooCommerce カテゴリーの絞り込み"
+
+#: admin/help-page/help-page.php:576
+msgid "Child Categories Product Count"
+msgstr "子カテゴリーの商品数"
+
+#: admin/help-page/help-page.php:581
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:197
+msgid "Hide Empty Categories"
+msgstr "空のカテゴリーを非表示"
+
+#: admin/help-page/help-page.php:586
+msgid "Hide Category without Thumbnail"
+msgstr "サムネイルのないカテゴリーを非表示"
+
+#: admin/help-page/help-page.php:591
+msgid "Display Categories Randomly"
+msgstr "カテゴリーをランダムに表示"
+
+#: admin/help-page/help-page.php:596
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:60
+msgid "Category Content Position"
+msgstr "カテゴリーコンテンツの位置"
+
+#: admin/help-page/help-page.php:601
+msgid "Display Card Style Category Showcase"
+msgstr "カードスタイルのカテゴリーショーケースを表示"
+
+#: admin/help-page/help-page.php:606
+msgid "Stylize Overlay Visibility, Content Color Type, Content Type (Fully Covered and Caption Style)"
+msgstr "オーバーレイの表示、コンテンツのカラータイプ、コンテンツタイプ (全面カバーとキャプションスタイル) のスタイル設定"
+
+#: admin/help-page/help-page.php:611
+msgid "Equalize Categories/Items Height"
+msgstr "カテゴリー/アイテムの高さを揃える"
+
+#: admin/help-page/help-page.php:616
+msgid "Manage Category Content (Category Name, Product Count, Description, Name and Description Margin)"
+msgstr "カテゴリーコンテンツの管理 (カテゴリー名、商品数、説明、名前と説明のマージン)"
+
+#: admin/help-page/help-page.php:621
+msgid "Display Category Icon, Icon Size, Custom Category Text"
+msgstr "カテゴリーアイコン、アイコンサイズ、カスタムカテゴリーテキストを表示"
+
+#: admin/help-page/help-page.php:626
+msgid "Add Category Icon from Icon Library"
+msgstr "アイコンライブラリからカテゴリーアイコンを追加"
+
+#: admin/help-page/help-page.php:631
+msgid "Add Thumbnail for Category Archive Pages"
+msgstr "カテゴリーアーカイブページにサムネイルを追加"
+
+#: admin/help-page/help-page.php:636
+msgid "Stylize the Shop Now Button Label, Color, Border, Margin, etc."
+msgstr "「今すぐ購入」ボタンのラベル、色、ボーダー、マージンなどのスタイル設定"
+
+#: admin/help-page/help-page.php:641
+msgid "Multiple Ajax Paginations (Load More, Number, and Infinite Scroll)"
+msgstr "複数の Ajax ページネーション (さらに読み込む、番号、無限スクロール)"
+
+#: admin/help-page/help-page.php:646
+msgid "Category Items to Show Per Page/Click"
+msgstr "1ページ/1クリックあたりに表示するカテゴリーアイテム数"
+
+#: admin/help-page/help-page.php:651
+msgid "Category Thumbnail Custom Dimension and Retina Ready Supported"
+msgstr "カテゴリーサムネイルのカスタムサイズと Retina 対応"
+
+#: admin/help-page/help-page.php:656
+msgid "Add Custom Thumbnail used as Placeholder."
+msgstr "プレースホルダーとして使用するカスタムサムネイルを追加。"
+
+#: admin/help-page/help-page.php:661
+msgid "Category Thumbnail Shapes (Square, Rounded, Circle, Custom)"
+msgstr "カテゴリーサムネイルの形状 (四角、角丸、円形、カスタム)"
+
+#: admin/help-page/help-page.php:666
+msgid "Category Thumbnail Border, Box-shadow, Inner Padding, etc."
+msgstr "カテゴリーサムネイルのボーダー、ボックスシャドウ、内側の余白など"
+
+#: admin/help-page/help-page.php:671
+msgid "Category Thumbnail Zoom and Grayscale Modes"
+msgstr "カテゴリーサムネイルのズームとグレースケールモード"
+
+#: admin/help-page/help-page.php:676
+msgid "Powerful Slider Controls (Autoplay, Autoplay Speed, Pause on hover, Slide to Scroll, Navigation, Pagination, etc.)"
+msgstr "強力なスライダーコントロール (自動再生、自動再生の速度、ホバー時に一時停止、スクロールするスライド数、ナビゲーション、ページネーションなど)"
+
+#: admin/help-page/help-page.php:681
+msgid "Fade Effect and Multi-row Category Sliders"
+msgstr "フェード効果と複数行のカテゴリースライダー"
+
+#: admin/help-page/help-page.php:686
+msgid "Export or Import Category Showcases/Views"
+msgstr "カテゴリーショーケース/ビューのエクスポート・インポート"
+
+#: admin/help-page/help-page.php:691
+msgid "Stylize your Category Showcase Typography with 1500+ Google Fonts"
+msgstr "1500以上の Google Fonts でカテゴリーショーケースのタイポグラフィをスタイル設定"
+
+#: admin/help-page/help-page.php:696
+msgid "All Premium Features, Security Enhancements, and Compatibility"
+msgstr "すべてのプレミアム機能、セキュリティ強化、互換性"
+
+#: admin/help-page/help-page.php:701
+msgid "Priority Top-notch Support"
+msgstr "最優先の一流サポート"
+
+#: admin/help-page/help-page.php:708
+msgid "Upgrade to PRO & Enjoy Advanced Features!"
+msgstr "PRO にアップグレードして高度な機能を活用しましょう!"
+
+#. translators: %s: number of users.
+#: admin/help-page/help-page.php:709
+#, php-format
+msgid "Already, %s people are using Reno Product Category on their websites to create beautiful showcase, why won’t you!"
+msgstr "すでに %s 人のユーザーが Reno Product Category を使ってサイトに美しいショーケースを作成しています。あなたも始めてみませんか!"
+
+#. translators: %s: "Refund Policy" link.
+#: admin/help-page/help-page.php:713
+#, php-format
+msgid "14-Day No-Questions-Asked %s"
+msgstr "14日間無条件の%s"
+
+#. translators: %s: "Refund Policy" link.
+#: admin/help-page/help-page.php:713
+msgid "Refund Policy"
+msgstr "返金保証"
+
+#: admin/help-page/help-page.php:715
+msgid "See All Features"
+msgstr "すべての機能を見る"
+
+#: admin/help-page/help-page.php:716
+msgid "Pro Live Demo"
+msgstr "Pro ライブデモ"
+
+#: admin/help-page/help-page.php:722
+msgid "NO NEED TO TAKE OUR WORD FOR IT"
+msgstr "ユーザーの声をご覧ください"
+
+#: admin/help-page/help-page.php:723
+msgid "Our Users Love Reno Product Category Pro!"
+msgstr "ユーザーに愛される Reno Product Category Pro!"
+
+#: admin/help-page/help-page.php:782
+msgid "Enhance your Website with our Free Robust Plugins"
+msgstr "無料の高機能プラグインでサイトを強化しましょう"
+
+#: admin/help-page/help-page.php:798
+msgid "The Best WooCommerce Category Showcase plugin by the Reno Product Category Team, ShapedPlugin, LLC"
+msgstr "Reno Product Category チーム (ShapedPlugin, LLC) による最高の WooCommerce カテゴリーショーケースプラグイン"
+
+#. translators: %s: company name.
+#: admin/help-page/help-page.php:799
+#, php-format
+msgid "At %s, we always want to help WooCommerce store owners boost sales with different easy sales booster plugins. However, we have yet to find a plugin that effectively displays product categories when it's vital for customers to know what products you offer."
+msgstr "%s では、WooCommerce ストアのオーナーがさまざまな手軽な販売促進プラグインで売上を伸ばせるよう、常にサポートしたいと考えています。しかし、どのような商品を扱っているかをお客様に知ってもらうことが重要であるにもかかわらず、商品カテゴリーを効果的に表示できるプラグインはまだ見つかっていませんでした。"
+
+#. translators: %s: company name.
+#: admin/help-page/help-page.php:800
+msgid "Hence, we have created a plugin that beautifully displays WooCommerce categories. You can easily filter categories, including parent, child, grandchild, great-grandchild, and more. Check it out now, and you'll love it!"
+msgstr "そこで、WooCommerce のカテゴリーを美しく表示するプラグインを作成しました。親、子、孫、ひ孫などのカテゴリーを簡単に絞り込めます。今すぐお試しください。きっと気に入っていただけます!"
+
+#: admin/help-page/help-page.php:802
+msgid "Explore Reno Product Category"
+msgstr "Reno Product Category を詳しく見る"
+
+#: admin/help-page/help-page.php:803
+msgid "More About Us"
+msgstr "私たちについて詳しく"
+
+#: admin/help-page/help-page.php:808
+msgid "Team ShapedPlugin LLC at WordCamp Sylhet"
+msgstr "WordCamp Sylhet での ShapedPlugin LLC チーム"
+
+#: admin/help-page/help-page.php:831
+msgid "Upgrade your Website with our High-quality Plugins!"
+msgstr "高品質なプラグインでサイトをアップグレードしましょう!"
+
+#: admin/help-page/help-page.php:837
+msgid "The most powerful and user-friendly multi-purpose carousel, slider, & gallery plugin for WordPress."
+msgstr "WordPress 向けの最も強力で使いやすい多目的カルーセル、スライダー、ギャラリープラグイン。"
+
+#: admin/help-page/help-page.php:843
+msgid "Simply collect, manage, and display Testimonials on your website and boost conversions."
+msgstr "お客様の声を簡単に収集・管理・表示して、コンバージョンを向上させます。"
+
+#: admin/help-page/help-page.php:849
+msgid "Filter and display posts (any post types), pages, taxonomy, custom taxonomy, and custom field, in beautiful layouts."
+msgstr "投稿 (任意の投稿タイプ)、固定ページ、タクソノミー、カスタムタクソノミー、カスタムフィールドを絞り込み、美しいレイアウトで表示します。"
+
+#: admin/help-page/help-page.php:855
+msgid "Boost sales by interactive product Slider, Grid, and Table in your WooCommerce website or store."
+msgstr "インタラクティブな商品スライダー、グリッド、テーブルで WooCommerce サイトやストアの売上を伸ばします。"
+
+#: admin/help-page/help-page.php:861
+msgid "Product gallery slider and additional variation images gallery for WooCommerce and boost your sales."
+msgstr "WooCommerce 向けの商品ギャラリースライダーと追加のバリエーション画像ギャラリーで売上を伸ばします。"
+
+#: admin/help-page/help-page.php:867
+msgid "Display your team members smartly who are at the heart of your company or organization!"
+msgstr "会社や組織の中心となるチームメンバーをスマートに表示しましょう!"
+
+#: admin/help-page/help-page.php:873
+msgid "Showcase a group of logo images with Title, Description, Tooltips, Links, and Popup as a grid or in a carousel."
+msgstr "ロゴ画像のグループをタイトル、説明、ツールチップ、リンク、ポップアップ付きでグリッドまたはカルーセルで紹介します。"
+
+#: admin/help-page/help-page.php:879
+msgid "Minimize customer support by offering comprehensive FAQs and increasing conversions."
+msgstr "充実した FAQ を提供してカスタマーサポートの負担を減らし、コンバージョンを高めます。"
+
+#: admin/help-page/help-page.php:885
+msgid "Appealing color, image, and button variation swatches on your WooCommerce Shop and Product pages in minutes to increase sales."
+msgstr "WooCommerce のショップページと商品ページに、魅力的なカラー・画像・ボタンのバリエーションスウォッチを数分で追加して売上を伸ばします。"
+
+#: admin/help-page/help-page.php:891
+msgid "Display tabbed content smartly & quickly on your WordPress site without coding skills."
+msgstr "コーディング不要で、WordPress サイトにタブ形式のコンテンツをスマートかつ素早く表示します。"
+
+#: admin/help-page/help-page.php:897
+msgid "Quickly view product information with smooth animation via AJAX in a nice Modal without opening the product page."
+msgstr "商品ページを開かずに、AJAX による滑らかなアニメーションのモーダルで商品情報をすばやく表示します。"
+
+#: admin/help-page/help-page.php:903
+msgid "Smart Brands for WooCommerce Pro helps you display product brands in an attractive way on your online store."
+msgstr "Smart Brands for WooCommerce Pro を使うと、オンラインストアで商品ブランドを魅力的に表示できます。"
+
+#: admin/help-page/help-page.php:916
+msgid "Made with"
+msgstr "心を込めて"
+
+#: admin/help-page/help-page.php:918
+msgid "by the"
+msgstr "制作："
+
+#: admin/help-page/help-page.php:919
+msgid "ShapedPlugin LLC Team"
+msgstr "ShapedPlugin LLC チーム"
+
+#: admin/help-page/help-page.php:922
+msgid "Get Connected with"
+msgstr "フォローする:"
+
+#: admin/help-page/help-page.php:924
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: admin/help-page/help-page.php:925
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#: admin/help-page/help-page.php:926
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+#: admin/help-page/help-page.php:927
+msgid "Facebook"
+msgstr "Facebook"
+
+#: admin/help-page/help-page.php:928
+msgid "YouTube"
+msgstr "YouTube"
+
+#. translators: %s: plugin name.
+#: admin/help-page/help-page.php:936 admin/partials/notices/review.php:82
+#, php-format
+msgid "Enjoying %s?"
+msgstr "%s をお楽しみいただいていますか?"
+
+#: admin/help-page/help-page.php:940
+msgid "Rate us!"
+msgstr "評価する!"
+
+#: admin/help-page/help-page.php:942
+msgid "Rate Reno Product Category five stars on WordPress.org"
+msgstr "WordPress.org で Reno Product Category に星5つの評価をつける"
+
+#. translators: 1: start bold tag, 2: close tag.
+#: admin/helper/class-woo-category-slider-woo.php:107
+#, php-format
+msgid "Plugin %1$sactivated.%2$s"
+msgstr "プラグインを%1$s有効化しました。%2$s"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:31
+msgid "Live Preview"
+msgstr "ライブプレビュー"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:58
+msgid "How To Use"
+msgstr "使い方"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:88
+msgid "Page Builders"
+msgstr "ページビルダー"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:112
+msgid "Unlock Pro Feature"
+msgstr "Pro 機能をアンロック"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:168
+msgid "Layout Preset"
+msgstr "レイアウトプリセット"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:174
+msgid "Carousel"
+msgstr "カルーセル"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:179
+msgid "Slider"
+msgstr "スライダー"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:184
+msgid "Multi-row"
+msgstr "複数行"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:191
+msgid "Grid"
+msgstr "グリッド"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:198
+msgid "Hierarchy Grid"
+msgstr "階層グリッド"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:205
+msgid "Hierarchy One"
+msgstr "階層 1"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:212
+msgid "Hierarchy Two"
+msgstr "階層 2"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:219
+msgid "Hierarchy Three"
+msgstr "階層 3"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:226
+msgid "Hierarchy Four"
+msgstr "階層 4"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:233
+msgid "Inline"
+msgstr "インライン"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:244
+msgid "Carousel Style"
+msgstr "カルーセルスタイル"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:250
+msgid "Standard"
+msgstr "スタンダード"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:254
+msgid "Ticker"
+msgstr "ティッカー"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:260
+#: admin/partials/class-woo-category-slider-metaboxs.php:285
+msgid "Fade"
+msgstr "フェード"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:275
+msgid "Slider Styles"
+msgstr "スライダースタイル"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:281
+msgid "Slide"
+msgstr "スライド"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:291
+msgid "Coverflow"
+msgstr "カバーフロー"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:297
+msgid "Flip"
+msgstr "フリップ"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:303
+msgid "Cube"
+msgstr "キューブ"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:309
+msgid "Ken Burns"
+msgstr "Ken Burns"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:328
+msgid "Hierarchical Grid Style"
+msgstr "階層グリッドスタイル"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:335
+msgid "Hierarchical Grid"
+msgstr "階層グリッド"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:340
+msgid "Hierarchical 1"
+msgstr "階層 1"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:345
+msgid "Hierarchical 2"
+msgstr "階層 2"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:350
+msgid "Hierarchical 3"
+msgstr "階層 3"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:355
+msgid "Hierarchical 4"
+msgstr "階層 4"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/class-woo-category-slider-metaboxs.php:371
+#, php-format
+msgid "To enhance your store with beautiful Ticker, Multi-row, Grid, Hierarchy Grid, Inline layouts, and more to boost sales, %1$sUpgrade to Pro!%2$s"
+msgstr "美しいティッカー、複数行、グリッド、階層グリッド、インラインなどのレイアウトでストアを強化して売上を伸ばすには、%1$sPro にアップグレード!%2$s"
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:395
+msgid "Shortcode Section"
+msgstr "ショートコードセクション"
+
+#: admin/partials/class-woo-category-slider-settings.php:31
+#: admin/partials/class-woo-category-slider-settings.php:38
+msgid "Settings"
+msgstr "設定"
+
+#: admin/partials/class-woo-category-slider-tools.php:31
+#: admin/partials/class-woo-category-slider-tools.php:44
+msgid "Tools"
+msgstr "ツール"
+
+#: admin/partials/class-woo-category-slider-tools.php:52
+#: admin/partials/class-woo-category-slider-tools.php:88
+msgid "Export"
+msgstr "エクスポート"
+
+#: admin/partials/class-woo-category-slider-tools.php:58
+msgid "Choose What To Export"
+msgstr "エクスポートする対象を選択"
+
+#: admin/partials/class-woo-category-slider-tools.php:61
+msgid "All Sliders (Shortcodes)"
+msgstr "すべてのスライダー (ショートコード)"
+
+#: admin/partials/class-woo-category-slider-tools.php:62
+msgid "Selected Slider (Shortcode)"
+msgstr "選択したスライダー (ショートコード)"
+
+#: admin/partials/class-woo-category-slider-tools.php:75
+msgid "Choose slider(s)"
+msgstr "スライダーを選択"
+
+#: admin/partials/class-woo-category-slider-tools.php:97
+msgid "Import"
+msgstr "インポート"
+
+#: admin/partials/class-woo-category-slider-tools.php:102
+msgid "Import JSON File To Upload"
+msgstr "アップロードする JSON ファイルをインポート"
+
+#. translators: 1: old plugin name, 2: new plugin name.
+#: admin/partials/notices/rebrand-notice.php:149
+#, php-format
+msgid "%1$s is now %2$s — Everything else remains the same. Why we rebranded"
+msgstr "%1$s は %2$s になりました — その他はすべてこれまでどおりです。ブランド変更の理由"
+
+#: admin/partials/notices/rebrand-notice.php:150
+msgid "WooCategory"
+msgstr "WooCategory"
+
+#: admin/partials/notices/rebrand-notice.php:156
+msgid "Read more about the rebranding"
+msgstr "ブランド変更について詳しく読む"
+
+#: admin/partials/notices/rebrand-notice.php:165
+msgid "Dismiss this notice"
+msgstr "この通知を非表示"
+
+#. translators: 1: plugin name, 2: WordPress.org reviews link.
+#: admin/partials/notices/review.php:83
+#, php-format
+msgid "We hope you had a wonderful experience using %1$s. Please take a moment to leave a review on %2$s. Your positive review will help us improve. Thank you! 😊"
+msgstr "%1$s を快適にご利用いただけていれば幸いです。少しお時間をいただき、%2$s でレビューを投稿していただけませんか。皆様の高評価が改善の励みになります。ありがとうございます! 😊"
+
+#: admin/partials/notices/review.php:86
+msgid "Ok, you deserve ★★★★★"
+msgstr "はい、★★★★★ の価値があります"
+
+#: admin/partials/notices/review.php:87
+msgid "Nope, maybe later"
+msgstr "いいえ、また後で"
+
+#: admin/partials/notices/review.php:88
+msgid "Never show again"
+msgstr "今後表示しない"
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:185
+#, php-format
+msgid "To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, Install the %s"
+msgstr "ショップで<strong>インタラクティブな商品スライダー</strong>を作成して<strong>売上を伸ばす</strong>には、%s をインストールしてください"
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:194
+#, php-format
+msgid "To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, Activate the %s"
+msgstr "ショップで<strong>インタラクティブな商品スライダー</strong>を作成して<strong>売上を伸ばす</strong>には、%s を有効化してください"
+
+#: admin/partials/notices/review.php:214 admin/partials/notices/review.php:271
+msgid "See How It Works"
+msgstr "使い方を見る"
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:242
+#, php-format
+msgid "To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, Install the %s"
+msgstr "<strong>ブランドを追加</strong>し、販売している<strong>商品のブランドを目立たせる</strong>には、%s をインストールしてください"
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:251
+#, php-format
+msgid "To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, Activate the %s"
+msgstr "<strong>ブランドを追加</strong>し、販売している<strong>商品のブランドを目立たせる</strong>には、%s を有効化してください"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:35
+msgid "Display Settings"
+msgstr "表示設定"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:43
+msgid "Basic Styles"
+msgstr "基本スタイル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:49
+msgid "Section Title"
+msgstr "セクションタイトル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:50
+msgid "Show/Hide category showcase section title."
+msgstr "カテゴリーショーケースのセクションタイトルを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:51
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:303
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:313
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:348
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:414
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:424
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:477
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:210
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:333
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:412
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:43
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:126
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:189
+msgid "Show"
+msgstr "表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:52
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:304
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:314
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:349
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:415
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:425
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:478
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:211
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:334
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:413
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:44
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:127
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:190
+msgid "Hide"
+msgstr "非表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:61
+msgid "Select a position for the category content."
+msgstr "カテゴリーコンテンツの位置を選択します。"
+
+#. translators: 1: start link and bold tag, 2: close tag, 3: start link and bold tag, 4: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:64
+#, php-format
+msgid "To access amazing category %1$sContent Positions%2$s & Settings, %3$sUpgrade to Pro!%4$s"
+msgstr "魅力的なカテゴリーの%1$sコンテンツ位置%2$sと設定を利用するには、%3$sPro にアップグレード!%4$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:74
+msgid "Below Content"
+msgstr "コンテンツを下に"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:78
+msgid "Above Content"
+msgstr "コンテンツを上に"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:83
+msgid "Right Content"
+msgstr "コンテンツを右に"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:88
+msgid "Left Content"
+msgstr "コンテンツを左に"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:93
+msgid "Overlay"
+msgstr "オーバーレイ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:98
+msgid "Overlay Top"
+msgstr "オーバーレイ (上)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:103
+msgid "Overlay Mid"
+msgstr "オーバーレイ (中央)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:108
+msgid "Overlay Bottom"
+msgstr "オーバーレイ (下)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:113
+msgid "Overlay Box"
+msgstr "オーバーレイボックス"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:122
+msgid "Make it Card Style"
+msgstr "カードスタイルにする"
+
+#. translators: %1$s is opening anchor tag, %2$s is closing anchor tag.
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:125
+#, php-format
+msgid "Add a material feel to your design through customization. %1$sSee Demo%2$s"
+msgstr "カスタマイズでデザインにマテリアルな質感を加えます。%1$sデモを見る%2$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:134
+msgid "Item Border"
+msgstr "アイテムのボーダー"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:135
+msgid "Set border for the items."
+msgstr "アイテムのボーダーを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:149
+msgid "Item Background"
+msgstr "アイテムの背景"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:150
+msgid "Set color for the category items background."
+msgstr "カテゴリーアイテムの背景色を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:152
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:496
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:365
+msgid "Background"
+msgstr "背景"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:153
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:497
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:366
+msgid "Hover Background"
+msgstr "ホバー時の背景"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:169
+msgid "Content Border Width"
+msgstr "コンテンツのボーダー幅"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:170
+msgid "Set category content border width for the slider items."
+msgstr "スライダーアイテムのカテゴリーコンテンツのボーダー幅を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:190
+msgid "Content Border Style"
+msgstr "コンテンツのボーダースタイル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:191
+msgid "Set category content border style for the slider items."
+msgstr "スライダーアイテムのカテゴリーコンテンツのボーダースタイルを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:214
+msgid "Content Padding"
+msgstr "コンテンツの余白"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:215
+msgid "Set category content inner padding."
+msgstr "カテゴリーコンテンツの内側の余白を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:230
+msgid "Item Box-Shadow"
+msgstr "アイテムのボックスシャドウ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:231
+msgid "Set Box-Shadow for the items."
+msgstr "アイテムのボックスシャドウを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:234
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:256
+#: admin/partials/wcsp-framework/fields/border/border.php:89
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:88
+msgid "Outset"
+msgstr "外側"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:237
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:251
+#: admin/partials/wcsp-framework/fields/border/border.php:88
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:87
+msgid "Inset"
+msgstr "内側"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:240
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:227
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:261
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:300
+#: admin/partials/wcsp-framework/fields/border/border.php:92
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:91
+#: admin/partials/wcsp-framework/fields/typography/typography.php:231
+#: admin/partials/wcsp-framework/fields/typography/typography.php:249
+msgid "None"
+msgstr "なし"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:248
+msgid "Box-Shadow Values"
+msgstr "ボックスシャドウの値"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:249
+msgid "Set box-shadow property values for the item."
+msgstr "アイテムのボックスシャドウのプロパティ値を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:269
+msgid "Enable Equal Height"
+msgstr "高さを揃える"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:270
+msgid "Enable to adjust the height of all the category items to match the tallest one."
+msgstr "すべてのカテゴリーアイテムの高さを最も高いアイテムに合わせる場合は有効にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:271
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:249
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:258
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:76
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:130
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:146
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:156
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:502
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:512
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:522
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:532
+msgid "Enabled"
+msgstr "有効"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:272
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:250
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:259
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:77
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:131
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:147
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:157
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:503
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:513
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:523
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:533
+msgid "Disabled"
+msgstr "無効"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:279
+msgid "Category Content"
+msgstr "カテゴリーコンテンツ"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:287
+#, php-format
+msgid "To access the %1$sCategory Icon library%2$s and %3$sCustom Text%4$s for your product category, %5$sUpgrade to Pro!%6$s"
+msgstr "商品カテゴリーで%1$sカテゴリーアイコンライブラリ%2$sと%3$sカスタムテキスト%4$sを利用するには、%5$sPro にアップグレード!%6$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:301
+msgid "Icon"
+msgstr "アイコン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:302
+msgid "Show/Hide category icon."
+msgstr "カテゴリーアイコンを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:311
+msgid "Category Name"
+msgstr "カテゴリー名"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:312
+msgid "Show/Hide category name."
+msgstr "カテゴリー名を表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:322
+msgid "Category Name Margin"
+msgstr "カテゴリー名のマージン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:323
+msgid "Set category name margin."
+msgstr "カテゴリー名のマージンを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:326
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:389
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:437
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:527
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:613
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:70
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:320
+msgid "px"
+msgstr "px"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:327
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:390
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:438
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:528
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:614
+msgid "em"
+msgstr "em"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:346
+msgid "Product Count"
+msgstr "商品数"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:347
+msgid "Show/Hide product count."
+msgstr "商品数を表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:357
+msgid "Product Count Position"
+msgstr "商品数の位置"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:358
+msgid "Set product count position."
+msgstr "商品数の位置を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:360
+msgid "Beside category name"
+msgstr "カテゴリー名の横"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:361
+msgid "Under category name"
+msgstr "カテゴリー名の下"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:369
+msgid "Product Count Before"
+msgstr "商品数の前のテキスト"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:370
+msgid "Set product count before text."
+msgstr "商品数の前に表示するテキストを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:377
+msgid "Product Count After"
+msgstr "商品数の後のテキスト"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:378
+msgid "Set product count after text."
+msgstr "商品数の後に表示するテキストを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:385
+msgid "Product Count Margin"
+msgstr "商品数のマージン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:386
+msgid "Set product count margin."
+msgstr "商品数のマージンを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:412
+msgid "Custom Text"
+msgstr "カスタムテキスト"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:413
+msgid "Show/Hide custom text."
+msgstr "カスタムテキストを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:422
+msgid "Description"
+msgstr "説明"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:423
+msgid "Show/Hide description."
+msgstr "説明を表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:433
+msgid "Description Margin"
+msgstr "説明のマージン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:434
+msgid "Set description margin."
+msgstr "説明のマージンを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:457
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:475
+msgid "Shop Now Button"
+msgstr "「今すぐ購入」ボタン"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:465
+#, php-format
+msgid "To attract more potential customers with a customized %3$sShop Now%4$s button, %1$sUpgrade to Pro!%2$s"
+msgstr "カスタマイズした%3$s「今すぐ購入」%4$sボタンでより多くの見込み客を引きつけるには、%1$sPro にアップグレード!%2$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:476
+msgid "Show/Hide shop now button."
+msgstr "「今すぐ購入」ボタンを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:485
+msgid "Shop Now Button Label"
+msgstr "「今すぐ購入」ボタンのラベル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:486
+msgid "Type shop now button label."
+msgstr "「今すぐ購入」ボタンのラベルを入力します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:487
+msgid "Shop Now"
+msgstr "今すぐ購入"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:493
+msgid "Shop Now Button Color"
+msgstr "「今すぐ購入」ボタンの色"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:494
+msgid "Set shop now button color."
+msgstr "「今すぐ購入」ボタンの色を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:509
+msgid "Shop Now Button Border"
+msgstr "「今すぐ購入」ボタンのボーダー"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:510
+msgid "Set border for the shop now button."
+msgstr "「今すぐ購入」ボタンのボーダーを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:523
+msgid "Button Margin"
+msgstr "ボタンのマージン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:524
+msgid "Set shop now button margin."
+msgstr "「今すぐ購入」ボタンのマージンを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:542
+msgid "Link Target"
+msgstr "リンクターゲット"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:543
+msgid "Set link target."
+msgstr "リンクターゲットを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:545
+msgid "_self"
+msgstr "_self"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:546
+msgid "_blank"
+msgstr "_blank"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:547
+msgid "_parent"
+msgstr "_parent"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:548
+msgid "_top"
+msgstr "_top"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:549
+msgid "framename"
+msgstr "framename"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:557
+msgid "Typography"
+msgstr "タイポグラフィ"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:566
+#, php-format
+msgid "Want to customize everything (%3$stypography, color, and margin%4$s) easily? %1$sUpgrade to Pro!%2$s"
+msgstr "すべて (%3$sタイポグラフィ、色、マージン%4$s) を簡単にカスタマイズしたいですか?%1$sPro にアップグレード!%2$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:571
+msgid "P.S. Note: The color and margin options work in the lite version."
+msgstr "補足: 色とマージンのオプションは Lite 版でも使用できます。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:576
+msgid "Load Slider Section Title Font"
+msgstr "スライダーのセクションタイトルのフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:577
+msgid "On/Off google font for the slider section title."
+msgstr "スライダーのセクションタイトルの Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:584
+msgid "Slider Section Title Font"
+msgstr "スライダーのセクションタイトルのフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:585
+msgid "Set slider section title font properties."
+msgstr "スライダーのセクションタイトルのフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:608
+msgid "Margin from Section Title"
+msgstr "セクションタイトルとのマージン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:609
+msgid "Set margin for category showcase section title."
+msgstr "カテゴリーショーケースのセクションタイトルのマージンを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:633
+msgid "Load Category Name Font"
+msgstr "カテゴリー名のフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:634
+msgid "On/Off google font for the category name."
+msgstr "カテゴリー名の Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:641
+msgid "Category Name Font"
+msgstr "カテゴリー名のフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:642
+msgid "Set category name font properties."
+msgstr "カテゴリー名のフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:665
+msgid "Load Product Count Font"
+msgstr "商品数のフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:666
+msgid "On/Off google font for the product count."
+msgstr "商品数の Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:673
+msgid "Product Count Font"
+msgstr "商品数のフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:674
+msgid "Set product count font properties."
+msgstr "商品数のフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:695
+msgid "Load Child Category Font"
+msgstr "子カテゴリーのフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:696
+msgid "On/Off google font for the child category."
+msgstr "子カテゴリーの Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:703
+msgid "Child Category Font"
+msgstr "子カテゴリーのフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:704
+msgid "Set child category font properties."
+msgstr "子カテゴリーのフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:726
+msgid "Load Custom Text Font"
+msgstr "カスタムテキストのフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:727
+msgid "On/Off google font for the custom text."
+msgstr "カスタムテキストの Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:734
+msgid "Custom Text Font"
+msgstr "カスタムテキストのフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:735
+msgid "Set custom text font properties."
+msgstr "カスタムテキストのフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:755
+msgid "Load Description Font"
+msgstr "説明のフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:756
+msgid "On/Off google font for the description."
+msgstr "説明の Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:764
+msgid "Description Font"
+msgstr "説明のフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:765
+msgid "Set description font properties."
+msgstr "説明のフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:786
+msgid "Load Shop Now Button Font"
+msgstr "「今すぐ購入」ボタンのフォントを読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:787
+msgid "On/Off google font for the shop now button."
+msgstr "「今すぐ購入」ボタンの Google フォントをオン/オフにします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:795
+msgid "Shop Now Button Font"
+msgstr "「今すぐ購入」ボタンのフォント"
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:796
+msgid "Set shop now button font properties."
+msgstr "「今すぐ購入」ボタンのフォントプロパティを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:35
+msgid "General Settings"
+msgstr "一般設定"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:42
+msgid "Columns"
+msgstr "カラム"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:43
+msgid "Set number of columns in different responsive devices."
+msgstr "デバイスごとのカラム数を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:64
+msgid "Space Between Categories"
+msgstr "カテゴリー間の間隔"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:65
+msgid "Set space between categories."
+msgstr "カテゴリー間の間隔を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:81
+msgid "Category Type"
+msgstr "カテゴリータイプ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:82
+msgid "Select a category type."
+msgstr "カテゴリータイプを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:85
+msgid "Parent"
+msgstr "親"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:89
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:100
+msgid "Parent and Child"
+msgstr "親と子"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:101
+msgid "Select category(s). Leave it empty to show all level of categories"
+msgstr "カテゴリーを選択します。空欄にするとすべての階層のカテゴリーを表示します"
+
+#. translators: 1: start bold tag, 2: close bold tag, 3: start link and bold tag, 4: close link and bold tag.
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:104
+#, php-format
+msgid "To display %5$sParent with Child%6$s%1$s, Grand Child, Great-grand Child%2$s, %3$sUpgrade to Pro!%4$s"
+msgstr "%5$s親と子%6$s%1$s、孫、ひ孫%2$sを表示するには、%3$sPro にアップグレード!%4$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:119
+msgid "Display Type"
+msgstr "表示タイプ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:120
+msgid "Select an display type for parent and child categories."
+msgstr "親カテゴリーと子カテゴリーの表示タイプを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:125
+msgid "Individualize Each"
+msgstr "それぞれ個別に表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:130
+msgid "Child Under Parent"
+msgstr "子を親の下に表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:142
+msgid "Exclude Level(s)"
+msgstr "除外する階層"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:143
+msgid "Exclude different level of categories."
+msgstr "さまざまな階層のカテゴリーを除外します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:145
+msgid "Parent (Pro)"
+msgstr "親 (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:146
+msgid "Child (Pro)"
+msgstr "子 (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:147
+msgid "Grand Child (Pro)"
+msgstr "孫 (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:148
+msgid "Great-grand Child (Pro)"
+msgstr "ひ孫 (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:155
+msgid "Filter Categories"
+msgstr "カテゴリーの絞り込み"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:156
+msgid "Select an option to filter the categories."
+msgstr "カテゴリーを絞り込むオプションを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:159
+msgid "All"
+msgstr "すべて"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:163
+msgid "Specific"
+msgstr "指定"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:167
+msgid "Exclude (Pro)"
+msgstr "除外 (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:178
+msgid "Choose Category(s)"
+msgstr "カテゴリーを選択"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:179
+msgid "Choose the specific category(s) to show."
+msgstr "表示する特定のカテゴリーを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:185
+msgid "Select Category(s)"
+msgstr "カテゴリーを選択"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:198
+msgid "Check to hide empty categories from the slider."
+msgstr "スライダーから空のカテゴリーを非表示にする場合はチェックを入れてください。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:205
+msgid "Total Categories to Show"
+msgstr "表示するカテゴリーの総数"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:206
+msgid "Total number of categories to display."
+msgstr "表示するカテゴリーの総数です。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:219
+msgid "Order By"
+msgstr "並び順"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:220
+msgid "Select an order by option."
+msgstr "並び順のオプションを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:222
+msgid "ID"
+msgstr "ID"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:223
+msgid "Name"
+msgstr "名前"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:225
+msgid "Drag & Drop"
+msgstr "ドラッグ&ドロップ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:226
+msgid "Count number of product"
+msgstr "商品数"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:234
+msgid "Order"
+msgstr "順序"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:235
+msgid "Select an order option."
+msgstr "順序のオプションを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:237
+msgid "Ascending"
+msgstr "昇順"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:238
+msgid "Descending"
+msgstr "降順"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:246
+msgid "Randomize Categories"
+msgstr "カテゴリーをランダム表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:247
+msgid "Enable to randomize category order on each page load."
+msgstr "ページを読み込むたびにカテゴリーの順序をランダムにする場合は有効にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:256
+msgid "Preloader"
+msgstr "プリローダー"
+
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:257
+msgid "Slider will be hidden until page load completed."
+msgstr "ページの読み込みが完了するまでスライダーを非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:34
+msgid "Slider Settings"
+msgstr "スライダー設定"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:42
+msgid "Slider Controls"
+msgstr "スライダーコントロール"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:49
+msgid "Slider Orientation"
+msgstr "スライダーの向き"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:54
+msgid "Horizontal"
+msgstr "横"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:58
+msgid "Vertical"
+msgstr "縦"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:74
+msgid "AutoPlay"
+msgstr "自動再生"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:75
+msgid "Enable/Disable auto play."
+msgstr "自動再生を有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:84
+msgid "AutoPlay Delay"
+msgstr "自動再生の遅延"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:85
+msgid "Set auto play delay time in millisecond."
+msgstr "自動再生の遅延時間をミリ秒で設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:86
+msgid "AutoPlay Delay Time"
+msgstr "自動再生の遅延時間"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:86
+msgid "Set autoplay delay or interval time. The amount of time to delay between automatically cycling a category item. e.g. 1000 milliseconds(ms) = 1 second."
+msgstr "自動再生の遅延 (間隔) 時間を設定します。カテゴリーアイテムが自動で切り替わるまでの時間です。例: 1000ミリ秒 (ms) = 1秒。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:87
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:105
+msgid "ms"
+msgstr "ms"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:102
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:104
+msgid "Scroll Speed"
+msgstr "スクロール速度"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:103
+msgid "Set carousel scrolling speed in millisecond."
+msgstr "カルーセルのスクロール速度をミリ秒で設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:104
+msgid "Set carousel scrolling speed. e.g. 1000 milliseconds(ms) = 1 second."
+msgstr "カルーセルのスクロール速度を設定します。例: 1000ミリ秒 (ms) = 1秒。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:114
+msgid "Slide To Scroll"
+msgstr "スクロールするスライド数"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:115
+msgid "Set slide to scroll in different devices."
+msgstr "デバイスごとにスクロールするスライド数を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:128
+msgid "Pause on Hover"
+msgstr "ホバー時に一時停止"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:129
+msgid "Enable/Disable slider pause on hover."
+msgstr "ホバー時のスライダーの一時停止を有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:144
+msgid "Infinite Loop"
+msgstr "無限ループ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:145
+msgid "Enable/Disable infinite loop mode."
+msgstr "無限ループモードを有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:154
+msgid "Adaptive Height"
+msgstr "高さの自動調整"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:155
+msgid "Enable/Disable adaptive height."
+msgstr "高さの自動調整を有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:165
+msgid "Slider Direction"
+msgstr "スライダーの方向"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:166
+msgid "Set slider direction as you need."
+msgstr "必要に応じてスライダーの方向を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:169
+msgid "Right to Left"
+msgstr "右から左"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:173
+msgid "Left to Right"
+msgstr "左から右"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:182
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:207
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:191
+#, php-format
+msgid "Want even more fine-tuned control over your %3$sCategory Slider%4$s navigation display? %1$sUpgrade to Pro!%2$s"
+msgstr "%3$sカテゴリースライダー%4$sのナビゲーション表示をさらに細かく調整したいですか?%1$sPro にアップグレード!%2$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:208
+msgid "Show/Hide carousel navigation."
+msgstr "カルーセルのナビゲーションを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:219
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:421
+msgid "Hide on Mobile"
+msgstr "モバイルで非表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:230
+msgid "Navigation Position"
+msgstr "ナビゲーションの位置"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:231
+msgid "Select navigation position."
+msgstr "ナビゲーションの位置を選択します。"
+
+#. translators: %1$s: Help text starting tag, %2$s: starting of anchor tag, %3$s: ending of anchor tag.
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:235
+#, php-format
+msgid "%1$sThis is a %2$sPro Feature!%3$s"
+msgstr "%1$sこれは %2$sPro 機能です!%3$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:241
+msgid "Top Right"
+msgstr "右上"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:242
+msgid "Top Center"
+msgstr "中央上"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:243
+msgid "Top Left"
+msgstr "左上"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:244
+msgid "Bottom Left"
+msgstr "左下"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:245
+msgid "Bottom Center"
+msgstr "中央下"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:246
+msgid "Bottom Right"
+msgstr "右下"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:247
+msgid "Vertical Inner"
+msgstr "垂直内側"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:248
+msgid "Vertical Outer"
+msgstr "垂直外側"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:249
+msgid "Vertical Center"
+msgstr "垂直中央"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:263
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:264
+msgid "Show On Hover"
+msgstr "ホバー時に表示"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:264
+msgid "Check to show navigation on hover in the carousel or slider area."
+msgstr "カルーセルまたはスライダー領域でホバー時にナビゲーションを表示する場合はチェックを入れてください。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:271
+msgid "Navigation Arrow Icon"
+msgstr "ナビゲーション矢印アイコン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:272
+msgid "Choose a slider navigation arrow icon."
+msgstr "スライダーのナビゲーション矢印アイコンを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:314
+msgid "Icon Size"
+msgstr "アイコンサイズ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:315
+msgid "Set navigation arrow icon size."
+msgstr "ナビゲーション矢印アイコンのサイズを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:318
+msgid "size"
+msgstr "サイズ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:330
+msgid "Icon Border & Background"
+msgstr "アイコンのボーダーと背景"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:331
+msgid "Show/Hide icon border & background."
+msgstr "アイコンのボーダーと背景を表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:341
+msgid "Navigation Border"
+msgstr "ナビゲーションのボーダー"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:342
+msgid "Set border for the slider navigation."
+msgstr "スライダーナビゲーションのボーダーを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:360
+msgid "Navigation Color"
+msgstr "ナビゲーションの色"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:361
+msgid "Set color for the slider navigation."
+msgstr "スライダーナビゲーションの色を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:363
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:476
+msgid "Color"
+msgstr "色"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:364
+#: admin/partials/wcsp-framework/fields/border/border.php:151
+#: admin/partials/wcsp-framework/fields/box_shadow/box_shadow.php:128
+msgid "Hover Color"
+msgstr "ホバー時の色"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:384
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:409
+msgid "Pagination"
+msgstr "ページネーション"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:393
+#, php-format
+msgid "Want even more fine-tuned control over your %3$sCategory Slider%4$s pagination display? %1$sUpgrade to Pro!%2$s"
+msgstr "%3$sカテゴリースライダー%4$sのページネーション表示をさらに細かく調整したいですか?%1$sPro にアップグレード!%2$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:410
+msgid "Show/Hide carousel pagination."
+msgstr "カルーセルのページネーションを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:432
+msgid "Pagination Style"
+msgstr "ページネーションスタイル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:433
+msgid "Select carousel pagination type."
+msgstr "カルーセルのページネーションのタイプを選択します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:437
+msgid "Bullets"
+msgstr "ドット"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:441
+msgid "Dynamic"
+msgstr "ダイナミック"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:446
+msgid "Strokes"
+msgstr "ライン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:451
+msgid "Scrollbar"
+msgstr "スクロールバー"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:456
+msgid "Numbers"
+msgstr "番号"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:473
+msgid "Pagination Color"
+msgstr "ページネーションの色"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:474
+msgid "Set color for the slider pagination."
+msgstr "スライダーのページネーションの色を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:477
+msgid "Active Color"
+msgstr "アクティブ時の色"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:493
+msgid "Miscellaneous"
+msgstr "その他"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:500
+msgid "Touch Swipe"
+msgstr "タッチスワイプ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:501
+msgid "Enable/Disable touch swipe."
+msgstr "タッチスワイプを有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:510
+msgid "Mousewheel Control"
+msgstr "マウスホイール操作"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:511
+msgid "Enable/Disable mousewheel control."
+msgstr "マウスホイール操作を有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:520
+msgid "Mouse Draggable"
+msgstr "マウスドラッグ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:521
+msgid "Enable/Disable mouse draggable."
+msgstr "マウスドラッグを有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:530
+msgid "Free Mode"
+msgstr "フリーモード"
+
+#: admin/partials/section/metabox/class-woo-category-slider-slider.php:531
+msgid "Enable/Disable free mode."
+msgstr "フリーモードを有効化/無効化します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:35
+msgid "Thumbnail Settings"
+msgstr "サムネイル設定"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:41
+msgid "Thumbnail"
+msgstr "サムネイル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:42
+msgid "Show/Hide thumbnail."
+msgstr "サムネイルを表示/非表示にします。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:51
+msgid "Dimensions"
+msgstr "サイズ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:52
+msgid "Set dimension for thumbnail."
+msgstr "サムネイルのサイズを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:66
+msgid "Custom Size"
+msgstr "カスタムサイズ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:67
+msgid "Set a custom width and height of the thumbnail."
+msgstr "サムネイルのカスタム幅と高さを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:103
+msgid "Load 2x Resolution Image in Retina Display"
+msgstr "Retina ディスプレイで2倍解像度の画像を読み込む"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:104
+msgid "You should upload 2x sized images to show in retina display."
+msgstr "Retina ディスプレイで表示するには2倍サイズの画像をアップロードしてください。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:108
+msgid "ENABLED"
+msgstr "有効"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:109
+msgid "DISABLED"
+msgstr "無効"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:124
+msgid "Custom Thumbnail"
+msgstr "カスタムサムネイル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:125
+msgid "A placeholder image for those category(s) which  has no thumbnail."
+msgstr "サムネイルのないカテゴリーに表示するプレースホルダー画像です。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:143
+msgid "Shape"
+msgstr "形状"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:144
+msgid "Choose a shape for thumbnail."
+msgstr "サムネイルの形状を選択します。"
+
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:147
+#, php-format
+msgid "To unleash your creativity with flexible Category %3$sThumbnail styling%4$s options, %1$sUpgrade to Pro!%2$s"
+msgstr "カテゴリーの%3$sサムネイルのスタイル%4$sを柔軟に設定して創造性を発揮するには、%1$sPro にアップグレード!%2$s"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:156
+msgid "Square"
+msgstr "四角"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:160
+msgid "Rounded"
+msgstr "角丸"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:165
+msgid "Circle"
+msgstr "円形"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:170
+msgid "Custom"
+msgstr "カスタム"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:187
+msgid "Border"
+msgstr "ボーダー"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:188
+msgid "Set border for the category thumbnail."
+msgstr "カテゴリーサムネイルのボーダーを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:203
+msgid "Border Width"
+msgstr "ボーダー幅"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:204
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:223
+msgid "Set border for thumbnail."
+msgstr "サムネイルのボーダーを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:222
+msgid "Border Style"
+msgstr "ボーダースタイル"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:245
+msgid "BoxShadow"
+msgstr "ボックスシャドウ"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:246
+msgid "Set box-shadow for thumbnail."
+msgstr "サムネイルのボックスシャドウを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:275
+msgid "Margin"
+msgstr "マージン"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:276
+msgid "Set margin for thumbnail."
+msgstr "サムネイルのマージンを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:297
+msgid "Zoom"
+msgstr "ズーム"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:298
+msgid "Set a zoom effect for thumbnail."
+msgstr "サムネイルのズーム効果を設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:301
+msgid "Zoom In (Pro)"
+msgstr "ズームイン (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:302
+msgid "Zoom Out (Pro)"
+msgstr "ズームアウト (Pro)"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:317
+msgid "Image Mode"
+msgstr "画像モード"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:318
+msgid "Set a mode for category thumbnail or image."
+msgstr "カテゴリーのサムネイルまたは画像のモードを設定します。"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:320
+#: admin/partials/wcsp-framework/fields/typography/typography.php:214
+msgid "Normal"
+msgstr "標準"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:322
+msgid "Grayscale"
+msgstr "グレースケール"
+
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:326
+msgid "Custom Color"
+msgstr "カスタムカラー"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:41
+msgid "Clean-up Data on Deletion"
+msgstr "削除時にデータを消去"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:42
+msgid "Check this box if you would like Reno Product Category to completely remove all of its data when the plugin is deleted."
+msgstr "プラグインを削除したときに Reno Product Category のすべてのデータを完全に削除する場合は、このボックスにチェックを入れてください。"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:47
+msgid "Control Assets (Styles & Scripts)"
+msgstr "アセットの管理 (スタイルとスクリプト)"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:52
+msgid "Swiper CSS"
+msgstr "Swiper CSS"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:53
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:62
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:71
+msgid "Enqueue"
+msgstr "読み込む"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:54
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:63
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:72
+msgid "Dequeue"
+msgstr "読み込まない"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:61
+msgid "Font Awesome CSS"
+msgstr "Font Awesome CSS"
+
+#: admin/partials/section/settings/class-woo-category-slider-advanced.php:70
+msgid "Swiper JS"
+msgstr "Swiper JS"
+
+#: admin/partials/section/settings/class-woo-category-slider-style.php:36
+msgid "Additional CSS & JS"
+msgstr "追加 CSS と JS"
+
+#: admin/partials/section/settings/class-woo-category-slider-style.php:42
+msgid "Custom CSS"
+msgstr "カスタム CSS"
+
+#: admin/partials/section/settings/class-woo-category-slider-style.php:52
+msgid "Custom JS"
+msgstr "カスタム JS"
+
+#: admin/partials/wcsp-framework/classes/metabox.class.php:339
+#: admin/partials/wcsp-framework/classes/options.class.php:859
+msgid "No option provided by developer."
+msgstr "開発者によるオプションが提供されていません。"
+
+#: admin/partials/wcsp-framework/classes/metabox.class.php:350
+msgid "Show Preview"
+msgstr "プレビューを表示"
+
+#: admin/partials/wcsp-framework/classes/metabox.class.php:359
+msgid "Restore"
+msgstr "復元"
+
+#: admin/partials/wcsp-framework/classes/metabox.class.php:360
+msgid "update post for restore"
+msgstr "復元のために投稿を更新"
+
+#: admin/partials/wcsp-framework/classes/metabox.class.php:360
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:330
+msgid "Error while saving the changes."
+msgstr "変更の保存中にエラーが発生しました。"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:499
+#: admin/partials/wcsp-framework/classes/options.class.php:510
+msgid "Default settings restored."
+msgstr "デフォルト設定に戻しました。"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:559
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:766
+msgid "Save Settings"
+msgstr "設定を保存"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:766
+msgid "Saving..."
+msgstr "保存中..."
+
+#: admin/partials/wcsp-framework/classes/options.class.php:767
+msgid "Reset Tab"
+msgstr "タブをリセット"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:767
+msgid "Are you sure to reset all the settings of this tab?"
+msgstr "このタブのすべての設定をリセットしてもよろしいですか?"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:768
+msgid "Reset All"
+msgstr "すべてリセット"
+
+#: admin/partials/wcsp-framework/classes/options.class.php:768
+msgid "Are you sure to reset all options?"
+msgstr "すべてのオプションをリセットしてもよろしいですか?"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:374
+msgid "Are you sure?"
+msgstr "よろしいですか?"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:375
+msgid "Restoring options."
+msgstr "オプションを復元しています。"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:376
+msgid "Importing options."
+msgstr "オプションをインポートしています。"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:377
+msgid "No carousel selected."
+msgstr "カルーセルが選択されていません。"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:378
+msgid "Exported successfully!"
+msgstr "エクスポートしました!"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:379
+msgid "Imported successfully!"
+msgstr "インポートしました!"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:380
+msgid "No exported json file chosen."
+msgstr "エクスポートした JSON ファイルが選択されていません。"
+
+#. translators: %s: field content
+#: admin/partials/wcsp-framework/classes/setup.class.php:427
+#, php-format
+msgid "Ooops! This field type (%s) can not be used here, yet."
+msgstr "このフィールドタイプ (%s) はここではまだ使用できません。"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:477
+msgid "This field class is not available!"
+msgstr "このフィールドクラスは利用できません!"
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:480
+msgid "This type is not found!"
+msgstr "このタイプが見つかりません!"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:54
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:53
+#: admin/partials/wcsp-framework/fields/spacing/spacing.php:54
+msgid "top"
+msgstr "上"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:55
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:54
+#: admin/partials/wcsp-framework/fields/spacing/spacing.php:55
+msgid "right"
+msgstr "右"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:56
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:55
+#: admin/partials/wcsp-framework/fields/spacing/spacing.php:56
+msgid "bottom"
+msgstr "下"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:57
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:56
+#: admin/partials/wcsp-framework/fields/spacing/spacing.php:57
+msgid "left"
+msgstr "左"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:58
+#: admin/partials/wcsp-framework/fields/column/column.php:61
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:57
+#: admin/partials/wcsp-framework/fields/spacing/spacing.php:58
+msgid "all"
+msgstr "すべて"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:84
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:83
+#: admin/partials/wcsp-framework/fields/typography/typography.php:250
+msgid "Solid"
+msgstr "実線"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:85
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:84
+#: admin/partials/wcsp-framework/fields/typography/typography.php:253
+msgid "Dashed"
+msgstr "破線"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:86
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:85
+#: admin/partials/wcsp-framework/fields/typography/typography.php:252
+msgid "Dotted"
+msgstr "点線"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:87
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:86
+#: admin/partials/wcsp-framework/fields/typography/typography.php:251
+msgid "Double"
+msgstr "二重線"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:90
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:89
+msgid "Groove"
+msgstr "溝"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:91
+#: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:90
+msgid "ridge"
+msgstr "隆起"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:102
+#: admin/partials/wcsp-framework/fields/border/border.php:120
+msgid "Width"
+msgstr "幅"
+
+#: admin/partials/wcsp-framework/fields/border/border.php:130
+msgid "Style"
+msgstr "スタイル"
+
+#: admin/partials/wcsp-framework/fields/box_shadow/box_shadow.php:56
+msgid "X offset"
+msgstr "X オフセット"
+
+#: admin/partials/wcsp-framework/fields/box_shadow/box_shadow.php:57
+msgid "Y offset"
+msgstr "Y オフセット"
+
+#: admin/partials/wcsp-framework/fields/checkbox/checkbox.php:73
+#: admin/partials/wcsp-framework/fields/checkboxf/checkboxf.php:74
+#: admin/partials/wcsp-framework/fields/radio/radio.php:70
+#: admin/partials/wcsp-framework/fields/radiof/radiof.php:74
+#: admin/partials/wcsp-framework/fields/select/select.php:103
+#: admin/partials/wcsp-framework/fields/selectf/selectf.php:91
+msgid "No data provided for this option type."
+msgstr "このオプションタイプにはデータが提供されていません。"
+
+#: admin/partials/wcsp-framework/fields/column/column.php:56
+msgid "Large Desktop"
+msgstr "大型デスクトップ"
+
+#: admin/partials/wcsp-framework/fields/column/column.php:57
+msgid "Desktop"
+msgstr "デスクトップ"
+
+#: admin/partials/wcsp-framework/fields/column/column.php:58
+msgid "Small Desktop"
+msgstr "小型デスクトップ"
+
+#: admin/partials/wcsp-framework/fields/column/column.php:59
+msgid "Tablet"
+msgstr "タブレット"
+
+#: admin/partials/wcsp-framework/fields/column/column.php:60
+msgid "Mobile"
+msgstr "モバイル"
+
+#: admin/partials/wcsp-framework/fields/custom_group/custom_group.php:79
+msgid "Parent Category"
+msgstr "親カテゴリー"
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Check out our documentation and more information about what you can do with the Reno Product Category Pro."
+msgstr "Reno Product Category Pro でできることについては、ドキュメントや詳細情報をご覧ください。"
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Browse Docs"
+msgstr "ドキュメントを見る"
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Need Help or Missing a Feature?"
+msgstr "ヘルプが必要ですか?欲しい機能がありませんか?"
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Feel free to get help from our friendly support team or request a new feature if needed. We appreciate your suggestions to make the plugin better."
+msgstr "親切なサポートチームにお気軽にご相談いただくか、必要に応じて新機能をリクエストしてください。プラグインをより良くするためのご提案をお待ちしています。"
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Request a Feature"
+msgstr "機能をリクエスト"
+
+#: admin/partials/wcsp-framework/fields/image_sizes/image_sizes.php:83
+msgid "Original uploaded image"
+msgstr "アップロードした元画像"
+
+#: admin/partials/wcsp-framework/fields/image_sizes/image_sizes.php:84
+msgid "Set custom size"
+msgstr "カスタムサイズを設定"
+
+#: admin/partials/wcsp-framework/fields/image_sizes/image_sizes.php:131
+msgid "No image sizes found."
+msgstr "画像サイズが見つかりませんでした。"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:57
+msgid "The pagination will work in the frontend well."
+msgstr "ページネーションはフロントエンドで正しく動作します。"
+
+#. translators: 1: start link tag, 2: close link tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:61
+#, php-format
+msgid "To display your product category view, add the following shortcode into your post, custom post types, page, widget or block editor. If adding the category view to your theme files, additionally include the surrounding PHP code, %1$ssee how%2$s."
+msgstr "商品カテゴリービューを表示するには、次のショートコードを投稿、カスタム投稿タイプ、固定ページ、ウィジェット、またはブロックエディターに追加してください。テーマファイルにカテゴリービューを追加する場合は、前後の PHP コードも含めてください。%1$s方法はこちら%2$s。"
+
+#. translators: 1: start span tag, 2: close tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:75
+#, php-format
+msgid "Unlock Full Potential with %1$sPRO%2$s"
+msgstr "%1$sPRO%2$s で可能性を最大限に"
+
+#. translators: 1: start bold tag, 2: close tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:82
+msgid "Enhance the shopping experience with Stunning Product Category Displays!"
+msgstr "魅力的な商品カテゴリー表示でショッピング体験を向上させましょう!"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:88
+msgid "11+ Category Layouts"
+msgstr "11種類以上のカテゴリーレイアウト"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:89
+msgid "A Lot of Templates & Styles"
+msgstr "豊富なテンプレートとスタイル"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:90
+msgid "Multi-level (up to 4) Categories"
+msgstr "多階層 (最大4階層) のカテゴリー"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:91
+msgid "Highlight Special Categories"
+msgstr "特別なカテゴリーを強調表示"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:92
+msgid "Random Order & Item Counter"
+msgstr "ランダム表示とアイテムカウンター"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:93
+msgid "Show Childs Independently"
+msgstr "子カテゴリーを個別に表示"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:94
+msgid "Auto Hide Empty Categories"
+msgstr "空のカテゴリーを自動で非表示"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:95
+msgid "130+ Customizations and More"
+msgstr "130以上のカスタマイズ項目など"
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:100
+msgid "Upgrade to Pro Now"
+msgstr "今すぐ Pro にアップグレード"
+
+#. translators: 1: start strong tag, 2: close tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:112
+#, php-format
+msgid "Reno Product Category has seamless integration with Gutenberg, Classic Editor, %1$sElementor%2$s, Divi, Bricks, Beaver, Oxygen, WPBakery Builder, etc."
+msgstr "Reno Product Category は Gutenberg、クラシックエディター、%1$sElementor%2$s、Divi、Bricks、Beaver、Oxygen、WPBakery Builder などとシームレスに連携します。"
+
+#: admin/partials/wcsp-framework/fields/switcher/switcher.php:46
+#: admin/partials/wcsp-framework/fields/switcherf/switcherf.php:46
+msgid "On"
+msgstr "オン"
+
+#: admin/partials/wcsp-framework/fields/switcher/switcher.php:47
+#: admin/partials/wcsp-framework/fields/switcherf/switcherf.php:47
+msgid "Off"
+msgstr "オフ"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:141
+msgid "Font Family"
+msgstr "フォントファミリー"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:153
+msgid "Font Style"
+msgstr "フォントスタイル"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:155
+#: admin/partials/wcsp-framework/fields/typography/typography.php:168
+#: admin/partials/wcsp-framework/fields/typography/typography.php:183
+#: admin/partials/wcsp-framework/fields/typography/typography.php:202
+#: admin/partials/wcsp-framework/fields/typography/typography.php:219
+#: admin/partials/wcsp-framework/fields/typography/typography.php:237
+#: admin/partials/wcsp-framework/fields/typography/typography.php:259
+msgid "Default"
+msgstr "デフォルト"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:167
+#: admin/partials/wcsp-framework/fields/typography/typography.php:168
+msgid "Load Extra Styles"
+msgstr "追加スタイルを読み込む"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:181
+msgid "Subset"
+msgstr "サブセット"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:191
+msgid "Text Align"
+msgstr "テキストの配置"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:194
+msgid "Inherit"
+msgstr "継承"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:195
+msgid "Left"
+msgstr "左"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:196
+msgid "Center"
+msgstr "中央"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:197
+msgid "Right"
+msgstr "右"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:198
+msgid "Justify"
+msgstr "両端揃え"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:199
+msgid "Initial"
+msgstr "初期値"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:211
+msgid "Font Variant"
+msgstr "フォントバリアント"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:215
+msgid "Small Caps"
+msgstr "スモールキャップ"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:216
+msgid "All Small Caps"
+msgstr "すべてスモールキャップ"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:228
+msgid "Text Transform"
+msgstr "テキスト変換"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:232
+msgid "Capitalize"
+msgstr "先頭を大文字"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:233
+msgid "Uppercase"
+msgstr "大文字"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:234
+msgid "Lowercase"
+msgstr "小文字"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:246
+msgid "Text Decoration"
+msgstr "テキスト装飾"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:254
+msgid "Wavy"
+msgstr "波線"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:255
+msgid "Overline"
+msgstr "上線"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:256
+msgid "Line-through"
+msgstr "取り消し線"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:271
+#: admin/partials/wcsp-framework/fields/typography/typography.php:282
+#: admin/partials/wcsp-framework/fields/typography/typography.php:293
+msgid "Font Size"
+msgstr "フォントサイズ"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:304
+msgid "Line Height"
+msgstr "行の高さ"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:319
+msgid "Font Color"
+msgstr "フォントの色"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:330
+msgid "Font Hover Color"
+msgstr "フォントのホバー時の色"
+
+#: admin/partials/wcsp-framework/fields/typography/typography.php:343
+msgid "Custom Style"
+msgstr "カスタムスタイル"
+
+#: admin/partials/wcsp-framework/functions/actions.php:60
+msgid "No data provided by developer"
+msgstr "開発者によるデータが提供されていません"
+
+#: admin/partials/wcsp-framework/functions/actions.php:72
+msgid "Error while saving."
+msgstr "保存中にエラーが発生しました。"
+
+#: admin/partials/wcsp-framework/functions/actions.php:97
+msgid "Add Icon"
+msgstr "アイコンを追加"
+
+#: admin/partials/wcsp-framework/functions/actions.php:101
+msgid "Search a Icon..."
+msgstr "アイコンを検索..."
+
+#: admin/partials/wcsp-framework/functions/validate.php:28
+#: admin/partials/wcsp-framework/functions/validate.php:94
+msgid "Please write a valid email address!"
+msgstr "有効なメールアドレスを入力してください!"
+
+#: admin/partials/wcsp-framework/functions/validate.php:43
+#: admin/partials/wcsp-framework/functions/validate.php:116
+msgid "Please write a numeric data!"
+msgstr "数値を入力してください!"
+
+#: admin/partials/wcsp-framework/functions/validate.php:59
+#: admin/partials/wcsp-framework/functions/validate.php:137
+msgid "Error! This field is required!"
+msgstr "エラー!この項目は必須です!"
+
+#: admin/partials/wcsp-framework/functions/validate.php:75
+#: admin/partials/wcsp-framework/functions/validate.php:158
+msgid "Please write a valid url!"
+msgstr "有効な URL を入力してください!"
+
+#. translators: 1: start div tag, 2: start link and bold tag, 3: close bold and link tag.
+#: admin/preview/class-woo-category-slider-preview.php:69
+#, php-format
+msgid "%1$sThis feature is only available to pro users. To access it, %2$sUpgrade to Pro!%3$s"
+msgstr "%1$sこの機能は Pro ユーザーのみご利用いただけます。利用するには、%2$sPro にアップグレード!%3$s"
+
+#: includes/class-woo-category-slider-import-export.php:78
+#: includes/class-woo-category-slider-import-export.php:183
+msgid "Error: Invalid nonce verification!"
+msgstr "エラー: nonce の検証に失敗しました!"
+
+#: includes/class-woo-category-slider-import-export.php:86
+msgid "You do not have permission to export."
+msgstr "エクスポートする権限がありません。"
+
+#: includes/class-woo-category-slider-import-export.php:191
+msgid "You do not have permission to import."
+msgstr "インポートする権限がありません。"
+
+#: includes/class-woo-category-slider-import-export.php:198
+msgid "Nothing to import."
+msgstr "インポートするものがありません。"
+
+#: includes/class-woo-category-slider-import-export.php:213
+msgid "Invalid JSON data."
+msgstr "無効な JSON データです。"
+
+#: includes/class-woo-category-slider-import-export.php:223
+msgid "Invalid shortcode data structure."
+msgstr "無効なショートコードのデータ構造です。"
+
+#: includes/class-woo-category-slider-post-types.php:76
+#: includes/class-woo-category-slider-post-types.php:90
+msgid "All Category Views"
+msgstr "すべてのカテゴリービュー"
+
+#: includes/class-woo-category-slider-post-types.php:77
+msgid "Category View"
+msgstr "カテゴリービュー"
+
+#: includes/class-woo-category-slider-post-types.php:78
+msgid "Product Category"
+msgstr "商品カテゴリー"
+
+#: includes/class-woo-category-slider-post-types.php:80
+msgid "Add Category View"
+msgstr "カテゴリービューを追加"
+
+#: includes/class-woo-category-slider-post-types.php:81
+msgid "Edit"
+msgstr "編集"
+
+#: includes/class-woo-category-slider-post-types.php:82
+msgid "Edit View"
+msgstr "ビューを編集"
+
+#: includes/class-woo-category-slider-post-types.php:83
+msgid "New View"
+msgstr "新規ビュー"
+
+#: includes/class-woo-category-slider-post-types.php:84
+#: includes/class-woo-category-slider-post-types.php:85
+msgid "View Category View"
+msgstr "カテゴリービューを表示"
+
+#: includes/class-woo-category-slider-post-types.php:86
+msgid "Search View"
+msgstr "ビューを検索"
+
+#: includes/class-woo-category-slider-post-types.php:87
+msgid "No Category View Found"
+msgstr "カテゴリービューが見つかりませんでした"
+
+#: includes/class-woo-category-slider-post-types.php:88
+msgid "No Category View Found in Trash"
+msgstr "ゴミ箱にカテゴリービューは見つかりませんでした"
+
+#: includes/class-woo-category-slider-post-types.php:89
+msgid "Parent Category View"
+msgstr "親カテゴリービュー"
+
+#: includes/class-woo-category-slider-widget.php:28
+msgid "Display Reno Product Category."
+msgstr "Reno Product Category を表示します。"
+
+#: includes/class-woo-category-slider-widget.php:74
+msgid "Title:"
+msgstr "タイトル:"
+
+#: includes/class-woo-category-slider-widget.php:77
+msgid "Shortcode:"
+msgstr "ショートコード:"
+
+#: includes/class-woo-category-slider-widget.php:93
+msgid "You did not generate any slider yet."
+msgstr "まだスライダーを作成していません。"
+
+#. translators: %s: "click here" link to create a slider.
+#: includes/class-woo-category-slider-widget.php:96
+#, php-format
+msgid "%s to generate a new slider now."
+msgstr "%sして新しいスライダーを作成してください。"
+
+#: includes/class-woo-category-slider-widget.php:97
+msgid "click here"
+msgstr "こちらをクリック"
+
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/shortcode/dynamicShortcode.js:13
+msgid "-- Select a shortcode --"
+msgstr "-- ショートコードを選択 --"
+
+#: admin/GutenbergBlock/build/index.js:1 admin/GutenbergBlock/src/index.js:30
+msgid "Use Reno Product Category to insert a shortcode in your page."
+msgstr "Reno Product Category を使って、ページにショートコードを挿入します。"
+
+#: admin/GutenbergBlock/build/index.js:1 admin/GutenbergBlock/src/index.js:167
+msgid "No shortcode found. "
+msgstr "ショートコードが見つかりませんでした。 "
+
+#: admin/GutenbergBlock/build/index.js:1 admin/GutenbergBlock/src/index.js:169
+msgid "Create a shortcode now!"
+msgstr "今すぐショートコードを作成!"
+
+#~ msgid "Set pagination speed in millisecond."
+#~ msgstr "ページネーションの速度をミリ秒で設定します。"
+
+#~ msgid "Card Style"
+#~ msgstr "カードスタイル"

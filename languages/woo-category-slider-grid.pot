@@ -1,189 +1,648 @@
+# Copyright (C) 2026 ShapedPlugin LLC
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Category Slider for WooCommerce v1.6.0\n"
-"POT-Creation-Date: 2025-04-09 15:41+0600\n"
-"PO-Revision-Date: 2022-06-14 10:07+0600\n"
-"Last-Translator: \n"
-"Language-Team: support@shapedplugin.com\n"
-"Language: en\n"
+"Project-Id-Version: Reno Product Category (formerly WooCategory) 1.7.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-category-slider-grid\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.5\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e;_x;_ex;_n;_nx;_n_noop;esc_html__;esc_html_e;"
-"esc_html_x;esc_attr__;esc_attr_e;esc_attr_x;number_format_i18n;date_i18n\n"
-"X-Poedit-SearchPath-0: .\n"
+"POT-Creation-Date: 2026-11-16T11:59:34+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: woo-category-slider-grid\n"
 
-#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:40
-#: admin/GutenbergBlock/src/index.js:15 admin/GutenbergBlock/src/index.js:84
-#: admin/GutenbergBlock/src/index.js:116
-#: admin/partials/class-woo-category-slider-metaboxs.php:122
-#: includes/class-woo-category-slider-post-types.php:78
-#: includes/class-woo-category-slider-widget.php:26
-msgid "WooCategory"
+#. Plugin Name of the plugin
+#: woo-category-slider-grid.php
+msgid "Reno Product Category (formerly WooCategory)"
 msgstr ""
 
-#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:99
-#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:89
-msgid "Content"
+#. Plugin URI of the plugin
+#: woo-category-slider-grid.php
+msgid "https://shapedplugin.com/reno-product-category/?ref=115"
 msgstr ""
 
-#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:107
-#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:97
-msgid "WooCategory Shortcode(s)"
+#. Description of the plugin
+#: woo-category-slider-grid.php
+msgid "Reno Product Category helps you display WooCommerce Categories aesthetically in a Slider, Grid, Hierarchy Grid, or Inline layouts. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options."
 msgstr ""
 
-#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:30
-msgid "WooCategory Deprecated"
+#. Author of the plugin
+#: woo-category-slider-grid.php
+msgid "ShapedPlugin LLC"
 msgstr ""
 
-#: admin/GutenbergBlock/class-woo-category-slider-shortcode-init.php:172
-msgid "Edit Category View"
+#. Author URI of the plugin
+#: woo-category-slider-grid.php
+msgid "https://shapedplugin.com/"
 msgstr ""
 
-#: admin/GutenbergBlock/src/index.js:17
-msgid "Use WooCategory to insert a shortcode in your page."
-msgstr ""
-
-#: admin/GutenbergBlock/src/index.js:87
-msgid "No shortcode found. "
-msgstr ""
-
-#: admin/GutenbergBlock/src/index.js:89
-msgid "Create a shortcode now!"
-msgstr ""
-
-#: admin/GutenbergBlock/src/index.js:118
-msgid "Select a shortcode"
-msgstr ""
-
-#: admin/GutenbergBlock/src/shortcode/dynamicShortcode.js:13
-msgid "-- Select a shortcode --"
-msgstr ""
-
-#: admin/class-woo-category-slider-admin.php:85
-#: admin/class-woo-category-slider-admin.php:102
+#: admin/class-woo-category-slider-admin.php:89
+#: admin/class-woo-category-slider-admin.php:106
 msgid "No shortcode to duplicate has been supplied!"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:169
-msgid "Shortcode creation failed, could not find original post: "
+#. translators: %s: original slider post ID.
+#: admin/class-woo-category-slider-admin.php:177
+#, php-format
+msgid "Shortcode creation failed, could not find original post: %s"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:184
+#: admin/class-woo-category-slider-admin.php:192
 msgid "Duplicate"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:227
+#: admin/class-woo-category-slider-admin.php:235
 msgid "Title"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:228
+#: admin/class-woo-category-slider-admin.php:236
 msgid "Shortcode"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:230
+#: admin/class-woo-category-slider-admin.php:238
 #: admin/partials/section/metabox/class-woo-category-slider-general.php:224
 msgid "Date"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:244
+#: admin/class-woo-category-slider-admin.php:252
 #: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:67
-msgid "Shortcode  Copied to Clipboard!"
+msgid "Shortcode Copied to Clipboard!"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:264
+#: admin/class-woo-category-slider-admin.php:272
+#: admin/partials/wcsp-framework/fields/custom_group/custom_group.php:118
 #: includes/class-woo-category-slider-post-types.php:79
 msgid "Add New"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:294
+#: admin/class-woo-category-slider-admin.php:276
+msgid "Go Pro!"
+msgstr ""
+
+#: admin/class-woo-category-slider-admin.php:302
+#: admin/help-page/help-page.php:486
 msgid "Live Demo"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:311
-#: admin/class-woo-category-slider-admin.php:312
+#: admin/class-woo-category-slider-admin.php:319
+#: admin/class-woo-category-slider-admin.php:320
 msgid "Slider updated."
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:313
+#: admin/class-woo-category-slider-admin.php:321
 msgid "Slider published."
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:314
+#: admin/class-woo-category-slider-admin.php:322
 msgid "Slider submitted."
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:315
+#: admin/class-woo-category-slider-admin.php:323
 msgid "Slider draft updated."
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:333
+#. translators: 1: start strong tag, 2: close strong tag, 3: start link tag, 4: close link tag.
+#: admin/class-woo-category-slider-admin.php:351
 #, php-format
-msgid ""
-"Enjoying %1$sWooCategory?%2$s Please rate us %3$sWordPress.org%4$s. Your "
-"positive feedback will help us grow more. Thank you! 😊"
+msgid "Enjoying %1$sReno Product Category?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊"
 msgstr ""
 
-#: admin/class-woo-category-slider-admin.php:435
-#: admin/partials/notices/review.php:131 admin/partials/notices/review.php:277
-#: admin/partials/notices/review.php:293
+#: admin/class-woo-category-slider-admin.php:415
+#: admin/class-woo-category-slider-admin.php:421
+msgid "Sorry, you are not allowed to activate plugins."
+msgstr ""
+
+#. translators: 1: WooCommerce link, 2: plugin name.
+#: admin/class-woo-category-slider-admin.php:454
+#, php-format
+msgid "Please activate %1$s plugin to make the %2$s work."
+msgstr ""
+
+#. translators: 1: WooCommerce link, 2: plugin name.
+#: admin/class-woo-category-slider-admin.php:457
+#, php-format
+msgid "Please install %1$s plugin to make the %2$s work."
+msgstr ""
+
+#: admin/class-woo-category-slider-admin.php:474
+#: admin/partials/notices/rebrand-notice.php:196
+#: admin/partials/notices/review.php:134
+#: admin/partials/notices/review.php:286
+#: admin/partials/notices/review.php:302
+#: admin/preview/class-woo-category-slider-preview.php:51
 msgid "Authorization failed!"
 msgstr ""
 
-#: admin/help-page/help-page.php:107 admin/help-page/help-page.php:114
-msgid "Category Slider"
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:44
+#: admin/help-page/help-page.php:107
+#: admin/help-page/help-page.php:448
+#: admin/help-page/help-page.php:937
+#: admin/partials/class-woo-category-slider-metaboxs.php:145
+#: admin/partials/notices/rebrand-notice.php:151
+#: includes/class-woo-category-slider-widget.php:26
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/index.js:29
+#: admin/GutenbergBlock/src/index.js:164
+#: admin/GutenbergBlock/src/index.js:194
+msgid "Reno Product Category"
+msgstr ""
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:103
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:102
+msgid "Content"
+msgstr ""
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:111
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:110
+msgid "Reno Product Category Shortcode(s)"
+msgstr ""
+
+#: admin/ElementAddons/Sp_Category_Shortcode_Widget.php:134
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:146
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/index.js:181
+#: admin/GutenbergBlock/src/index.js:196
+#: admin/GutenbergBlock/src/index.js:210
+msgid "Select a shortcode"
+msgstr ""
+
+#: admin/ElementAddons_Deprecated/Sp_Category_Shortcode_Widget_Deprecated.php:43
+msgid "Reno Product Category Deprecated"
+msgstr ""
+
+#: admin/GutenbergBlock/class-woo-category-slider-shortcode-init.php:215
+msgid "Edit Category View"
 msgstr ""
 
 #: admin/help-page/help-page.php:108
-msgid "Recommended"
-msgstr ""
-
-#: admin/help-page/help-page.php:115
+#: admin/help-page/help-page.php:458
 msgid "Lite vs Pro"
 msgstr ""
 
-#: admin/help-page/help-page.php:121
-msgid "WooCategory Help"
+#: admin/help-page/help-page.php:114
+msgid "Reno Product Category Help"
 msgstr ""
 
-#: admin/help-page/help-page.php:122
-msgid "Get Help"
+#: admin/help-page/help-page.php:115
+#: admin/help-page/help-page.php:456
+msgid "Get Started"
 msgstr ""
 
-#: admin/help-page/help-page.php:237 admin/partials/notices/review.php:189
-#: admin/partials/notices/review.php:190 admin/partials/notices/review.php:243
-#: admin/partials/notices/review.php:244
+#: admin/help-page/help-page.php:270
+#: admin/partials/notices/review.php:195
+#: admin/partials/notices/review.php:252
 msgid "Activate"
 msgstr ""
 
-#: admin/help-page/help-page.php:244 admin/partials/notices/review.php:182
-#: admin/partials/notices/review.php:236
+#: admin/help-page/help-page.php:277
+#: admin/partials/notices/review.php:186
+#: admin/partials/notices/review.php:243
 msgid "Install Now"
 msgstr ""
 
-#: admin/help-page/help-page.php:250
+#: admin/help-page/help-page.php:283
 msgid "More Details"
 msgstr ""
 
-#: admin/help-page/help-page.php:282
+#: admin/help-page/help-page.php:315
 msgid "Version:"
 msgstr ""
 
-#: admin/help-page/help-page.php:291
-msgid "+ Active Installations"
+#. translators: %s: number of active installations.
+#: admin/help-page/help-page.php:324
+#, php-format
+msgid "%s+ Active Installations"
 msgstr ""
 
-#: admin/help-page/help-page.php:299
+#: admin/help-page/help-page.php:332
 msgid "Last Updated:"
 msgstr ""
 
-#: admin/help-page/help-page.php:300
-msgid "ago"
+#. translators: %s: human-readable time difference.
+#: admin/help-page/help-page.php:333
+#, php-format
+msgid "%s ago"
 msgstr ""
 
+#: admin/help-page/help-page.php:454
+msgid "Reno Product Category help navigation"
+msgstr ""
+
+#: admin/help-page/help-page.php:459
+msgid "Our Plugins"
+msgstr ""
+
+#: admin/help-page/help-page.php:460
+msgid "About Us"
+msgstr ""
+
+#: admin/help-page/help-page.php:466
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Get Help"
+msgstr ""
+
+#: admin/help-page/help-page.php:478
+msgid "Welcome to Reno Product Category!"
+msgstr ""
+
+#: admin/help-page/help-page.php:479
+msgid "Thank you for installing Reno Product Category! This video will help you get started with the plugin. Enjoy!"
+msgstr ""
+
+#: admin/help-page/help-page.php:484
+msgid "Create a Category View"
+msgstr ""
+
+#: admin/help-page/help-page.php:489
+msgid "Getting started with Reno Product Category"
+msgstr ""
+
+#: admin/help-page/help-page.php:496
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Documentation"
+msgstr ""
+
+#: admin/help-page/help-page.php:497
+msgid "Explore clear, well-organized documentation to understand features, settings, and get the most out of the plugin."
+msgstr ""
+
+#: admin/help-page/help-page.php:498
+msgid "Browse Now"
+msgstr ""
+
+#: admin/help-page/help-page.php:503
+msgid "Technical Support"
+msgstr ""
+
+#: admin/help-page/help-page.php:504
+msgid "Need assistance? Reach out to our expert support team for fast, reliable help with any issues or questions."
+msgstr ""
+
+#: admin/help-page/help-page.php:505
+msgid "Ask Now"
+msgstr ""
+
+#: admin/help-page/help-page.php:510
+msgid "Show Your Love"
+msgstr ""
+
+#: admin/help-page/help-page.php:511
+msgid "Join the official ShapedPlugin community to connect with other users, share ideas, and stay updated with the latest news."
+msgstr ""
+
+#: admin/help-page/help-page.php:512
+msgid "Rate Us"
+msgstr ""
+
+#: admin/help-page/help-page.php:524
+msgid "Lite vs Pro Comparison"
+msgstr ""
+
+#: admin/help-page/help-page.php:525
+#: admin/help-page/help-page.php:712
+msgid "Upgrade to Pro Now!"
+msgstr ""
+
+#: admin/help-page/help-page.php:531
+msgid "FEATURES"
+msgstr ""
+
+#: admin/help-page/help-page.php:532
+msgid "Lite"
+msgstr ""
+
+#: admin/help-page/help-page.php:533
+#: admin/partials/wcsp-framework/fields/button_set/button_set.php:67
+#: admin/partials/wcsp-framework/fields/image_select/image_select.php:74
+msgid "PRO"
+msgstr ""
+
+#: admin/help-page/help-page.php:536
+msgid "All Free Version Features"
+msgstr ""
+
+#: admin/help-page/help-page.php:541
+msgid "Category Layouts (Carousel, Slider, Grid, Hierarchy Grid, Inline, etc.)"
+msgstr ""
+
+#: admin/help-page/help-page.php:546
+msgid "Ticker Mode Carousel"
+msgstr ""
+
+#: admin/help-page/help-page.php:551
+msgid "Show Child Category on Archive Page"
+msgstr ""
+
+#: admin/help-page/help-page.php:551
+#: admin/help-page/help-page.php:561
+#: admin/help-page/help-page.php:596
+msgid "New"
+msgstr ""
+
+#: admin/help-page/help-page.php:556
+msgid "Display Parent, Child, Grand Child, and Great-grand Child Individually (Parent/All)"
+msgstr ""
+
+#: admin/help-page/help-page.php:556
+#: admin/help-page/help-page.php:561
+#: admin/help-page/help-page.php:566
+#: admin/help-page/help-page.php:626
+msgid "Hot"
+msgstr ""
+
+#: admin/help-page/help-page.php:561
+msgid "Parent and First-Level Child Selection Option"
+msgstr ""
+
+#: admin/help-page/help-page.php:566
+msgid "Display Child Categories (Beside parent, below parent)"
+msgstr ""
+
+#: admin/help-page/help-page.php:571
+msgid "Filtering WooCommerce Categories, you want to show"
+msgstr ""
+
+#: admin/help-page/help-page.php:576
+msgid "Child Categories Product Count"
+msgstr ""
+
+#: admin/help-page/help-page.php:581
+#: admin/partials/section/metabox/class-woo-category-slider-general.php:197
+msgid "Hide Empty Categories"
+msgstr ""
+
+#: admin/help-page/help-page.php:586
+msgid "Hide Category without Thumbnail"
+msgstr ""
+
+#: admin/help-page/help-page.php:591
+msgid "Display Categories Randomly"
+msgstr ""
+
+#: admin/help-page/help-page.php:596
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:60
+msgid "Category Content Position"
+msgstr ""
+
+#: admin/help-page/help-page.php:601
+msgid "Display Card Style Category Showcase"
+msgstr ""
+
+#: admin/help-page/help-page.php:606
+msgid "Stylize Overlay Visibility, Content Color Type, Content Type (Fully Covered and Caption Style)"
+msgstr ""
+
+#: admin/help-page/help-page.php:611
+msgid "Equalize Categories/Items Height"
+msgstr ""
+
+#: admin/help-page/help-page.php:616
+msgid "Manage Category Content (Category Name, Product Count, Description, Name and Description Margin)"
+msgstr ""
+
+#: admin/help-page/help-page.php:621
+msgid "Display Category Icon, Icon Size, Custom Category Text"
+msgstr ""
+
+#: admin/help-page/help-page.php:626
+msgid "Add Category Icon from Icon Library"
+msgstr ""
+
+#: admin/help-page/help-page.php:631
+msgid "Add Thumbnail for Category Archive Pages"
+msgstr ""
+
+#: admin/help-page/help-page.php:636
+msgid "Stylize the Shop Now Button Label, Color, Border, Margin, etc."
+msgstr ""
+
+#: admin/help-page/help-page.php:641
+msgid "Multiple Ajax Paginations (Load More, Number, and Infinite Scroll)"
+msgstr ""
+
+#: admin/help-page/help-page.php:646
+msgid "Category Items to Show Per Page/Click"
+msgstr ""
+
+#: admin/help-page/help-page.php:651
+msgid "Category Thumbnail Custom Dimension and Retina Ready Supported"
+msgstr ""
+
+#: admin/help-page/help-page.php:656
+msgid "Add Custom Thumbnail used as Placeholder."
+msgstr ""
+
+#: admin/help-page/help-page.php:661
+msgid "Category Thumbnail Shapes (Square, Rounded, Circle, Custom)"
+msgstr ""
+
+#: admin/help-page/help-page.php:666
+msgid "Category Thumbnail Border, Box-shadow, Inner Padding, etc."
+msgstr ""
+
+#: admin/help-page/help-page.php:671
+msgid "Category Thumbnail Zoom and Grayscale Modes"
+msgstr ""
+
+#: admin/help-page/help-page.php:676
+msgid "Powerful Slider Controls (Autoplay, Autoplay Speed, Pause on hover, Slide to Scroll, Navigation, Pagination, etc.)"
+msgstr ""
+
+#: admin/help-page/help-page.php:681
+msgid "Fade Effect and Multi-row Category Sliders"
+msgstr ""
+
+#: admin/help-page/help-page.php:686
+msgid "Export or Import Category Showcases/Views"
+msgstr ""
+
+#: admin/help-page/help-page.php:691
+msgid "Stylize your Category Showcase Typography with 1500+ Google Fonts"
+msgstr ""
+
+#: admin/help-page/help-page.php:696
+msgid "All Premium Features, Security Enhancements, and Compatibility"
+msgstr ""
+
+#: admin/help-page/help-page.php:701
+msgid "Priority Top-notch Support"
+msgstr ""
+
+#: admin/help-page/help-page.php:708
+msgid "Upgrade to PRO & Enjoy Advanced Features!"
+msgstr ""
+
+#. translators: %s: number of users.
+#: admin/help-page/help-page.php:709
+#, php-format
+msgid "Already, %s people are using Reno Product Category on their websites to create beautiful showcase, why won’t you!"
+msgstr ""
+
+#. translators: %s: "Refund Policy" link.
+#: admin/help-page/help-page.php:713
+#, php-format
+msgid "14-Day No-Questions-Asked %s"
+msgstr ""
+
+#. translators: %s: "Refund Policy" link.
+#: admin/help-page/help-page.php:713
+msgid "Refund Policy"
+msgstr ""
+
+#: admin/help-page/help-page.php:715
+msgid "See All Features"
+msgstr ""
+
+#: admin/help-page/help-page.php:716
+msgid "Pro Live Demo"
+msgstr ""
+
+#: admin/help-page/help-page.php:722
+msgid "NO NEED TO TAKE OUR WORD FOR IT"
+msgstr ""
+
+#: admin/help-page/help-page.php:723
+msgid "Our Users Love Reno Product Category Pro!"
+msgstr ""
+
+#: admin/help-page/help-page.php:782
+msgid "Enhance your Website with our Free Robust Plugins"
+msgstr ""
+
+#: admin/help-page/help-page.php:798
+msgid "The Best WooCommerce Category Showcase plugin by the Reno Product Category Team, ShapedPlugin, LLC"
+msgstr ""
+
+#. translators: %s: company name.
+#: admin/help-page/help-page.php:799
+#, php-format
+msgid "At %s, we always want to help WooCommerce store owners boost sales with different easy sales booster plugins. However, we have yet to find a plugin that effectively displays product categories when it's vital for customers to know what products you offer."
+msgstr ""
+
+#. translators: %s: company name.
+#: admin/help-page/help-page.php:800
+msgid "Hence, we have created a plugin that beautifully displays WooCommerce categories. You can easily filter categories, including parent, child, grandchild, great-grandchild, and more. Check it out now, and you'll love it!"
+msgstr ""
+
+#: admin/help-page/help-page.php:802
+msgid "Explore Reno Product Category"
+msgstr ""
+
+#: admin/help-page/help-page.php:803
+msgid "More About Us"
+msgstr ""
+
+#: admin/help-page/help-page.php:808
+msgid "Team ShapedPlugin LLC at WordCamp Sylhet"
+msgstr ""
+
+#: admin/help-page/help-page.php:831
+msgid "Upgrade your Website with our High-quality Plugins!"
+msgstr ""
+
+#: admin/help-page/help-page.php:837
+msgid "The most powerful and user-friendly multi-purpose carousel, slider, & gallery plugin for WordPress."
+msgstr ""
+
+#: admin/help-page/help-page.php:843
+msgid "Simply collect, manage, and display Testimonials on your website and boost conversions."
+msgstr ""
+
+#: admin/help-page/help-page.php:849
+msgid "Filter and display posts (any post types), pages, taxonomy, custom taxonomy, and custom field, in beautiful layouts."
+msgstr ""
+
+#: admin/help-page/help-page.php:855
+msgid "Boost sales by interactive product Slider, Grid, and Table in your WooCommerce website or store."
+msgstr ""
+
+#: admin/help-page/help-page.php:861
+msgid "Product gallery slider and additional variation images gallery for WooCommerce and boost your sales."
+msgstr ""
+
+#: admin/help-page/help-page.php:867
+msgid "Display your team members smartly who are at the heart of your company or organization!"
+msgstr ""
+
+#: admin/help-page/help-page.php:873
+msgid "Showcase a group of logo images with Title, Description, Tooltips, Links, and Popup as a grid or in a carousel."
+msgstr ""
+
+#: admin/help-page/help-page.php:879
+msgid "Minimize customer support by offering comprehensive FAQs and increasing conversions."
+msgstr ""
+
+#: admin/help-page/help-page.php:885
+msgid "Appealing color, image, and button variation swatches on your WooCommerce Shop and Product pages in minutes to increase sales."
+msgstr ""
+
+#: admin/help-page/help-page.php:891
+msgid "Display tabbed content smartly & quickly on your WordPress site without coding skills."
+msgstr ""
+
+#: admin/help-page/help-page.php:897
+msgid "Quickly view product information with smooth animation via AJAX in a nice Modal without opening the product page."
+msgstr ""
+
+#: admin/help-page/help-page.php:903
+msgid "Smart Brands for WooCommerce Pro helps you display product brands in an attractive way on your online store."
+msgstr ""
+
+#: admin/help-page/help-page.php:916
+msgid "Made with"
+msgstr ""
+
+#: admin/help-page/help-page.php:918
+msgid "by the"
+msgstr ""
+
+#: admin/help-page/help-page.php:919
+msgid "ShapedPlugin LLC Team"
+msgstr ""
+
+#: admin/help-page/help-page.php:922
+msgid "Get Connected with"
+msgstr ""
+
+#: admin/help-page/help-page.php:924
+msgid "LinkedIn"
+msgstr ""
+
+#: admin/help-page/help-page.php:925
+msgid "X (Twitter)"
+msgstr ""
+
+#: admin/help-page/help-page.php:926
+msgid "WordPress.org"
+msgstr ""
+
+#: admin/help-page/help-page.php:927
+msgid "Facebook"
+msgstr ""
+
+#: admin/help-page/help-page.php:928
+msgid "YouTube"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: admin/help-page/help-page.php:936
+#: admin/partials/notices/review.php:82
+#, php-format
+msgid "Enjoying %s?"
+msgstr ""
+
+#: admin/help-page/help-page.php:940
+msgid "Rate us!"
+msgstr ""
+
+#: admin/help-page/help-page.php:942
+msgid "Rate Reno Product Category five stars on WordPress.org"
+msgstr ""
+
+#. translators: 1: start bold tag, 2: close tag.
 #: admin/helper/class-woo-category-slider-woo.php:107
 #, php-format
 msgid "Plugin %1$sactivated.%2$s"
@@ -201,123 +660,126 @@ msgstr ""
 msgid "Page Builders"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:145
-msgid "Layout Preset"
-msgstr ""
-
-#: admin/partials/class-woo-category-slider-metaboxs.php:151
-msgid "Carousel"
-msgstr ""
-
-#: admin/partials/class-woo-category-slider-metaboxs.php:156
-msgid "Slider"
-msgstr ""
-
-#: admin/partials/class-woo-category-slider-metaboxs.php:161
-msgid "Multi-row"
+#: admin/partials/class-woo-category-slider-metaboxs.php:112
+msgid "Unlock Pro Feature"
 msgstr ""
 
 #: admin/partials/class-woo-category-slider-metaboxs.php:168
+msgid "Layout Preset"
+msgstr ""
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:174
+msgid "Carousel"
+msgstr ""
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:179
+msgid "Slider"
+msgstr ""
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:184
+msgid "Multi-row"
+msgstr ""
+
+#: admin/partials/class-woo-category-slider-metaboxs.php:191
 msgid "Grid"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:175
+#: admin/partials/class-woo-category-slider-metaboxs.php:198
 msgid "Hierarchy Grid"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:182
+#: admin/partials/class-woo-category-slider-metaboxs.php:205
 msgid "Hierarchy One"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:189
+#: admin/partials/class-woo-category-slider-metaboxs.php:212
 msgid "Hierarchy Two"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:196
+#: admin/partials/class-woo-category-slider-metaboxs.php:219
 msgid "Hierarchy Three"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:203
+#: admin/partials/class-woo-category-slider-metaboxs.php:226
 msgid "Hierarchy Four"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:210
+#: admin/partials/class-woo-category-slider-metaboxs.php:233
 msgid "Inline"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:221
+#: admin/partials/class-woo-category-slider-metaboxs.php:244
 msgid "Carousel Style"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:227
+#: admin/partials/class-woo-category-slider-metaboxs.php:250
 msgid "Standard"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:231
+#: admin/partials/class-woo-category-slider-metaboxs.php:254
 msgid "Ticker"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:237
-#: admin/partials/class-woo-category-slider-metaboxs.php:262
+#: admin/partials/class-woo-category-slider-metaboxs.php:260
+#: admin/partials/class-woo-category-slider-metaboxs.php:285
 msgid "Fade"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:252
+#: admin/partials/class-woo-category-slider-metaboxs.php:275
 msgid "Slider Styles"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:258
+#: admin/partials/class-woo-category-slider-metaboxs.php:281
 msgid "Slide"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:268
+#: admin/partials/class-woo-category-slider-metaboxs.php:291
 msgid "Coverflow"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:274
+#: admin/partials/class-woo-category-slider-metaboxs.php:297
 msgid "Flip"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:280
+#: admin/partials/class-woo-category-slider-metaboxs.php:303
 msgid "Cube"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:286
+#: admin/partials/class-woo-category-slider-metaboxs.php:309
 msgid "Ken Burns"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:305
+#: admin/partials/class-woo-category-slider-metaboxs.php:328
 msgid "Hierarchical Grid Style"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:312
+#: admin/partials/class-woo-category-slider-metaboxs.php:335
 msgid "Hierarchical Grid"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:317
+#: admin/partials/class-woo-category-slider-metaboxs.php:340
 msgid "Hierarchical 1"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:322
+#: admin/partials/class-woo-category-slider-metaboxs.php:345
 msgid "Hierarchical 2"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:327
-msgid "Hierarchial 3"
+#: admin/partials/class-woo-category-slider-metaboxs.php:350
+msgid "Hierarchical 3"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:332
+#: admin/partials/class-woo-category-slider-metaboxs.php:355
 msgid "Hierarchical 4"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:348
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/class-woo-category-slider-metaboxs.php:371
 #, php-format
-msgid ""
-"To enhance your store with beautiful Ticker, Multi-row, Grid, Hierarchy "
-"Grid, Inline layouts, and more to boost sales, %1$sUpgrade to Pro!%2$s"
+msgid "To enhance your store with beautiful Ticker, Multi-row, Grid, Hierarchy Grid, Inline layouts, and more to boost sales, %1$sUpgrade to Pro!%2$s"
 msgstr ""
 
-#: admin/partials/class-woo-category-slider-metaboxs.php:372
+#: admin/partials/class-woo-category-slider-metaboxs.php:395
 msgid "Shortcode Section"
 msgstr ""
 
@@ -360,12 +822,69 @@ msgstr ""
 msgid "Import JSON File To Upload"
 msgstr ""
 
-#: admin/partials/notices/offer-banner.php:136
-msgid "Limited Time Offer, Upgrade Now!"
+#. translators: 1: old plugin name, 2: new plugin name.
+#: admin/partials/notices/rebrand-notice.php:149
+#, php-format
+msgid "%1$s is now %2$s — Everything else remains the same. Why we rebranded"
 msgstr ""
 
-#: admin/partials/notices/review.php:181 admin/partials/notices/review.php:235
-msgid "Install"
+#: admin/partials/notices/rebrand-notice.php:150
+msgid "WooCategory"
+msgstr ""
+
+#: admin/partials/notices/rebrand-notice.php:156
+msgid "Read more about the rebranding"
+msgstr ""
+
+#: admin/partials/notices/rebrand-notice.php:165
+msgid "Dismiss this notice"
+msgstr ""
+
+#. translators: 1: plugin name, 2: WordPress.org reviews link.
+#: admin/partials/notices/review.php:83
+#, php-format
+msgid "We hope you had a wonderful experience using %1$s. Please take a moment to leave a review on %2$s. Your positive review will help us improve. Thank you! 😊"
+msgstr ""
+
+#: admin/partials/notices/review.php:86
+msgid "Ok, you deserve ★★★★★"
+msgstr ""
+
+#: admin/partials/notices/review.php:87
+msgid "Nope, maybe later"
+msgstr ""
+
+#: admin/partials/notices/review.php:88
+msgid "Never show again"
+msgstr ""
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:185
+#, php-format
+msgid "To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, Install the %s"
+msgstr ""
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:194
+#, php-format
+msgid "To Create <strong>Interactive Product Sliders</strong> in your Shop to <strong>Boost Sales</strong>, Activate the %s"
+msgstr ""
+
+#: admin/partials/notices/review.php:214
+#: admin/partials/notices/review.php:271
+msgid "See How It Works"
+msgstr ""
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:242
+#, php-format
+msgid "To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, Install the %s"
+msgstr ""
+
+#. translators: %s: plugin name link.
+#: admin/partials/notices/review.php:251
+#, php-format
+msgid "To <strong>Add Brands</strong> and <strong>Highlight the Brands of the Products</strong> you sell, Activate the %s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:35
@@ -395,8 +914,8 @@ msgstr ""
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:333
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:412
 #: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:43
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:127
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:190
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:126
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:189
 msgid "Show"
 msgstr ""
 
@@ -411,24 +930,19 @@ msgstr ""
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:334
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:413
 #: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:44
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:128
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:191
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:127
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:190
 msgid "Hide"
-msgstr ""
-
-#: admin/partials/section/metabox/class-woo-category-slider-display.php:60
-msgid "Category Content Position"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:61
 msgid "Select a position for the category content."
 msgstr ""
 
+#. translators: 1: start link and bold tag, 2: close tag, 3: start link and bold tag, 4: close tag.
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:64
 #, php-format
-msgid ""
-"To access amazing category %1$sContent Positions%2$s & Settings, %3$sUpgrade "
-"to Pro!%4$s"
+msgid "To access amazing category %1$sContent Positions%2$s & Settings, %3$sUpgrade to Pro!%4$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:74
@@ -471,10 +985,10 @@ msgstr ""
 msgid "Make it Card Style"
 msgstr ""
 
+#. translators: %1$s is opening anchor tag, %2$s is closing anchor tag.
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:125
 #, php-format
-msgid ""
-"Add a material feel to your design through customization. %1$sSee Demo%2$s"
+msgid "Add a material feel to your design through customization. %1$sSee Demo%2$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:134
@@ -538,14 +1052,14 @@ msgid "Set Box-Shadow for the items."
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:234
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:257
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:256
 #: admin/partials/wcsp-framework/fields/border/border.php:89
 #: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:88
 msgid "Outset"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:237
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:252
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:251
 #: admin/partials/wcsp-framework/fields/border/border.php:88
 #: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:87
 msgid "Inset"
@@ -553,8 +1067,8 @@ msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:240
 #: admin/partials/section/metabox/class-woo-category-slider-general.php:227
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:262
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:301
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:261
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:300
 #: admin/partials/wcsp-framework/fields/border/border.php:92
 #: admin/partials/wcsp-framework/fields/dimensions_advanced/dimensions_advanced.php:91
 #: admin/partials/wcsp-framework/fields/typography/typography.php:231
@@ -575,9 +1089,7 @@ msgid "Enable Equal Height"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:270
-msgid ""
-"Enable to adjust the height of all the category items to match the tallest "
-"one."
+msgid "Enable to adjust the height of all the category items to match the tallest one."
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:271
@@ -612,11 +1124,10 @@ msgstr ""
 msgid "Category Content"
 msgstr ""
 
+#. translators: 1: start link and bold tag, 2: close tag.
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:287
 #, php-format
-msgid ""
-"To access the %1$sCategory Icon library%2$s and %3$sCustom Text%4$s for your "
-"product category, %5$sUpgrade to Pro!%6$s"
+msgid "To access the %1$sCategory Icon library%2$s and %3$sCustom Text%4$s for your product category, %5$sUpgrade to Pro!%6$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:301
@@ -738,11 +1249,10 @@ msgstr ""
 msgid "Shop Now Button"
 msgstr ""
 
+#. translators: 1: start link and bold tag, 2: close tag.
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:465
 #, php-format
-msgid ""
-"To attract more potential customers with a customized %3$sShop Now%4$s "
-"button, %1$sUpgrade to Pro!%2$s"
+msgid "To attract more potential customers with a customized %3$sShop Now%4$s button, %1$sUpgrade to Pro!%2$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:476
@@ -755,6 +1265,10 @@ msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:486
 msgid "Type shop now button label."
+msgstr ""
+
+#: admin/partials/section/metabox/class-woo-category-slider-display.php:487
+msgid "Shop Now"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:493
@@ -813,15 +1327,14 @@ msgstr ""
 msgid "Typography"
 msgstr ""
 
+#. translators: 1: start link and bold tag, 2: close tag.
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:566
 #, php-format
-msgid ""
-"Want to customize everything (%3$stypography, color, and margin%4$s) easily? "
-"%1$sUpgrade to Pro!%2$s"
+msgid "Want to customize everything (%3$stypography, color, and margin%4$s) easily? %1$sUpgrade to Pro!%2$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:571
-msgid " P.S. Note: The color and margin options work in the lite version."
+msgid "P.S. Note: The color and margin options work in the lite version."
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-display.php:576
@@ -985,11 +1498,10 @@ msgstr ""
 msgid "Select category(s). Leave it empty to show all level of categories"
 msgstr ""
 
+#. translators: 1: start bold tag, 2: close bold tag, 3: start link and bold tag, 4: close link and bold tag.
 #: admin/partials/section/metabox/class-woo-category-slider-general.php:104
 #, php-format
-msgid ""
-"To display %5$sParent with Child%6$s%1$s, Grand Child, Great-grand "
-"Child%2$s, %3$sUpgrade to Pro!%4$s"
+msgid "To display %5$sParent with Child%6$s%1$s, Grand Child, Great-grand Child%2$s, %3$sUpgrade to Pro!%4$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-general.php:119
@@ -1062,10 +1574,6 @@ msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-general.php:185
 msgid "Select Category(s)"
-msgstr ""
-
-#: admin/partials/section/metabox/class-woo-category-slider-general.php:197
-msgid "Hide Empty Categories"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-general.php:198
@@ -1177,9 +1685,7 @@ msgid "AutoPlay Delay Time"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:86
-msgid ""
-"Set autoplay delay or interval time. The amount of time to delay between "
-"automatically cycling a category item. e.g. 1000 milliseconds(ms) = 1 second."
+msgid "Set autoplay delay or interval time. The amount of time to delay between automatically cycling a category item. e.g. 1000 milliseconds(ms) = 1 second."
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:87
@@ -1193,7 +1699,7 @@ msgid "Scroll Speed"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:103
-msgid "Set pagination speed in millisecond."
+msgid "Set carousel scrolling speed in millisecond."
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:104
@@ -1253,11 +1759,10 @@ msgstr ""
 msgid "Navigation"
 msgstr ""
 
+#. translators: 1: start link and bold tag, 2: close tag.
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:191
 #, php-format
-msgid ""
-"Want even more fine-tuned control over your %3$sCategory Slider%4$s "
-"navigation display? %1$sUpgrade to Pro!%2$s"
+msgid "Want even more fine-tuned control over your %3$sCategory Slider%4$s navigation display? %1$sUpgrade to Pro!%2$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:208
@@ -1277,6 +1782,7 @@ msgstr ""
 msgid "Select navigation position."
 msgstr ""
 
+#. translators: %1$s: Help text starting tag, %2$s: starting of anchor tag, %3$s: ending of anchor tag.
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:235
 #, php-format
 msgid "%1$sThis is a %2$sPro Feature!%3$s"
@@ -1319,11 +1825,8 @@ msgid "Vertical Center"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:263
-msgid "Show On Hover"
-msgstr ""
-
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:264
-msgid "Card Style"
+msgid "Show On Hover"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:264
@@ -1380,6 +1883,8 @@ msgid "Color"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:364
+#: admin/partials/wcsp-framework/fields/border/border.php:151
+#: admin/partials/wcsp-framework/fields/box_shadow/box_shadow.php:128
 msgid "Hover Color"
 msgstr ""
 
@@ -1388,11 +1893,10 @@ msgstr ""
 msgid "Pagination"
 msgstr ""
 
+#. translators: 1: start link and bold tag, 2: close tag.
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:393
 #, php-format
-msgid ""
-"Want even more fine-tuned control over your %3$sCategory Slider%4$s "
-"pagination display? %1$sUpgrade to Pro!%2$s"
+msgid "Want even more fine-tuned control over your %3$sCategory Slider%4$s pagination display? %1$sUpgrade to Pro!%2$s"
 msgstr ""
 
 #: admin/partials/section/metabox/class-woo-category-slider-slider.php:410
@@ -1507,130 +2011,127 @@ msgstr ""
 msgid "Load 2x Resolution Image in Retina Display"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:105
-msgid ""
-"You should upload 2x sized images to show in retina display.\n"
-"\t\t\t\t\t\t"
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:104
+msgid "You should upload 2x sized images to show in retina display."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:109
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:108
 msgid "ENABLED"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:110
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:109
 msgid "DISABLED"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:125
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:124
 msgid "Custom Thumbnail"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:126
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:125
 msgid "A placeholder image for those category(s) which  has no thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:144
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:143
 msgid "Shape"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:145
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:144
 msgid "Choose a shape for thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:148
+#. translators: 1: start link and bold tag, 2: close tag.
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:147
 #, php-format
-msgid ""
-"To unleash your creativity with flexible Category %3$sThumbnail styling%4$s "
-"options, %1$sUpgrade to Pro!%2$s"
+msgid "To unleash your creativity with flexible Category %3$sThumbnail styling%4$s options, %1$sUpgrade to Pro!%2$s"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:157
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:156
 msgid "Square"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:161
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:160
 msgid "Rounded"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:166
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:165
 msgid "Circle"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:171
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:170
 msgid "Custom"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:188
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:187
 msgid "Border"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:189
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:188
 msgid "Set border for the category thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:204
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:203
 msgid "Border Width"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:205
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:224
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:204
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:223
 msgid "Set border for thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:223
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:222
 msgid "Border Style"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:246
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:245
 msgid "BoxShadow"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:247
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:246
 msgid "Set box-shadow for thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:276
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:275
 msgid "Margin"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:277
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:276
 msgid "Set margin for thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:298
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:297
 msgid "Zoom"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:299
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:298
 msgid "Set a zoom effect for thumbnail."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:302
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:301
 msgid "Zoom In (Pro)"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:303
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:302
 msgid "Zoom Out (Pro)"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:318
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:317
 msgid "Image Mode"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:319
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:318
 msgid "Set a mode for category thumbnail or image."
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:321
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:320
 #: admin/partials/wcsp-framework/fields/typography/typography.php:214
 msgid "Normal"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:323
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:322
 msgid "Grayscale"
 msgstr ""
 
-#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:327
+#: admin/partials/section/metabox/class-woo-category-slider-thumbnail.php:326
 msgid "Custom Color"
 msgstr ""
 
@@ -1639,9 +2140,7 @@ msgid "Clean-up Data on Deletion"
 msgstr ""
 
 #: admin/partials/section/settings/class-woo-category-slider-advanced.php:42
-msgid ""
-"Check this box if you would like WooCategory to completely remove all of its "
-"data when the plugin is deleted."
+msgid "Check this box if you would like Reno Product Category to completely remove all of its data when the plugin is deleted."
 msgstr ""
 
 #: admin/partials/section/settings/class-woo-category-slider-advanced.php:47
@@ -1673,12 +2172,19 @@ msgid "Swiper JS"
 msgstr ""
 
 #: admin/partials/section/settings/class-woo-category-slider-style.php:36
+msgid "Additional CSS & JS"
+msgstr ""
+
 #: admin/partials/section/settings/class-woo-category-slider-style.php:42
 msgid "Custom CSS"
 msgstr ""
 
+#: admin/partials/section/settings/class-woo-category-slider-style.php:52
+msgid "Custom JS"
+msgstr ""
+
 #: admin/partials/wcsp-framework/classes/metabox.class.php:339
-#: admin/partials/wcsp-framework/classes/options.class.php:782
+#: admin/partials/wcsp-framework/classes/options.class.php:859
 msgid "No option provided by developer."
 msgstr ""
 
@@ -1691,81 +2197,89 @@ msgid "Restore"
 msgstr ""
 
 #: admin/partials/wcsp-framework/classes/metabox.class.php:360
-msgid "update post for restore "
+msgid "update post for restore"
 msgstr ""
 
 #: admin/partials/wcsp-framework/classes/metabox.class.php:360
 msgid "Cancel"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:350
-#: admin/partials/wcsp-framework/functions/actions.php:72
-#: admin/partials/wcsp-framework/functions/actions.php:97
-msgid "Error while saving."
+#: admin/partials/wcsp-framework/classes/options.class.php:330
+msgid "Error while saving the changes."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:412
-msgid "Success. Imported backup options."
+#: admin/partials/wcsp-framework/classes/options.class.php:499
+#: admin/partials/wcsp-framework/classes/options.class.php:510
+msgid "Default settings restored."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:422
-msgid "Default options restored."
-msgstr ""
-
-#: admin/partials/wcsp-framework/classes/options.class.php:435
-msgid "Default options restored for only this section."
-msgstr ""
-
-#: admin/partials/wcsp-framework/classes/options.class.php:490
+#: admin/partials/wcsp-framework/classes/options.class.php:559
 msgid "Settings saved."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:689
+#: admin/partials/wcsp-framework/classes/options.class.php:766
 msgid "Save Settings"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:689
+#: admin/partials/wcsp-framework/classes/options.class.php:766
 msgid "Saving..."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:690
+#: admin/partials/wcsp-framework/classes/options.class.php:767
 msgid "Reset Tab"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:690
+#: admin/partials/wcsp-framework/classes/options.class.php:767
 msgid "Are you sure to reset all the settings of this tab?"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:691
+#: admin/partials/wcsp-framework/classes/options.class.php:768
 msgid "Reset All"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/options.class.php:691
+#: admin/partials/wcsp-framework/classes/options.class.php:768
 msgid "Are you sure to reset all options?"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/setup.class.php:385
+#: admin/partials/wcsp-framework/classes/setup.class.php:374
 msgid "Are you sure?"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/setup.class.php:386
+#: admin/partials/wcsp-framework/classes/setup.class.php:375
 msgid "Restoring options."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/setup.class.php:387
+#: admin/partials/wcsp-framework/classes/setup.class.php:376
 msgid "Importing options."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/setup.class.php:434
+#: admin/partials/wcsp-framework/classes/setup.class.php:377
+msgid "No carousel selected."
+msgstr ""
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:378
+msgid "Exported successfully!"
+msgstr ""
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:379
+msgid "Imported successfully!"
+msgstr ""
+
+#: admin/partials/wcsp-framework/classes/setup.class.php:380
+msgid "No exported json file chosen."
+msgstr ""
+
+#. translators: %s: field content
+#: admin/partials/wcsp-framework/classes/setup.class.php:427
 #, php-format
 msgid "Ooops! This field type (%s) can not be used here, yet."
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/setup.class.php:484
+#: admin/partials/wcsp-framework/classes/setup.class.php:477
 msgid "This field class is not available!"
 msgstr ""
 
-#: admin/partials/wcsp-framework/classes/setup.class.php:487
+#: admin/partials/wcsp-framework/classes/setup.class.php:480
 msgid "This type is not found!"
 msgstr ""
 
@@ -1843,14 +2357,17 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: admin/partials/wcsp-framework/fields/button_set/button_set.php:68
-#: admin/partials/wcsp-framework/fields/image_select/image_select.php:74
-msgid "PRO"
+#: admin/partials/wcsp-framework/fields/box_shadow/box_shadow.php:56
+msgid "X offset"
 msgstr ""
 
-#: admin/partials/wcsp-framework/fields/checkbox/checkbox.php:74
+#: admin/partials/wcsp-framework/fields/box_shadow/box_shadow.php:57
+msgid "Y offset"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/checkbox/checkbox.php:73
 #: admin/partials/wcsp-framework/fields/checkboxf/checkboxf.php:74
-#: admin/partials/wcsp-framework/fields/radio/radio.php:73
+#: admin/partials/wcsp-framework/fields/radio/radio.php:70
 #: admin/partials/wcsp-framework/fields/radiof/radiof.php:74
 #: admin/partials/wcsp-framework/fields/select/select.php:103
 #: admin/partials/wcsp-framework/fields/selectf/selectf.php:91
@@ -1877,6 +2394,30 @@ msgstr ""
 msgid "Mobile"
 msgstr ""
 
+#: admin/partials/wcsp-framework/fields/custom_group/custom_group.php:79
+msgid "Parent Category"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Check out our documentation and more information about what you can do with the Reno Product Category Pro."
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Browse Docs"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Need Help or Missing a Feature?"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Feel free to get help from our friendly support team or request a new feature if needed. We appreciate your suggestions to make the plugin better."
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/heading/heading.php:51
+msgid "Request a Feature"
+msgstr ""
+
 #: admin/partials/wcsp-framework/fields/image_sizes/image_sizes.php:83
 msgid "Original uploaded image"
 msgstr ""
@@ -1893,20 +2434,63 @@ msgstr ""
 msgid "The pagination will work in the frontend well."
 msgstr ""
 
+#. translators: 1: start link tag, 2: close link tag.
 #: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:61
 #, php-format
-msgid ""
-"To display your product category view, add the following shortcode into your "
-"post, custom post types, page, widget or block editor. If adding the "
-"category view to your theme files, additionally include the surrounding PHP "
-"code, %1$ssee how%2$s."
+msgid "To display your product category view, add the following shortcode into your post, custom post types, page, widget or block editor. If adding the category view to your theme files, additionally include the surrounding PHP code, %1$ssee how%2$s."
 msgstr ""
 
-#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:77
+#. translators: 1: start span tag, 2: close tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:75
 #, php-format
-msgid ""
-"WooCategory has seamless integration with Gutenberg, Classic Editor, "
-"%1$sElementor%2$s, Divi, Bricks, Beaver, Oxygen, WPBakery Builder, etc."
+msgid "Unlock Full Potential with %1$sPRO%2$s"
+msgstr ""
+
+#. translators: 1: start bold tag, 2: close tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:82
+msgid "Enhance the shopping experience with Stunning Product Category Displays!"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:88
+msgid "11+ Category Layouts"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:89
+msgid "A Lot of Templates & Styles"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:90
+msgid "Multi-level (up to 4) Categories"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:91
+msgid "Highlight Special Categories"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:92
+msgid "Random Order & Item Counter"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:93
+msgid "Show Childs Independently"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:94
+msgid "Auto Hide Empty Categories"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:95
+msgid "130+ Customizations and More"
+msgstr ""
+
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:100
+msgid "Upgrade to Pro Now"
+msgstr ""
+
+#. translators: 1: start strong tag, 2: close tag.
+#: admin/partials/wcsp-framework/fields/shortcode/shortcode.php:112
+#, php-format
+msgid "Reno Product Category has seamless integration with Gutenberg, Classic Editor, %1$sElementor%2$s, Divi, Bricks, Beaver, Oxygen, WPBakery Builder, etc."
 msgstr ""
 
 #: admin/partials/wcsp-framework/fields/switcher/switcher.php:46
@@ -2044,48 +2628,67 @@ msgstr ""
 msgid "No data provided by developer"
 msgstr ""
 
-#: admin/partials/wcsp-framework/functions/actions.php:123
+#: admin/partials/wcsp-framework/functions/actions.php:72
+msgid "Error while saving."
+msgstr ""
+
+#: admin/partials/wcsp-framework/functions/actions.php:97
 msgid "Add Icon"
 msgstr ""
 
-#: admin/partials/wcsp-framework/functions/actions.php:127
+#: admin/partials/wcsp-framework/functions/actions.php:101
 msgid "Search a Icon..."
 msgstr ""
 
 #: admin/partials/wcsp-framework/functions/validate.php:28
-#: admin/partials/wcsp-framework/functions/validate.php:98
+#: admin/partials/wcsp-framework/functions/validate.php:94
 msgid "Please write a valid email address!"
 msgstr ""
 
-#: admin/partials/wcsp-framework/functions/validate.php:44
-#: admin/partials/wcsp-framework/functions/validate.php:121
+#: admin/partials/wcsp-framework/functions/validate.php:43
+#: admin/partials/wcsp-framework/functions/validate.php:116
 msgid "Please write a numeric data!"
 msgstr ""
 
-#: admin/partials/wcsp-framework/functions/validate.php:61
-#: admin/partials/wcsp-framework/functions/validate.php:143
+#: admin/partials/wcsp-framework/functions/validate.php:59
+#: admin/partials/wcsp-framework/functions/validate.php:137
 msgid "Error! This field is required!"
 msgstr ""
 
-#: admin/partials/wcsp-framework/functions/validate.php:78
-#: admin/partials/wcsp-framework/functions/validate.php:165
+#: admin/partials/wcsp-framework/functions/validate.php:75
+#: admin/partials/wcsp-framework/functions/validate.php:158
 msgid "Please write a valid url!"
 msgstr ""
 
-#: admin/preview/class-woo-category-slider-preview.php:61
+#. translators: 1: start div tag, 2: start link and bold tag, 3: close bold and link tag.
+#: admin/preview/class-woo-category-slider-preview.php:69
 #, php-format
-msgid ""
-"%1$sThis feature is only available to pro users. To access it, %2$sUpgrade "
-"to Pro!%3$s"
+msgid "%1$sThis feature is only available to pro users. To access it, %2$sUpgrade to Pro!%3$s"
 msgstr ""
 
-#: includes/class-woo-category-slider-import-export.php:75
-#: includes/class-woo-category-slider-import-export.php:166
+#: includes/class-woo-category-slider-import-export.php:78
+#: includes/class-woo-category-slider-import-export.php:183
 msgid "Error: Invalid nonce verification!"
 msgstr ""
 
-#: includes/class-woo-category-slider-import-export.php:178
+#: includes/class-woo-category-slider-import-export.php:86
+msgid "You do not have permission to export."
+msgstr ""
+
+#: includes/class-woo-category-slider-import-export.php:191
+msgid "You do not have permission to import."
+msgstr ""
+
+#: includes/class-woo-category-slider-import-export.php:198
 msgid "Nothing to import."
+msgstr ""
+
+#: includes/class-woo-category-slider-import-export.php:213
+msgid "Invalid JSON data."
+msgstr ""
+
+#: includes/class-woo-category-slider-import-export.php:223
+msgid "Invalid shortcode data structure."
 msgstr ""
 
 #: includes/class-woo-category-slider-post-types.php:76
@@ -2095,6 +2698,10 @@ msgstr ""
 
 #: includes/class-woo-category-slider-post-types.php:77
 msgid "Category View"
+msgstr ""
+
+#: includes/class-woo-category-slider-post-types.php:78
+msgid "Product Category"
 msgstr ""
 
 #: includes/class-woo-category-slider-post-types.php:80
@@ -2135,25 +2742,47 @@ msgid "Parent Category View"
 msgstr ""
 
 #: includes/class-woo-category-slider-widget.php:28
-msgid "Display WooCategory."
+msgid "Display Reno Product Category."
 msgstr ""
 
-#: includes/class-woo-category-slider-widget.php:72
+#: includes/class-woo-category-slider-widget.php:74
 msgid "Title:"
 msgstr ""
 
-#: includes/class-woo-category-slider-widget.php:75
+#: includes/class-woo-category-slider-widget.php:77
 msgid "Shortcode:"
 msgstr ""
 
-#: includes/class-woo-category-slider-widget.php:91
+#: includes/class-woo-category-slider-widget.php:93
 msgid "You did not generate any slider yet."
 msgstr ""
 
-#: includes/class-woo-category-slider-widget.php:92
-msgid "to generate a new slider now."
+#. translators: %s: "click here" link to create a slider.
+#: includes/class-woo-category-slider-widget.php:96
+#, php-format
+msgid "%s to generate a new slider now."
 msgstr ""
 
-#: includes/class-woo-category-slider-widget.php:93
+#: includes/class-woo-category-slider-widget.php:97
 msgid "click here"
+msgstr ""
+
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/shortcode/dynamicShortcode.js:13
+msgid "-- Select a shortcode --"
+msgstr ""
+
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/index.js:30
+msgid "Use Reno Product Category to insert a shortcode in your page."
+msgstr ""
+
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/index.js:167
+msgid "No shortcode found. "
+msgstr ""
+
+#: admin/GutenbergBlock/build/index.js:1
+#: admin/GutenbergBlock/src/index.js:169
+msgid "Create a shortcode now!"
 msgstr ""

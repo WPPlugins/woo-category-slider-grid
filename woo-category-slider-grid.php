@@ -1,15 +1,15 @@
 <?php
 /**
- * WooCategory
+ * Reno Product Category
  *
  * @link              https://shapedplugin.com/
  * @since             1.0.0
  * @package           Woo_Category_Slider
  *
- * Plugin Name:       WooCategory
- * Plugin URI:        https://shapedplugin.com/woocategory/?ref=115
- * Description:       WooCategory helps you display WooCommerce Categories aesthetically in a nice Slider, Grid, Hierarchy Grid, or Inline layouts. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
- * Version:           1.6.1
+ * Plugin Name:       Reno Product Category (formerly WooCategory)
+ * Plugin URI:        https://shapedplugin.com/reno-product-category/?ref=115
+ * Description:       Reno Product Category helps you display WooCommerce Categories aesthetically in a Slider, Grid, Hierarchy Grid, or Inline layouts. You can manage and show your product categories with thumbnail, child category (beside), description, shop now button with an easy to use shortcode generator interface with many handy options.
+ * Version:           1.7.5
  * Author:            ShapedPlugin LLC
  * Author URI:        https://shapedplugin.com/
  * License:           GPL-2.0+
@@ -17,10 +17,10 @@
  * Text Domain:       woo-category-slider-grid
  * Domain Path:       /languages
  * Requires Plugins: woocommerce
- * Requires at least: 5.0
+ * Requires at least: 5.3
  * Requires PHP: 7.0
  * WC requires at least: 4.5
- * WC tested up to: 9.9.5
+ * WC tested up to: 11.3
  */
 
 // If this file is called directly, abort.
@@ -65,7 +65,7 @@ class Woo_Category_Slider {
 	 * @access   protected
 	 * @var      string    $version    The current version of the plugin.
 	 */
-	protected $version = '1.6.1';
+	protected $version = '1.7.5';
 
 	/**
 	 * Holds class object
@@ -101,6 +101,7 @@ class Woo_Category_Slider {
 	 */
 	public function setup() {
 		$this->define_constants();
+		$this->set_locale();
 		$this->load_dependencies();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
@@ -121,12 +122,22 @@ class Woo_Category_Slider {
 	}
 
 	/**
+	 * Register the bundled languages directory for the plugin text domain.
+	 *
+	 * Only the path is registered here; WordPress loads the translations just in time.
+	 *
+	 * @return void
+	 */
+	private function set_locale() {
+		load_plugin_textdomain( 'woo-category-slider-grid', false, dirname( SP_WCS_BASENAME ) . '/languages' );
+	}
+
+	/**
 	 * Load the required dependencies for this plugin.
 	 *
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Woo_Category_Slider_Loader. Orchestrates the hooks of the plugin.
-	 * - Woo_Category_Slider_i18n. Defines internationalization functionality.
 	 * - Woo_Category_Slider_Admin. Defines all hooks for the admin area.
 	 * - Woo_Category_Slider_Public. Defines all hooks for the public side of the site.
 	 *
@@ -167,7 +178,7 @@ class Woo_Category_Slider {
 		require_once SP_WCS_INCLUDES . '/class-woo-category-slider-import-export.php';
 		require_once SP_WCS_PATH . 'admin/partials/wcsp-framework/classes/setup.class.php';
 		require_once SP_WCS_PATH . 'admin/partials/notices/review.php';
-		require_once SP_WCS_PATH . 'admin/partials/notices/offer-banner.php';
+		require_once SP_WCS_PATH . 'admin/partials/notices/rebrand-notice.php';
 		require_once SP_WCS_PATH . 'admin/preview/class-woo-category-slider-preview.php';
 
 		$this->loader = new Woo_Category_Slider_Loader();
@@ -208,7 +219,6 @@ class Woo_Category_Slider {
 			$this->loader->add_action( 'admin_notices', $plugin_admin, 'admin_notice' );
 		}
 		$this->loader->add_action( 'wp_ajax_dismiss_woo_notice', $plugin_admin, 'dismiss_woo_notice' );
-		$this->loader->add_action( 'before_woocommerce_init', $plugin_admin, 'declare_compatibility_with_woo_hpos_feature' );
 
 		if ( version_compare( $GLOBALS['wp_version'], '5.3', '>=' ) ) {
 			// Gutenberg block.
@@ -290,7 +300,7 @@ if ( ! function_exists( 'woocatslider' ) ) {
 	 * @return void
 	 */
 	function woocatslider( $post_id ) {
-		echo do_shortcode( '[woocatslider id="' . $post_id . '"]' );
+		echo do_shortcode( '[woocatslider id="' . absint( $post_id ) . '"]' );
 	}
 }
 
@@ -308,7 +318,41 @@ function run_woo_category_slider() {
 
 	$plugin = Woo_Category_Slider::init();
 	$plugin->run();
+
+	if ( is_admin() ) {
+		/**
+		 * Shared ShapedPlugin BFCM notice. Only one notice renders even when
+		 * several ShapedPlugin free plugins are active.
+		 */
+		require_once SP_WCS_PATH . 'admin/partials/notices/shapedplugin-bfcm-notice.php';
+
+		ShapedPlugin_BFCM_Notice_2026::register(
+			array(
+				'slug'       => 'woo-category-slider-grid',
+				'name'       => 'Reno Product Category Pro',
+				'image'      => SP_WCS_URL . 'admin/img/offer-banner/bfcm-notice-2026.webp',
+				'link'       => 'https://shapedplugin.com/reno-product-category/?utm_source=dashboard&utm_medium=rpc_dealbutton&utm_campaign=bfcm26#pricing',
+				'post_types' => array( 'sp_wcslider' ),
+			)
+		);
+	}
 }
+
+/*
+ * Declared before the Pro-active gate below, and deliberately so: WooCommerce
+ * reads these declarations during its own boot, and an active plugin that
+ * declares nothing is listed as incompatible on the HPOS screen. The old
+ * registration lived in the loader -> Woo_Category_Slider_Admin, neither of
+ * which loads while this plugin stands down next to Pro.
+ */
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 if ( ! ( is_plugin_active( 'woo-category-slider-pro/woo-category-slider-pro.php' ) || is_plugin_active_for_network( 'woo-category-slider-pro/woo-category-slider-pro.php' ) ) ) {

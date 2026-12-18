@@ -12,6 +12,10 @@
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	die; // Cannot access directly.
+}
+
 /**
  * Woo_Category_Slider_Admin class
  */
@@ -98,7 +102,7 @@ class Woo_Category_Slider_Admin {
 		$post_id    = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : absint( $_POST['post'] );
 		$capability = apply_filters( 'sp_wcslider_ui_permission', 'manage_options' );
 		$show_ui    = current_user_can( $capability ) ? true : false;
-		if ( ! $show_ui && get_post_type( $post_id ) !== 'sp_wcslider' ) {
+		if ( ! $show_ui || 'sp_wcslider' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_die( esc_html__( 'No shortcode to duplicate has been supplied!', 'woo-category-slider-grid' ) );
 		}
 
@@ -156,7 +160,10 @@ class Woo_Category_Slider_Admin {
 			// Duplicate all post meta.
 			foreach ( $post_meta_infos as $key => $values ) {
 				foreach ( $values as $value ) {
-					$value = wp_slash( maybe_unserialize( $value ) ); // Unserialize data to avoid conflicts.
+					if ( is_serialized( $value ) ) {
+						$value = unserialize( $value, array( 'allowed_classes' => false ) ); // phpcs:ignore -- no classes allowed.
+					}
+					$value = wp_slash( $value );
 					add_post_meta( $new_post_id, $key, $value );
 				}
 			}
@@ -166,7 +173,8 @@ class Woo_Category_Slider_Admin {
 			wp_safe_redirect( admin_url( 'edit.php?post_type=' . $post->post_type ) );
 			exit;
 		} else {
-			wp_die( esc_html__( 'Shortcode creation failed, could not find original post: ', 'woo-category-slider-grid' ) . esc_html( $post_id ) );
+			/* translators: %s: original slider post ID. */
+			wp_die( esc_html( sprintf( __( 'Shortcode creation failed, could not find original post: %s', 'woo-category-slider-grid' ), $post_id ) ) );
 		}
 	}
 
@@ -181,7 +189,7 @@ class Woo_Category_Slider_Admin {
 		$capability = apply_filters( 'sp_wcslider_ui_permission', 'manage_options' );
 		$show_ui    = current_user_can( $capability ) ? true : false;
 		if ( $show_ui && 'sp_wcslider' === $post->post_type ) {
-			$actions['duplicate'] = '<a href="' . wp_nonce_url( 'admin.php?action=wcs_shortcode_duplicate&post=' . $post->ID, basename( __FILE__ ), 'sp_wcs_duplicate_nonce' ) . '" rel="permalink">' . __( 'Duplicate', 'woo-category-slider-grid' ) . '</a>';
+			$actions['duplicate'] = '<a href="' . wp_nonce_url( 'admin.php?action=wcs_shortcode_duplicate&post=' . $post->ID, basename( __FILE__ ), 'sp_wcs_duplicate_nonce' ) . '" rel="permalink">' . esc_html__( 'Duplicate', 'woo-category-slider-grid' ) . '</a>';
 		}
 		return $actions;
 	}
@@ -224,10 +232,10 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function add_shortcode_column() {
 		$new_columns['cb']        = '<input type="checkbox" />';
-		$new_columns['title']     = __( 'Title', 'woo-category-slider-grid' );
-		$new_columns['shortcode'] = __( 'Shortcode', 'woo-category-slider-grid' );
+		$new_columns['title']     = esc_html__( 'Title', 'woo-category-slider-grid' );
+		$new_columns['shortcode'] = esc_html__( 'Shortcode', 'woo-category-slider-grid' );
 		$new_columns['']          = '';
-		$new_columns['date']      = __( 'Date', 'woo-category-slider-grid' );
+		$new_columns['date']      = esc_html__( 'Date', 'woo-category-slider-grid' );
 
 		return $new_columns;
 	}
@@ -241,7 +249,7 @@ class Woo_Category_Slider_Admin {
 	public function add_shortcode_form( $column, $post_id ) {
 		switch ( $column ) {
 			case 'shortcode':
-				echo '<div class="wcsp-after-copy-text"><i class="fa fa-check-circle"></i>  ' . esc_html__( 'Shortcode  Copied to Clipboard!', 'woo-category-slider-grid' ) . ' </div><input style="width: 230px;padding: 6pwidth: 230px;padding: 6px;;cursor:pointer;" type="text" onClick="this.select();" readonly="readonly" value="[woocatslider id=&quot;' . esc_attr( $post_id ) . '&quot;]"/>';
+				echo '<div class="wcsp-after-copy-text"><i class="fa fa-check-circle"></i>  ' . esc_html__( 'Shortcode Copied to Clipboard!', 'woo-category-slider-grid' ) . ' </div><input style="width: 230px;padding: 6pwidth: 230px;padding: 6px;;cursor:pointer;" type="text" onClick="this.select();" readonly="readonly" value="[renocatslider id=&quot;' . esc_attr( $post_id ) . '&quot;]"/>';
 				break;
 			default:
 				break;
@@ -261,11 +269,11 @@ class Woo_Category_Slider_Admin {
 
 		if ( SP_WCS_BASENAME === $file ) {
 
-			$ui_links = sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_wcslider' ), __( 'Add New', 'woo-category-slider-grid' ) );
+			$ui_links = sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_wcslider' ), esc_html__( 'Add New', 'woo-category-slider-grid' ) );
 
 			array_unshift( $links, $ui_links );
 
-			$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Pro!</a>', 'https://shapedplugin.com/woocategory/?ref=115#pricing' );
+			$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">%2$s</a>', 'https://shapedplugin.com/reno-product-category/?ref=115#pricing', esc_html__( 'Go Pro!', 'woo-category-slider-grid' ) );
 		}
 
 		return $links;
@@ -291,7 +299,7 @@ class Woo_Category_Slider_Admin {
 	public function plugin_row_meta( $plugin_meta, $plugin_file ) {
 		if ( SP_WCS_BASENAME === $plugin_file ) {
 			$row_meta = array(
-				'live_demo' => '<a href="https://demo.shapedplugin.com/woocategory/" aria-label="' . esc_attr( __( 'Live Demo', 'woo-category-slider-grid' ) ) . '" target="_blank">' . __( 'Live Demo', 'woo-category-slider-grid' ) . '</a>',
+				'live_demo' => '<a href="https://demo.shapedplugin.com/woocategory/" aria-label="' . esc_attr( __( 'Live Demo', 'woo-category-slider-grid' ) ) . '" target="_blank">' . esc_html__( 'Live Demo', 'woo-category-slider-grid' ) . '</a>',
 			);
 
 			$plugin_meta = array_merge( $plugin_meta, $row_meta );
@@ -326,11 +334,21 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function admin_footer( $text ) {
 		$screen = get_current_screen();
+
+		if ( ! $screen ) {
+			return $text;
+		}
+
+		// The Get Started page ships its own footer with a "Rate us!" link, so keep this one empty there.
+		if ( $this->is_help_page() ) {
+			return '';
+		}
+
 		if ( 'sp_wcslider' === $screen->post_type ) {
-			$url  = 'https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/?filter=5#new-post';
+			$url  = 'https://wordpress.org/support/plugin/woo-category-slider-grid/reviews/';
 			$text = sprintf(
 				/* translators: 1: start strong tag, 2: close strong tag, 3: start link tag, 4: close link tag. */
-				__( 'Enjoying %1$sWooCategory?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊', 'woo-category-slider-grid' ),
+				esc_html__( 'Enjoying %1$sReno Product Category?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊', 'woo-category-slider-grid' ),
 				'<strong>',
 				'</strong>',
 				'<span class="spwoocs-footer-text-star">★★★★★</span> <a href="' . esc_url( $url ) . '" target="_blank">',
@@ -348,11 +366,32 @@ class Woo_Category_Slider_Admin {
 	 */
 	public function admin_footer_version( $text ) {
 		$screen = get_current_screen();
+
+		if ( ! $screen ) {
+			return $text;
+		}
+
+		// The Get Started page shows the version in its own header badge.
+		if ( $this->is_help_page() ) {
+			return '';
+		}
+
 		if ( 'sp_wcslider' === $screen->post_type ) {
-			$text = 'WooCategory ' . SP_WCS_VERSION;
+			$text = 'Reno Product Category ' . SP_WCS_VERSION;
 		}
 
 		return $text;
+	}
+
+	/**
+	 * Whether the current request is the plugin's Get Started (help) page.
+	 *
+	 * @return boolean
+	 */
+	private function is_help_page() {
+		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		return 'wcsp_help' === $page;
 	}
 
 	/**
@@ -365,14 +404,22 @@ class Woo_Category_Slider_Admin {
 	public function admin_notice() {
 		if ( current_user_can( 'install_plugins' ) ) {
 
-			$action = empty( $_GET['sp-wcsp-woo'] ) ? '' : \sanitize_text_field( wp_unslash( $_GET['sp-wcsp-woo'] ) );
+			$action = empty( $_GET['sp-wcsp-woo'] ) ? '' : \sanitize_text_field( wp_unslash( $_GET['sp-wcsp-woo'] ) ); // phpcs:ignore 
 			$plugin = 'woocommerce/woocommerce.php';
 			require_once SP_WCS_PATH . 'admin/helper/class-woo-category-slider-woo.php';
 			$woo_install = new SP_WCS_WOO();
 
 			if ( 'install' === $action ) {
+				check_admin_referer( 'sp-wcsp-woo-install' );
+				if ( ! current_user_can( 'activate_plugins' ) ) {
+					wp_die( esc_html__( 'Sorry, you are not allowed to activate plugins.', 'woo-category-slider-grid' ) );
+				}
 				$woo_install->install_plugin( 'https://downloads.wordpress.org/plugin/woocommerce.zip' );
 			} elseif ( 'activate' === $action ) {
+				check_admin_referer( 'sp-wcsp-woo-activate' );
+				if ( ! current_user_can( 'activate_plugins' ) ) {
+					wp_die( esc_html__( 'Sorry, you are not allowed to activate plugins.', 'woo-category-slider-grid' ) );
+				}
 				$woo_install->activate_woo_plugin( $plugin );
 			}
 
@@ -398,26 +445,18 @@ class Woo_Category_Slider_Admin {
 	 * @return void
 	 */
 	public function woo_notice_message( $type ) {
-		// Get the actual link.
-		$scheme = ( ! empty( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) ||
-			( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $_SERVER['HTTP_X_FORWARDED_PROTO'] )
-			? 'https' : 'http';
+		$woo_action_url = wp_nonce_url( add_query_arg( 'sp-wcsp-woo', $type ), 'sp-wcsp-woo-' . $type );
 
-		// Sanitize host and request URI.
-		$host        = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-
-		// Validate URL.
-		if ( ! empty( $host ) && ! empty( $request_uri ) ) {
-			$actual_link = esc_url( "{$scheme}://{$host}{$request_uri}" );
+		echo '<div class="updated notice is-dismissible notice-sp-wcsp-woo" data-nonce="' . esc_attr( wp_create_nonce( 'dismiss-wcsp-woo-notice' ) ) . '"><p>';
+		$woo_link = '<a href="' . esc_url( $woo_action_url ) . '">WooCommerce</a>';
+		if ( 'activate' === $type ) {
+			/* translators: 1: WooCommerce link, 2: plugin name. */
+			$message = __( 'Please activate %1$s plugin to make the %2$s work.', 'woo-category-slider-grid' );
 		} else {
-			$actual_link = '';
+			/* translators: 1: WooCommerce link, 2: plugin name. */
+			$message = __( 'Please install %1$s plugin to make the %2$s work.', 'woo-category-slider-grid' );
 		}
-
-		$sign = empty( $_GET ) ? '?' : '&';
-
-		echo '<div class="updated notice is-dismissible notice-sp-wcsp-woo" data-nonce="' . wp_create_nonce( 'dismiss-wcsp-woo-notice' ) . '"><p>';
-		echo wp_kses_post( 'Please ' . $type . ' <a href="' . esc_url( $actual_link . $sign . 'sp-wcsp-woo=' . $type ) . '">WooCommerce</a> plugin to make the <b>WooCategory</b> work.', 'woo-category-slider-grid' );
+		echo wp_kses_post( sprintf( $message, $woo_link, '<b>Reno Product Category</b>' ) );
 		echo '</p></div>';
 	}
 
@@ -437,19 +476,6 @@ class Woo_Category_Slider_Admin {
 
 		update_option( 'sp-wcsp-woo-notice-dismissed', 1 );
 		die;
-	}
-
-	/**
-	 * Declare the compatibility of WooCommerce High-Performance Order Storage (HPOS) feature.
-	 *
-	 * @since 1.4.15
-	 *
-	 * @return void
-	 */
-	public function declare_compatibility_with_woo_hpos_feature() {
-		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', 'woo-category-slider-grid/woo-category-slider-grid.php', true );
-		}
 	}
 
 	/**

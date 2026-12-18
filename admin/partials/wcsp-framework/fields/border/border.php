@@ -148,7 +148,7 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 			if ( ! empty( $args['hover_color'] ) ) {
 				$default_hover_color_attr = ( ! empty( $default_value['hover_color'] ) ) ? ' data-default-color="' . esc_attr( $default_value['hover_color'] ) . '"' : '';
 				echo '<div class="spf--left spf-field-color">';
-				echo '<div class="spf--title">Hover Color</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Hover Color', 'woo-category-slider-grid' ) . '</div>';
 				echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover_color]' ) ) . '" value="' . esc_attr( $value['hover_color'] ) . '" class="spf-color"' . $default_hover_color_attr . ' />';// phpcs:ignore
 				echo '</div>';
 			}
@@ -159,7 +159,7 @@ if ( ! class_exists( 'SP_WCS_Field_border' ) ) {
 				echo '<div class="spf--left spf--input">';
 				echo '<div class="spf--title">Radius</div>';
 				echo ( ! empty( $args['radius_icon'] ) ) ? '<span class="spf--label spf--label-icon">' . wp_kses_post( $args['radius_icon'] ) . '</span>' : '';
-				echo '<input type="number" name="' . esc_attr( $this->field_name( '[radius]' ) ) . '" value="' . esc_attr( $value['radius'] ) . '"' . wp_kses_post( $placeholder ) . $this->field_attributes() . ' class="spf-number" />';
+				echo '<input type="number" name="' . esc_attr( $this->field_name( '[radius]' ) ) . '" value="' . esc_attr( $value['radius'] ) . '"' . wp_kses_post( $placeholder ) . $this->field_attributes() . ' class="spf-number" />'; // phpcs:ignore -- outputs safely 
 				echo ( ! empty( $args['radius'] ) ) ? '<span class="spf--label spf--label-unit">' . esc_attr( $args['unit'] ) . '</span>' : '';
 				echo '</div>';
 			}

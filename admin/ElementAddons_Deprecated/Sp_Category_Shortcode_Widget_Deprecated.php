@@ -1,4 +1,17 @@
 <?php
+/**
+ * The plugin elementor deprecated widget.
+ *
+ * @link       https://shapedplugin.com/
+ *
+ * @package    Woo_Category_Slider
+ * @subpackage Woo_Category_Slider/admin
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; // Cannot access directly.
+}
 
 /**
  * Elementor WooCategory slider free shortcode Widget.
@@ -27,7 +40,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'WooCategory Deprecated', 'woo-category-slider-grid' );
+		return __( 'Reno Product Category Deprecated', 'woo-category-slider-grid' );
 	}
 
 	/**
@@ -94,7 +107,7 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 		$this->add_control(
 			'sp_woo_category_slider_free_shortcode',
 			array(
-				'label'       => __( 'WooCategory Shortcode(s)', 'woo-category-slider-grid' ),
+				'label'       => __( 'Reno Product Category Shortcode(s)', 'woo-category-slider-grid' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
 				'label_block' => true,
 				'default'     => '',
@@ -106,17 +119,16 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 			'deprecated_notice',
 			array(
 				'type'            => \Elementor\Controls_Manager::DEPRECATED_NOTICE,
-				'widget'          => 'WooCategory Deprecated',
+				'widget'          => 'Reno Product Category Deprecated',
 				'since'           => '1.4.6',
 				'last'            => '2.2.0',
-				'plugin'          => 'WooCategory',
-				'replacement'     => 'WooCategory',
+				'plugin'          => 'Reno Product Category',
+				'replacement'     => 'Reno Product Category',
 				'content_classes' => 'sp-woo-category-slider-deprecated',
 			)
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	/**
@@ -131,11 +143,15 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 		$sp_wcsp_shortcode = $settings['sp_woo_category_slider_free_shortcode'];
 
 		if ( '' === $sp_wcsp_shortcode ) {
-			echo '<div style="text-align: center; margin-top: 0; padding: 10px" class="elementor-add-section-drag-title">Select a shortcode</div>';
+			echo '<div style="text-align: center; margin-top: 0; padding: 10px" class="elementor-add-section-drag-title">' . esc_html__( 'Select a shortcode', 'woo-category-slider-grid' ) . '</div>';
 			return;
 		}
 
-		$generator_id = $sp_wcsp_shortcode;
+		$generator_id = absint( $sp_wcsp_shortcode );
+
+		if ( ! $generator_id ) {
+			return;
+		}
 
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			$post_id = $generator_id;
@@ -150,13 +166,9 @@ class Sp_Category_Shortcode_Widget_Deprecated extends \Elementor\Widget_Base {
 
 			Woo_Category_Slider_Shortcode::sp_wcsp_html_show( $post_id, $shortcode_meta, $title, $layout_meta );
 			?>
-			<script src="<?php echo esc_url( SP_WCS_URL . 'public/js/swiper-config.min.js' ); ?>" ></script>
-			<script src="<?php echo esc_url( SP_WCS_URL . 'public/js/preloader.min.js' ); ?>" ></script>
 			<?php
 		} else {
 			echo do_shortcode( '[woocatslider id="' . $generator_id . '"]' );
 		}
-
 	}
-
 }

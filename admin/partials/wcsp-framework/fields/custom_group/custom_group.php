@@ -76,7 +76,7 @@ if ( ! class_exists( 'SP_WCS_Field_custom_group' ) ) {
 				style="" id="ui-id-6" aria-labelledby="ui-id-5" role="tabpanel" aria-hidden="false">
 				<div class="spf-field spf-field-select sp_wcsp_categories">
 					<div class="spf-title">
-						<h4>Parent Category</h4>
+						<h4><?php esc_html_e( 'Parent Category', 'woo-category-slider-grid' ); ?></h4>
 					</div>
 					<div class="spf-fieldset"><select
 							name="sp_wcsp_shortcode_options[wcsp_choose_category_parent_child][2][wcsp_choose_category_parent]"
@@ -115,12 +115,10 @@ if ( ! class_exists( 'SP_WCS_Field_custom_group' ) ) {
 			</div>
 		</div>
 	</div>
-	<a href="#" class="button button-primary spf-cloneable-add">Add New</a>
+	<a href="#" class="button button-primary spf-cloneable-add"><?php esc_html_e( 'Add New', 'woo-category-slider-grid' ); ?></a>
 
 			<?php
 				echo wp_kses_post( $this->field_after() );
-
 		}
-
 	}
 }
